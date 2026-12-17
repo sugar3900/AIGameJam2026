@@ -1,0 +1,115 @@
+{
+  "Spark/01-Choices": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:01:57.206114+00:00",
+    "references": [
+      "Approach.png"
+    ],
+    "prompt": "01-Choices.txt",
+    "image": "01-Choices.jpg",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "sha256": "f76d2beb81e9ad0d9c91963f70688db4b82879b04481ce608294fb1d1b6a08ee"
+  },
+  "Spark/02-Snap": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:03:03.888166+00:00",
+    "references": [
+      "Approach.png",
+      "01-Choices.jpg"
+    ],
+    "prompt": "02-Snap.txt",
+    "image": "02-Snap.jpg",
+    "aspectRatio": "3:2",
+    "imageSize": "2K",
+    "sha256": "63d09e7d90545b0914ce24618ef00e2bbb455e34081586f7e0adbfb47b3ce212"
+  },
+  "Spark/03-Dialogue": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:04:13.885744+00:00",
+    "references": [
+      "Approach.png",
+      "02-Snap.jpg"
+    ],
+    "prompt": "03-Dialogue.txt",
+    "image": "03-Dialogue.jpg",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "sha256": "51f79afe0e86ae8f8b60f2d6568829de56d34de10a491494aa0afa95f6fd63c8"
+  },
+  "Spark/04-Endpoints": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:04:58.758506+00:00",
+    "references": [
+      "Hands.png"
+    ],
+    "prompt": "04-Endpoints.txt",
+    "image": "04-Endpoints.jpg",
+    "aspectRatio": "21:9",
+    "imageSize": "2K",
+    "sha256": "58c04fae65301d9283b933565af04e4b7cd3b3b62062138def1ed1f8b5c8b447"
+  },
+  "Sleeve/01-Choices": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T18:59:57.148376+00:00",
+    "references": [
+      "Neutral.png"
+    ],
+    "prompt": "01-Choices.txt",
+    "image": "01-Choices.jpg",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "sha256": "8241d30df5baeca246eb621357d11d98374b740e1e09aeee75e16f126f01af35"
+  },
+  "Sleeve/02-Pats": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:00:45.461827+00:00",
+    "references": [
+      "Neutral.png",
+      "01-Choices.jpg"
+    ],
+    "prompt": "02-Pats.txt",
+    "image": "02-Pats.jpg",
+    "aspectRatio": "21:9",
+    "imageSize": "2K",
+    "sha256": "79916ab744acbaabd088d8b7bcedca2233782c1e2bde9cb9d51a940a51e04453"
+  },
+  "Sleeve/03-Contact": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:02:12.973927+00:00",
+    "references": [
+      "Neutral.png",
+      "02-Pats.jpg"
+    ],
+    "prompt": "03-Contact.txt",
+    "image": "03-Contact.jpg",
+    "aspectRatio": "3:2",
+    "imageSize": "2K",
+    "sha256": "b25aca0c96f426fe0d027a61b0969355fefb5007ee04419565f1e8da32a163fa"
+  },
+  "Panel/01-Choices": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:05:30.742518+00:00",
+    "references": [
+      "Panel.png"
+    ],
+    "prompt": "01-Choices.txt",
+    "image": "01-Choices.jpg",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "sha256": "fa72e5b39512e6bcc8efa863ad20931b94fd6507fd27cfa945802c3c931ef95e"
+  },
+  "Panel/02-Landing": {
+    "model": "gemini-nano-banana-3",
+    "created": "2026-12-17T19:06:25.938594+00:00",
+    "references": [
+      "Landing.png",
+      "01-Choices.jpg"
+    ],
+    "prompt": "02-Landing.txt",
+    "image": "02-Landing.jpg",
+    "aspectRatio": "16:9",
+    "imageSize": "2K",
+    "sha256": "0e4de76b9d3b9f6c11cd30cb748ec72ff84fb9a0981d109e3ca9583842a26166"
+  }
+}

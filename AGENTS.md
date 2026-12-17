@@ -1,5 +1,11 @@
 # Agent notes
 
+## Character art and animation
+
+Before building or revising a character, pose, animation or visual effect, generate and iterate on guide images with Nano Banana 3 through the Gemini API. Start from the existing character in a neutral pose or just before the action. Review alternatives, then feed the best result and specific corrections into a follow-up pass. Give each new effect its own study, including where it attaches, how it changes during contact and how it ends.
+
+Keep the inputs, prompts, images and selection notes together. Compare the result in game with the chosen guide at the same angle and scale. See [the character reference workflow](docs/03%20Art%20%26%20Audio/Character%20Refinement/Reference%20prompts.md).
+
 ## Worktrees and disk space
 
 The disk on this machine is small, and each full worktree of this project is about 5 GB. Most of that is source art.

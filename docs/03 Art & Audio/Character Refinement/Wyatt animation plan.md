@@ -12,7 +12,9 @@ status: in progress
 
 The script has 123 nodes and 404 lines. Every line has a facial cue. All 229 Wyatt lines have speech tracks. The other lines are 154 stage directions and 21 player lines. The [reusable pose pass](Wyatt%20body%20poses.md) covers 390 lines, with separate gaze timing on 284. Seven emotional rests carry thoughts across lines and choices. On 86 voice takes Wyatt settles or stays at rest without starting another gesture. The charged and quiet glasses pushes control their own contact and gaze. Keep the first flirt as the control take.
 
-Line numbers below count from **1** within each node, including narration and player speech. Runtime indices and voice keys count from 0. The [quiet push](Wyatt%20walkthrough.md#14-let-wyatt-wait-for-a-spark) and reusable acting play in game. The separate prop, movement and effects sections describe further scene work. Preserve the dialogue, choices, voice takes and ability to advance at any time.
+The [encounter clips](Wyatt%20walkthrough.md#15-animate-the-entrance-and-goodbye) add the landing, sleeve pats, wave and jump back to the panel, and a hand-over-heart farewell for the repaired endings. The sleeve fire plays on the first narration. Fingertip sparks follow the sheepish approach until the repair. [Blush](../../04%20Tech/Dialogue%20Format.md#look) is available to writers and gameplay independently of the facial pose.
+
+Line numbers below count from **1** within each node, including narration and player speech. Runtime indices and voice keys count from 0. Preserve the dialogue, choices, voice takes and ability to advance at any time.
 
 ## First review cut
 
@@ -59,7 +61,7 @@ Use the neutral stance for transitions into the two glasses clips. Early Wyatt l
 
 Block these early with simple proxies to confirm framing. Finish prop interaction only after the pose and silhouette work at dialogue distance.
 
-- **Fuse box and lamp.** Stage the door presentation in `v1_fusebox`, the fold-away and second goodbye in `v1_end`, and the quiet lamp switch in `v4_choose`. Keep the original camera unless a contact point falls outside the shot. Coordinate exits with the existing disappearance effect.
+- **Fuse box and lamp.** The door closes and reopens for the second goodbye in `v1_end`. Keep the panel in frame for that beat. The door presentation in `v1_fusebox` and the quiet lamp switch in `v4_choose` are separate prop work.
 - **Tangled visit.** Hold a seated pose and a guided cord through `v2`, its topics and the three replies. Branch into a brush of hands and zap in `v2_untangle`, displaying the taped end in `v2_cords` or a failed hand lift followed by the shoulder nudge in `v2_ridiculous`. Resolve the cord by `v2_plan`. Use a separate floor pose in `v2_break` for the biscuit and knuckle push. Test crossed arms and elbow sparks in `v2_sparking`. Converge cleanly at `v2_week`.
 - **Working together.** Block the cautious handoff in `v2_patch`, switch-to-switch exit in `v2_end`, pacing and sudden stop in `v3`, and winding cable around the elbow in `v3_question`. Test the sofa perch at `v4_honest` against both incoming branches. Use a weight shift in frame where a full step would lose Wyatt’s face.
 - **Intimacy.** Start with the player’s viewpoint and an offscreen contact target. Compare the shy, charged `v3_kiss` with the easy `v4_rs` kiss. For `v4_rf_no` and `v4_rf_go`, distinguish a forehead goodbye from a single farewell kiss. Keep the face clear of the camera near plane. Decide on visible player hands only after reviewing that framing.
@@ -83,7 +85,7 @@ Use this during the route pass to cover the remaining nodes. Start each group wi
 2. **Give each action a clear owner.** The [face player](../../../Source/ICanFixHim/World/FixHimFace.cpp) currently adds the smile, blink suppression, flinch and bashful recovery using push frames. Restrict those to the charged push. Let speech keep control of the mouth. Briefly aim eyes and head at a finger, prop or player, then hand control back to camera gaze. Keep quiet pushes free of electrical effects.
 3. **Handle reading speed and branches.** Use a short entrance, an optional held pose and a release for beats that span lines. Hold only through explicitly linked lines. A topic return restores the pose without replaying impact. Blend from the current pose on interruption. Clear pending events, prop overrides and eye targets on exit. Reconstruct the right posture on re-entry.
 4. **Synchronize effects once.** Use voice playback time for spoken accents and authored contact frames for physical hits. Where a gesture takes over an inline zap, remove that duplicate sound and verify speech and expression bindings. Keep the spoken “NO” cue separate from the later power-up. Treat room-wide lighting changes as a separate design decision.
-5. **Work from Wyatt’s mesh.** Start with the live camera and actual voice take. For unclear contact, render neutral front and three-quarter references and use Nano Banana 3 for pose alternatives. Key the chosen pose on the existing Blender rig, isolate the moving parts, inspect the silhouette and contact, then bake and import. Reuse the original glasses solve, curl controls and normal checks.
+5. **Work from Wyatt’s mesh.** Start with the live camera and actual voice take. Before posing, generate and refine [Nano Banana 3 guides](Reference%20prompts.md) for the action and each new effect. Add a three-quarter view where a contact is obscured. Key the chosen pose on the existing Blender rig, isolate the moving parts, inspect the silhouette and contact, then bake and import. Reuse the original glasses solve, curl controls and normal checks.
 
 ## Done for each group
 

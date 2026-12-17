@@ -14,7 +14,7 @@ Start with the character people recognize. Preserve the body rig, distinctive pr
 
 ## Brief for the next character
 
-> Follow the character refinement guide in `docs/03 Art & Audio/Character Refinement/Character refinement.md`. Work on [character and region] in [source file]. Keep [identity cues, rig and attachments] intact. The test is [motion] at [view and distance]. Capture a baseline, isolate the cause, prove the repair on one side or pose, then test the full motion with adjacent parts visible. Deliver the neutral source, matched before and after views, a motion test and a completed pass worksheet. Identify anything that still needs engine verification.
+> Follow the character refinement guide in `docs/03 Art & Audio/Character Refinement/Character refinement.md`. Work on [character and region] in [source file]. Keep [identity cues, rig and attachments] intact. The test is [motion] at [view and distance]. Capture a baseline and isolate the cause. Generate and refine Nano Banana 3 guides before building. Prove the repair on one side or pose, then test the full motion with adjacent parts visible. Deliver the neutral source, matched before and after views, a motion test and a completed pass worksheet. Identify anything that still needs engine verification.
 
 ## Which tools to use
 
@@ -26,17 +26,17 @@ Start with the character people recognize. Preserve the body rig, distinctive pr
 | Pose, validate and deliver | Blender shape keys, drivers, actions, Cycles, FFmpeg and OpenCV | [Pose values, timing, render and video commands](Expression%20replay.md) |
 | Stage a dialogue gesture | A neutral game capture, Nano Banana 3 pose studies, the existing Blender skeleton and Unreal playback | [Pose library, gaze targets and clearance checks](Wyatt%20body%20poses.md) |
 
-Choose the tools for the defect. A weight repair can stay entirely in Blender. The generation and projection stages are useful when a missing reference or missing surface detail is the limiting factor.
+Use Nano Banana 3 to establish the visual target for each pass. Choose the repair tools after reviewing the guides. A weight repair can stay entirely in Blender. Projection is useful where the mesh lacks surface detail.
 
 ## Starting a new region
 
 1. **Define the test shot first.** Name the action, the camera distance and the detail that must survive. For Wyatt, a broad smile had to expose teeth while the jaw stayed closed. For a hand, the thumb might need to meet the index finger without flattening either pad. Record what must stay fixed.
 2. **Save a baseline.** Duplicate the editable source. Record units, axes, object transforms, bone names, parents and rest matrices, weights, shape keys, drivers, actions, UV layers, material slots and texture color spaces. Keep a rest render and an evaluated pose. Pack the images or document relative paths. Reopen the copy before relying on it.
 3. **Expose the defect.** Capture the same angle lit, unlit, clay and with edges visible. Hide attachments, then isolate them. Turn one joint at a time. Use the table below to decide which layer needs work.
-4. **Choose references with a purpose.** Keep a master image for identity, an actual render for each camera and a short list of changes. Use [reference prompts](Reference%20prompts.md) for variants, matching views, albedo, clay and movement. Test one representative side or pose before propagating it.
+4. **Iterate on guides before building.** Start with the [reference workflow](Reference%20prompts.md). Generate alternatives from a clean view, inspect them and send the strongest one back to Nano Banana 3 with targeted corrections. Repeat until the gesture, material or effect reads at game scale. Record the selected image and the features to carry over. For a new effect on an existing pose, give the effect its own study.
 5. **Repair and transfer.** Fix erroneous skinning before judging a deformation. Separate independently moving or materially distinct parts. Preserve shared boundaries. Test the structural edit in clay, then transfer existing paint or [project new pigment](Projection%20painting.md). If starting with a paint study, expect to rebake changed patches once the geometry settles.
 6. **Make contact the basis of motion.** Author the pose with the strictest contact first. Work out the opposite extreme and the halfway path. Add correctives for folds, sliding or contact. Fit the follower pieces to the same trajectory. Retain the rig’s familiar neutral pose and control directions for animators.
-7. **Review, integrate and reopen.** Walk through the tests below, compare the candidate to the baseline, and promote only the validated source. Keep lights, cameras and performance actions in a review scene. Record what was tested and what still requires an engine check.
+7. **Review, integrate and reopen.** Walk through the tests below, compare the candidate to the baseline and chosen guide at the same camera angle, and promote only the validated source. Keep lights, cameras and performance actions in a review scene. Record what was tested and what still requires an engine check.
 
 ## Find the layer responsible
 

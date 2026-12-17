@@ -168,6 +168,27 @@ When `mesh` is set the hunk uses that rigged model instead of the painted manneq
 
 On rigs with Wyatt’s gaze axes, set `eye_center_cm` to the midpoint of the two eye pivots in the reference mesh. This enables dialogue camera tracking. Authored gaze offsets peak during the first 0.32 seconds and fade out by 0.95 seconds. Returning from an aside skips this glance. Omit the field for fixed pose directions.
 
+Two optional controls in [Wyatt’s expression library](../../Content/ICanFixHim/Data/Expressions/wyatt.json) take values from 0 to 1. `Lid Lift` blends from normal gaze following to a retracted upper lid, while the iris keeps following the target. Blinking reduces this lift to zero. `Tooth Shadow` shades the teeth behind the lower lip even when the jaw drops. Speech fades that shadow out. The face player resolves these controls before sending the remaining morph weights to the mesh.
+
+Use `Gasp` for a wide-eyed intake of breath and `Embarrassed` for a closed, uneven smile with eye contact. They can be cued independently of the sleeve animation. Set eye direction and cheek colour separately. The existing `Surprised` and `Bashful` cues keep their usual delivery.
+
+**Blush** is independent of the facial pose, gaze and speech. Put a `blush` object next to `poses` and `cues` in [the expression file](../../Content/ICanFixHim/Data/Expressions/wyatt.json). Here is a two-line example for Wyatt.
+
+```json
+{
+  "blush": {
+    "v4_proud": {
+      "0": [[66, 1]],
+      "1": [[29, 1], [155, 0.43]]
+    }
+  }
+}
+```
+
+Each node maps zero-based line numbers to `[frame, amount]` pairs. Use increasing positive frame numbers at 30 fps and amounts from 0 to 1. The clock starts when the line appears, including on silent lines. Each key eases from the previous color. The first starts from the color already on his face. In this example Wyatt takes 2.2 seconds to go pink. He holds that color until the next line, keeps it for almost one more second and then cools to 43%.
+
+An unmarked line eases back to zero over 1.15 seconds. A topic return goes straight to the last amount over 0.45 seconds. To cue a blush outside dialogue, call **Set Blush** on the visible hunk in Blueprint, or `Hunk->SetBlush(0.6f, 0.8f)` in C++. The second argument is the fade duration in seconds. Call it with zero intensity to clear. A new dialogue line takes over from the current amount. Hiding the character clears the effect immediately. The material control is `Blush` on the `Wyatt_Face` slot.
+
 **Wyatt’s body and gaze.** The gesture rig reads [an exported track](../../Content/ICanFixHim/Data/Gestures/wyatt.json) keyed by node and zero-based line, including player speech and narration. After adding, moving or cutting lines, update the [body keys](../../Tools/Art/CharacterRefinement/wyatt_acting.json) and [gaze keys](../../Tools/Art/CharacterRefinement/wyatt_attention.json) alongside the face cues. Use the [export and playback checks](../03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20body%20poses.md#export-and-verify) to regenerate the game file. Each gaze key temporarily changes what he looks at. End a choice on `Player` and leave lines with a glasses gesture to the contact clip.
 
 Run `python3 Tools/validate_dialogue.py` after editing lines. Review the corresponding cues when a text change triggers a fingerprint warning. After checking the performance, replace `lines_sha256` with the digest the validator prints. Restart the encounter in a fresh level after changing the face file. The actor loads it when the model is created.
@@ -185,7 +206,20 @@ Run `python3 Tools/validate_dialogue.py` after editing lines. Review the corresp
 | `spores` | built from the feet up out of a thick cloud of black spores (smoky edge) | dissolved from the head down into the cloud |
 | `surge` | formed from an electrical surge (bolts, flickering light, crackling edge) | torn apart by one |
 
-Nothing ever grows or shrinks: every style runs the dissolve built into `M_Hunk`, which every character material inherits, each with its own edge look.
+Wyatt layers four full-body sequences over these transitions. Bind `look.arrive` and `look.depart` to his landing and wave. The dialogue camera waits for touchdown and recovery before showing the intro. Put `{gesture:Sleeve}` on the opening narration. The two pats can finish across the following silent line. The spoken apology releases the gesture on a fast advance.
+
+| Field under `look` | Wyatt asset | What drives it |
+| --- | --- | --- |
+| `sleeve` | `A_Wyatt_Sleeve` | The first `Sleeve` cue starts the two pats. A return from a topic skips the cue. |
+| `sleeve_fire` | `M_Wyatt_Cinder` | The sleeve clip drives the flame, singe and smoke. Bind `sleeve` as well. |
+| `spark_arc` | `M_Wyatt_Arc` | Both index pads drive the discharge. The fuse box uses the same material for its fixed glint. |
+| `spark_trail` | `M_Wyatt_Trail` | The fuse box emits the falling streaks. The panel needs both spark materials. |
+
+Use full Unreal paths as in [Wyatt’s look](../../Content/ICanFixHim/Data/Dialogue/wyatt.json). The first full-strength `Fidget` on a line arms a single contact. The actor plays the sound when the spark becomes visible. Leave the roll and the return from a topic silent. A second `{sfx:Spark}` on the spoken line would play too early. `FixComplete` silences the wiring from that line onward.
+
+Use `{gesture:Fold}` on the first visit’s penultimate line to start `look.depart` early. The camera follows Wyatt into the fuse box. The door closes and opens before his last “Bye” on a normal read. Players can still advance at any time. Ordinary visits leave the exit to the end of dialogue.
+
+Use `{gesture:Farewell}` on the final narration where he disappears, with `look.farewell` bound to the quiet goodbye. A kiss cue on the same line leaves time for the lean. The repaired performance uses a steady glow and suppresses the electrical effects. Keep the ending with Wyatt staying free of the farewell cue. See [the encounter clips and effects](../03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20walkthrough.md#15-animate-the-entrance-and-goodbye) for the timing and bake.
 
 If you re-import the characters (which can recreate `M_Hunk`), run `Tools/Editor/add_hunk_dissolve.py` again. Each transition has its own sound (`BubblePop`, `SparkleOut`, `SporesIn`/`SporesOut`, `SurgeIn`/`SurgeOut`; see `Tools/Audio/generate_sfx.py`).
 

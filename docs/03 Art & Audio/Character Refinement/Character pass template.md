@@ -27,10 +27,14 @@ Copy this page into the character’s notes. Use one copy per region or repair. 
 - [ ] Test a single parent joint. Record the observed drift and the effect of a temporary weight correction.
 - [ ] Decide whether the defect comes from paint, normals, material, structure, skinning or the motion path.
 
+- [ ] Generate Nano Banana 3 alternatives from the neutral or pre-action view. Give each new effect its own study.
+- [ ] Inspect the first images and send the selected direction back with specific corrections. Record the refined target and any generated errors before starting the build.
+
 | Evidence or reference | Ordered inputs, prompt and model | Keep | Reject or refit |
 | --- | --- | --- | --- |
 | Original | | | |
-| Selected treatment | | | |
+| First study and reason for selection | | | |
+| Revised guide and corrections | | | |
 | Matched views | | | |
 | Pigment or contact study | | | |
 
@@ -59,6 +63,7 @@ Copy this page into the character’s notes. Use one copy per region or repair. 
 | Seam gaps, allowed contacts and unexpected intersections | | | |
 | UVs, winding, normals, weights and rest-pose comparison | | | |
 | Reopened source, packed images, drivers and actions | | | |
+| Chosen guide beside the matching game frame, including effect onset, contact and release | | | |
 | Intended camera distance and motion playback | | | |
 | Isolated engine import, materials, LODs and performance | | | |
 

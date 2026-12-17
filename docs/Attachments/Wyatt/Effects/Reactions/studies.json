@@ -1,0 +1,88 @@
+[
+  {
+    "time": "2026-12-17T20:37:28.068277+00:00",
+    "model": "gemini-nano-banana-3",
+    "modelVersion": "gemini-nano-banana-3",
+    "inputs": {
+      "Neutral.png": "726c5846db09111b6415fe9d505207678186657c47fa0bc7216d4fabe5a9a158",
+      "Embarrassed.png": "ae5f6540736403d43937ccff4b571c89e98bf9b4b19e6638913f803c33efbc64"
+    },
+    "prompt": "01-Caught.txt",
+    "generationConfig": {
+      "responseModalities": [
+        "IMAGE"
+      ],
+      "imageConfig": {
+        "aspectRatio": "21:9",
+        "imageSize": "2K"
+      }
+    },
+    "output": "01-Caught.jpg",
+    "sha256": "b86af7d5f918a5a3df499792012d2cc0608285e4fdea43116ea9cba8d94eada6"
+  },
+  {
+    "time": "2026-12-17T20:37:30.401352+00:00",
+    "model": "gemini-nano-banana-3",
+    "modelVersion": "gemini-nano-banana-3",
+    "inputs": {
+      "Neutral.png": "726c5846db09111b6415fe9d505207678186657c47fa0bc7216d4fabe5a9a158",
+      "Surprised.png": "c661ca9a3be0bde9b1d3f624f2518c74a2163fc95c558b6204f35babb723b606"
+    },
+    "prompt": "01-Discovery.txt",
+    "generationConfig": {
+      "responseModalities": [
+        "IMAGE"
+      ],
+      "imageConfig": {
+        "aspectRatio": "21:9",
+        "imageSize": "2K"
+      }
+    },
+    "output": "01-Discovery.jpg",
+    "sha256": "1a11c2a78259e927534522ec7a509db873b70b9bc7ae92a9b054dd4499bdfe17"
+  },
+  {
+    "time": "2026-12-17T20:40:06.341091+00:00",
+    "model": "gemini-nano-banana-3",
+    "modelVersion": "gemini-nano-banana-3",
+    "inputs": {
+      "LookBack.png": "73b1e9af5cd208c381d75d8ee185c6e49e543e3fb6c408fb6b2b8d87bce99ab7",
+      "Embarrassed.png": "ae5f6540736403d43937ccff4b571c89e98bf9b4b19e6638913f803c33efbc64",
+      "01-Caught.jpg": "b86af7d5f918a5a3df499792012d2cc0608285e4fdea43116ea9cba8d94eada6"
+    },
+    "prompt": "02-Caught.txt",
+    "generationConfig": {
+      "responseModalities": [
+        "IMAGE"
+      ],
+      "imageConfig": {
+        "aspectRatio": "1:1",
+        "imageSize": "2K"
+      }
+    },
+    "output": "02-Caught.jpg",
+    "sha256": "138bb1c201ecd52d61f12c89eae605111bdc89c746b1f80b1a9e9e5fdbd25c34"
+  },
+  {
+    "time": "2026-12-17T20:39:58.106343+00:00",
+    "model": "gemini-nano-banana-3",
+    "modelVersion": "gemini-nano-banana-3",
+    "inputs": {
+      "Flare.png": "d3bf0ab0e5c4951eed86aa9efae899d4fa744e6d0c18344d130f7bff84655e8c",
+      "Surprised.png": "c661ca9a3be0bde9b1d3f624f2518c74a2163fc95c558b6204f35babb723b606",
+      "01-Discovery.jpg": "1a11c2a78259e927534522ec7a509db873b70b9bc7ae92a9b054dd4499bdfe17"
+    },
+    "prompt": "02-Discovery.txt",
+    "generationConfig": {
+      "responseModalities": [
+        "IMAGE"
+      ],
+      "imageConfig": {
+        "aspectRatio": "1:1",
+        "imageSize": "2K"
+      }
+    },
+    "output": "02-Discovery.jpg",
+    "sha256": "5311fd97c38c7ddb0a6373f7ffe77e9da436a074d7f33cba3df8012053edc5fb"
+  }
+]

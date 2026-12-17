@@ -225,7 +225,7 @@ On reload, all 80 bones matched by name and parent. The largest difference in lo
 
 The [character definition](../../../Content/ICanFixHim/Data/Dialogue/wyatt.json) points to `Studio/SK_Wyatt`. It uses the original skeleton and surge effect with the dedicated `Studio/A_Wyatt_Dialogue` idle. Keep the original mesh for rollback. The [introduction image](../../../Art%20Source/Portraits/T_Portrait_Wyatt_Studio.png) is a square Unreal render of Welcome in the reference pose with glasses, using an orthographic width of 41 cm and camera height of 163 cm. Its extra headroom keeps the curls inside the card. The live dialogue panel has no portrait.
 
-[Wyatt’s expression file](../../../Content/ICanFixHim/Data/Expressions/wyatt.json) contains the 15 [Blender presets](../../../Tools/Art/CharacterRefinement/wyatt_poses.json) and twelve additional reactions, including the restrained apology used in six later [spoken lines](Wyatt%20speech%20experiment.md#in-game-performance). Startled, Urgent and On guard give the [cord sequence](Wyatt%20body%20poses.md) distinct eye and brow shapes. They retain the jaw and mouth values of Alert, Annoyed and Resolute respectively. Keep the shared controls in sync when editing the Blender presets. The file is staged as game data beside the dialogue folder. The generated Blender manifest is only needed for rebuilding and comparing assets.
+[Wyatt’s expression file](../../../Content/ICanFixHim/Data/Expressions/wyatt.json) contains the 15 [Blender presets](../../../Tools/Art/CharacterRefinement/wyatt_poses.json) and fourteen additional reactions, including the restrained apology used in six later [spoken lines](Wyatt%20speech%20experiment.md#in-game-performance). Startled, Urgent and On guard give the [cord sequence](Wyatt%20body%20poses.md) distinct eye and brow shapes. They retain the jaw and mouth values of Alert, Annoyed and Resolute respectively. Keep the shared controls in sync when editing the Blender presets. The file is staged as game data beside the dialogue folder. The generated Blender manifest is only needed for rebuilding and comparing assets.
 
 [The face player](../../../Source/ICanFixHim/World/FixHimFace.cpp) eases between the current controls and the destination over 0.32 seconds. An accent blends in over 0.18 seconds and begins settling 0.45 seconds after the cue. Automatic blinks close faster than they open. The player evaluates both eyelid arcs, blink compensation, lid follow and signed gaze terms from the interpolated inputs each frame while the face is moving. A replacement rig needs compatible morphs and driver equations. A missing binding disables the performance and logs the issue. The actor removes its face weights at conversation end while leaving independent hair controls alone.
 
@@ -341,3 +341,100 @@ Open `SourceArt/Generated/Wyatt/QuietPush.blend` for the editable arm and glasse
 | 78–111 | Return to the player with a small asymmetric smile. The hand lowers as the idle takes over. |
 
 Run `FixHim.Character.Wyatt`. Check a slow read, advance before contact, advance while the finger is up and leave the node during the inspection. On the next spoken line the mouth must follow the recorded take. On the alternative choice through `v4_dan`, look for a small fidget followed by a firmer stance. There should be no glasses slide, finger inspection or spark.
+
+## 15. Animate the entrance and goodbye
+
+Start with the existing `Wyatt.blend`, its exported reference skeleton and the first frame of `idle.json`. [The encounter script](../../../Tools/Art/CharacterRefinement/wyatt_scenes.py) uses the same spine, hand grips and elbow poles as [dialogue acting](Wyatt%20body%20poses.md). The actions have complete local translations and rotations on all 80 bones. The root stays at the dialogue mark. Move the pelvis through the jump so that the camera, collision capsule and interaction anchor stay at the mark.
+
+Measure the fuse box in the live character’s local space before blocking the jump. Here the panel sits about 21 cm to screen left, 110 cm behind his stand mark and 180 cm above the floor. Allow room for the plant below it. Use different arcs for the two arms and keep the lead foot planted as the back folds. Solve the hips, knees and ankles again at every sample. Check the sole on the floor and the weight transfer a few frames after touchdown.
+
+| Asset | Local frames at 30 fps | Check |
+| --- | --- | --- |
+| `A_Wyatt_Arrive` | 0–63 | The head appears near the panel. He tucks one knee, catches himself between 18 and 24, blinks, stands and looks up. Set the full opening expression before showing the mesh. Hold it through the five hidden frames so Unreal can fill its first GPU morph buffer before the facial controls start changing. Wait for the recovery before taking the portrait. |
+| `A_Wyatt_Sleeve` | 0–92 | He spots the flame, startles, pats at 37, recoils, presses again at 50 and holds until 55. He checks the cuff before looking back at the player. Carry `RestCaught` through the next narration. |
+| `A_Wyatt_Depart` | 0–63 | Ease out of his last dialogue pose. Wave, glance toward the panel, turn, compress and push off. Dissolve only at the far end of the jump. |
+| `A_Wyatt_Farewell` | 0–63 | In endings where he disappears after the repair, let him touch his chest, lower his head and look up through a warm fade. A kiss on the same line gets a 45-frame lead. |
+
+On the first visit, `{gesture:Fold}` starts the departure during `v1_end` line index 5. [The fuse box](../../../Source/ICanFixHim/World/FixHimMalady.cpp) takes over the framing as he turns. Its door shuts at 63, pauses and reopens at 82. He says the last “Bye” from inside. On an ordinary exit the wave starts after the dialogue closes. At the end of the story, only the route where he stayed brings him back for another visit.
+
+The [gesture player](../../../Source/ICanFixHim/World/FixHimGesture.cpp) samples the absolute sequence after applying the dialogue pose. Keep its weight at one during physical contacts. The [face player](../../../Source/ICanFixHim/World/FixHimFace.cpp) supplies the blinks and eye direction and lets recorded speech take precedence. The [hunk actor](../../../Source/ICanFixHim/World/FixHimHunk.cpp) controls the reveal, portrait time and teardown. An immediate dismissal also cancels an exit already playing.
+
+### Playing the sleeve reactions
+
+The [expression studies and Unreal frames](Wyatt%20effect%20guides.md#sleeve-expression-guides) show why both the angle and the lid shape matter. In the first version his full eye-wide control lifted the upper edge by about 2.1 mm. Looking down eight degrees took about 1.5 mm away again. At the peak we now retract the upper lid along its existing follow path while keeping the iris down. This gives the raised brows room to read through both lenses. No new face mesh or eye pivot is needed.
+
+* **Find the flame.** Let the eyes start moving on frame 1. Hold `Gasp` from 13 to 25, looking seven degrees across and eight down. On frame 21 the head has turned about 19 degrees from front. Use the sleeve clip for this glance and leave the dialogue target on the player. A second track following the moving forearm used to fight the return.
+* **Pat and press.** Partly close the lids on 37, give the smaller flare a shorter gasp on 44 and close both eyes fully on 49–52. The existing blink compensation still closes the seam. Leave incidental blinks until the look back has registered.
+* **Get caught.** Release the glance from 65 to 73. Reveal the held `Embarrassed` expression from 67 to 80. Keep the right lip corner higher on the viewer’s left. The blush peaks at 81, independently of the closed smile. Keep `RestCaught` under both opening cards so the head stays up while the arms relax. The ordinary idle and blinks continue. Advancing to speech fades out the sleeve motion and gives the recorded syllables control of his mouth.
+
+### Rebuild and review
+
+Use the Blender and Unreal executables from the glasses pass. Keep the generated `idle.json` alongside the other source samples. Re-export the body and gaze after changing the opening rest or look target. Running the two editor scripts updates only Wyatt’s sequences and materials. Neither script replaces the skeletal mesh, shape keys, speech data or recordings.
+
+```sh
+ART=Tools/Art/CharacterRefinement
+WYATT="Art Source/Character Art/Faulty Wiring/Studio/Wyatt.blend"
+"$BLENDER" -b "$WYATT" --python-exit-code 1 -P "$ART/wyatt_acting.py"
+"$BLENDER" -b "$WYATT" --python-exit-code 1 -P "$ART/wyatt_scenes.py" -- --check --action
+"$BLENDER" -b "$WYATT" --python-exit-code 1 -P "$ART/wyatt_check_acting.py" -- --encounters
+for script in wyatt_encounters wyatt_effects
+do
+    "$UE" "$PWD/ICanFixHim.uproject" -unattended -nop4 -nosound -nullrhi \
+        -run=pythonscript -script="$PWD/Tools/Editor/$script.py"
+done
+python3 Tools/validate_dialogue.py
+```
+
+For a material-only pass, run the following in Unreal’s Python console with the project open. This rebuilds just the cinder, arc and trail. It leaves the character materials and animations untouched.
+
+```python
+import runpy
+from pathlib import Path
+import unreal
+
+project = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()))
+runpy.run_path(str(project / "Tools/Editor/wyatt_effects.py"))["effects"]()
+```
+
+Inspect `SourceArt/Generated/Wyatt/Encounters.blend`. Each sequence starts at a named marker and the local frame numbers in the table start at zero. The Blender file contains the body keys. Review the facial performance, lighting and effects in the game.
+
+Run `--check` with the current apartment measurements. It samples the two jumps at 120 Hz by interpolating the local bone transforms between the 30 fps keys. It checks the skinned limbs and coat against each other, the floor, and conservative bounds for the open door, plant, stand and TV. The door spans 46.4 by 58 cm and swings 100 degrees in the Rev02 room. If a prop moves, measure it in world space again and update `check_travel`.
+
+Keep the contact points fixed and adjust the ankle path and elbow direction first. The rear boot must clear both the leaves and the table before the knee unfolds. On the way out he needs to spring up before tucking his feet over the plant. Check the hand nearest the TV at full speed. Starting the backswing a frame earlier and letting the wrist lag through the recovery softens the impact. A wide, stationary three-quarter camera makes these problems much easier to see.
+
+The [blend check](../../../Tools/Art/CharacterRefinement/wyatt_check_acting.py) with `--encounters` samples four points in the breathing cycle. It interrupts the sleeve on every interior frame, starts the wave from the preceding grip, and checks the transition into each goodbye. Use `--skips` separately for the rest of the dialogue.
+
+Use the `FixHim.Character.Wyatt` test prefix in Unreal. `WyattEncounters` checks the imported boot, cuff contacts, head angles, gasp, held smile, skip into speech, timed blush, topic returns and all six finger discharges at 24, 30, 60 and 120 fps. Also launch a fresh game without recording and summon Wyatt. A capture can change render timing, and a headless test without a renderer cannot catch a first-frame GPU failure. In the game, advance rapidly through both opening descriptions. The apology must take over without restarting the fire. Reopen the fuse box on the same day. Wyatt repeats the landing and skips the fire.
+
+### Reproduce the contact at game speed
+
+Use a disposable test save. `FixHimNewGame` starts a fresh run. This checks the actual camera through the first choice, with no review camera or dialogue jumps. Screenshots go to `Saved/Screenshots/FixHim`.
+
+```sh
+OPEN="wait 1;FixHimNewGame Rosie;wait 9.4;FixHimSkipPodcast;wait 3.25;FixHimTalk wyatt"
+SLEEVE="wait 4.52;FixHimAdvance 1;wait 1.08;FixHimShot Pat;wait 2.71;FixHimAdvance 1"
+FLIRT="wait .49;FixHimAdvance 3;wait .48;FixHimChoose 1;wait 5.46;FixHimAdvance 1"
+SHOTS="wait 4.34"
+for i in 1 2 3 4 5 6 7 8
+do
+    SHOTS="$SHOTS;FixHimShot Finger$i;wait .044"
+done
+"$UE" "$PWD/ICanFixHim.uproject" -game -RenderOffscreen -windowed \
+    -ResX=1280 -ResY=720 -ForceRes -unattended -nop4 -nosplash \
+    -Deterministic -FPS=30 -DeterministicAudio \
+    -FixHimScript="$OPEN;$SLEEVE;$FLIRT;$SHOTS;wait 1;quit"
+```
+
+Verify that the opening narration is visible in the first capture. If the podcast is still running, allow the opening transition to finish before sending the skip. For a fixed-rate motion check at 24 or 60 fps, change `-FPS` and replace `-DeterministicAudio` with `-nosound`. For a real-time audio check, remove all three fixed-rate flags. In this Mac build of UE 5.8 the offline renderer takes its time step at startup. A different video frame rate can produce misleading results on voice-driven gestures.
+
+### Place small effects on moving surfaces
+
+Use the [sleeve, fingertip and fuse-box studies](Wyatt%20effect%20guides.md) to compare the first version, selected Nano Banana guides and revised game frames. Keep the same distance and camera for each pair. In addition to the frontal crop, check the silhouette from a three-quarter view and with the dialogue panel visible.
+
+- **Measure the moving surface.** Find the contact on the skinned mesh at the most compressed frame, then convert it back to a point on the driving bone. For the sleeve, the small singe just above the cream band sits at `(27, 3, 126)` cm in Unreal reference space on `upperarm_l`. Solve a separate right-hand target for each pat. The shoulder moves between frames 37 and 50. Check the gap from the ring finger at each contact and the clear space on the recoil.
+- **Drive the flame from the sleeve clip.** [The effects actor](../../../Source/ICanFixHim/World/FixHimPuffFx.cpp) samples the upper arm after bone evaluation. Keep the flame upright as the arm rolls and let the hand occlude the fire. Reduce heat from frames 33 to 37, bring the smaller flame back from 39 to 44, then press it out from 46 to 50. One wisp lifts after the press. Advancing to the apology releases the hand and lowers the light with the gesture.
+- **Align the pads before adding the arc.** The original index fingers overlapped on screen with about 2.5 cm between the tips in depth. `check_fingertips` follows vertices 51 and 11253 through the idle and both directions of the `Fidget` to `FidgetRoll` blend. If the mesh changes, measure again and update the two reference positions in [FFingerSpark](../../../Source/ICanFixHim/World/FixHimPuffFx.h). Blender and Unreal use opposite Y signs. The revised maximum gap in this check is 0.123 cm.
+- **Trigger on approach.** The first full `Fidget` arms the effect six frames early. Start the filament as the moving index pads get within 7.4 cm. Play its sound once when it first lights. Within 0.6 cm, collapse the arc and fade three motes over 0.15 s. The roll continues with no new strike. Check `v1_flirt` line 1, early advancement, returning from an aside and a repaired control.
+- **Anchor the shower to the fixture.** [The fuse box](../../../Source/ICanFixHim/World/FixHimMalady.cpp) holds a glint at the center of the four fuses. It reuses 24 trails. The open, unattended panel uses four, the departure uses ten and the arrival uses the full set. Integrate drag and gravity from each trail's age. Shorten and taper the tail before hiding it. The gentle reopening and the last “Bye” use the glint alone.
+- **Check a cold start.** Preload the small effect planes with their actual materials. A shader that becomes ready during the shot can miss the entire spark. Before revealing Wyatt, evaluate the initial morph weights on the main mesh and update its portrait follower. A warm render cache can hide a failure in either mesh. Verify a fresh launch on the GPU as well as the headless automation tests.
+- For blush, [the material script](../../../Tools/Editor/wyatt_effects.py) interpolates pre-skinned position to the face pixels. This keeps the tint continuous across UV seams. Multiply the original skin color and preserve its detail. Verify the same expression with `Blush` at 0 and 1 on `MI_Wyatt_Face`. Check both sides in the warm room and during the panel flash. See [dialogue controls](../../04%20Tech/Dialogue%20Format.md#look) for the line curve and Blueprint call.

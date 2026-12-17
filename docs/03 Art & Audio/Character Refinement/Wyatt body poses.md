@@ -16,7 +16,7 @@ Wyatt uses 34 main poses, 31 variations, two guides for the hands and eight ways
 
 Choose how Wyatt will wait for a reply before adding gestures. Keep that posture across a change of speaker if the thought continues. Pick the word, object or touch that needs his hands. Give the movement time to resolve, then let his eyes, expression and voice do the remaining work. A reading pause can last indefinitely. Never schedule a repeating shrug or fidget to fill it.
 
-The [rest study](../../Attachments/Wyatt/Acting/Rests.jpg) keeps the camera, listening expression and gaze constant so the change of attitude comes from his body. The numbers are Blender markers. The seven variations share the neutral stance’s low hands.
+The [rest study](../../Attachments/Wyatt/Acting/Rests.jpg) keeps the camera, listening expression and gaze constant so the change of attitude comes from his body. The numbers are Blender markers. The seven variations pictured share the neutral stance’s low hands. The later [sleeve study](Wyatt%20effect%20guides.md#sleeve-expression-guides) adds a variation with the chin lifted.
 
 ![Wyatt at rest in the dialogue camera](../../Attachments/Wyatt/Acting/Rests.jpg)
 
@@ -30,6 +30,7 @@ The [rest study](../../Attachments/Wyatt/Acting/Rests.jpg) keeps the camera, lis
 | 721 | `RestSteady` | Low, square shoulders and a level chin after he stands his ground. |
 | 731 | `RestWarm` | He closes a little of the distance with an open chest. |
 | 741 | `RestEasy` | The shoulders loosen and the weight shifts off centre after the repair. |
+| 751 | `RestCaught` | Hold one shoulder up and meet the player’s eyes through both narration cards after the fire. |
 
 Try these transfers on another character.
 
@@ -45,7 +46,7 @@ Check the choice screens in sequence. On the first visit Wyatt introduces himsel
 
 ![Wyatt waiting for the player after eight different lines](../../Attachments/Wyatt/Acting/Choices.jpg)
 
-These are crops from the dialogue camera about 1.5 seconds into the wait. The facial performance and room lighting are live. Of 27 decisions, 25 end in one of the seven emotional rests. Two keep a stronger silhouette with the hands down. In `v3_ask` he stands firm after finally asking for a proper repair. In `v3_house` he leans in to ask a personal question.
+These are crops from the dialogue camera about 1.5 seconds into the wait. The facial performance and room lighting are live. Of 27 decisions, 25 end in one of the original seven emotional rests. Two keep a stronger silhouette with the hands down. In `v3_ask` he stands firm after finally asking for a proper repair. In `v3_house` he leans in to ask a personal question.
 
 | Visit | Body cues | Voiced | Gaze cues | What changes |
 | --- | ---: | ---: | ---: | --- |
@@ -59,7 +60,7 @@ The other 14 lines are stage directions. Two use the dedicated glasses clips, fo
 
 ## Compare the silhouette first
 
-Use a [neutral in-game view](../../Attachments/Wyatt/Acting/Wyatt.png) at dialogue distance as the only image input to Gemini Nano Banana 3. Ask for four front views per sheet. Save the exact prompt beside each result. Check the direction of the sternum, the angle between the shoulders, the negative space around the hands, then wrist rotation and finger placement. Resolve inconsistent anatomy against Wyatt’s original mesh. The concepts guide blocking and expression. All game images come from the rig.
+Use a [neutral in-game view](../../Attachments/Wyatt/Acting/Wyatt.png) at dialogue distance as the only image input to Gemini Nano Banana 3. Ask for four front views per sheet. Pick the clearest silhouette and request a second pass with specific corrections before posing. For effects such as [the fingertip spark](Wyatt%20effect%20guides.md#fingertips), also study the light and contact. Save the exact prompt beside each result. Check the direction of the sternum, the angle between the shoulders, the negative space around the hands, then wrist rotation and finger placement. Resolve inconsistent anatomy against Wyatt’s original mesh. The concepts guide blocking and expression. All game images come from the rig.
 
 | Study | Left to right | What to carry into the rig |
 | --- | --- | --- |
@@ -114,7 +115,7 @@ To isolate a hitch, match the camera, dialogue advances and voice between takes.
 
 ## Export and verify
 
-Run from the project root. The first command writes the runtime JSON. The optional `--action` flag also saves `SourceArt/Generated/Wyatt/Acting.blend` with 75 named markers ten frames apart. The Blender action steps between poses for inspection. Gameplay reads the timings in JSON.
+Run from the project root. The first command writes the runtime JSON. The optional `--action` flag also saves `SourceArt/Generated/Wyatt/Acting.blend` with 76 named markers ten frames apart. The Blender action steps between poses for inspection. Gameplay reads the timings in JSON.
 
 ```sh
 blender=/Applications/Blender.app/Contents/MacOS/Blender
@@ -129,7 +130,7 @@ The exporter reflects Y and stores local quaternion offsets in Unreal XYZW order
 
 The [Blender check](../../../Tools/Art/CharacterRefinement/wyatt_check_acting.py) samples exported blends against the moving idle using the original skin weights. It checks each hand against the opposite hand and arm, then hands and forearms against the jacket and torso. It covers choices, inline topics and returns. The optional `--skips` pass advances at 33% and 65% of movements and on each key. It also checks a two-frame voice delay and grip releases at eight points in the breathing cycle. At four points in the cycle it advances on every interior frame of both glasses clips, including a second click during the quiet inspection. Failures include a route and first frame to reproduce. Review finger creases, adjacent seams, fingertip contact with the bridge and the full camera view separately.
 
-Check all eight rests through a full idle cycle and both glasses clips from entry to release. In `v1_fusebox` line 3, choose the cupboard as the hand reaches the sleeve at frame 78. Check the left hand against the coat tails as it drops. In `v1_aside_dan` line 1, advance at frame 121. Watch the fingers settle together without crossing. In `v1_what` line 2, open the theories topic and return. He should resume the held thought without repeating his explanation.
+Check all nine rests through a full idle cycle and both glasses clips from entry to release. In `v1_fusebox` line 3, choose the cupboard as the hand reaches the sleeve at frame 78. Check the left hand against the coat tails as it drops. In `v1_aside_dan` line 1, advance at frame 121. Watch the fingers settle together without crossing. In `v1_what` line 2, open the theories topic and return. He should resume the held thought without repeating his explanation.
 
 Run `Automation RunTests FixHim.Character.Wyatt` in the editor. The prefix includes [body and gaze tests](../../../Source/ICanFixHim/Tests/FixHimActingTest.cpp) and the face and glasses checks. Then replay these moments with the HUD visible.
 
@@ -146,6 +147,8 @@ The Unreal review covered all 404 lines, including 229 voice takes, at regular a
 - During 27 decision waits, the hands stayed low for at least 8.6 seconds after settling. His breathing cycled at least once during every wait. No gesture replayed.
 - The faster pass included 281 advances within dialogue nodes. In 192 cases the next line started before the previous movement or glance had time to settle. Frame checks found no one-frame wrist freezes. The sharp withdrawal at the lamp in `v1_end` line 1 is intentional and lands on the zap.
 - The Unreal tests compared the release from a laugh and both interrupted glasses reaches at 30 and 120 Hz. A click before contact cancelled the spark and let the wrist finish its arc. Both Unreal tests for Wyatt passed.
-- Blender checked 4,083 distinct movements and eight rests. The check sampled 310,493 frames, including 35,580 during glasses transitions. It found no intersections among the hand, arm and clothing pairs described above.
+- Before the sleeve expression pass, Blender checked 4,083 distinct movements and eight rests. The check sampled 310,493 frames, including 35,580 during glasses transitions. It found no intersections among the hand, arm and clothing pairs described above.
 
-Use the scene checks above when the writing, rig or voice timings change. These counts apply to the current script.
+The [sleeve expression pass](Wyatt%20effect%20guides.md#comparing-the-expressions-in-unreal) added `RestCaught`. Only the two neck bones and the head changed in the baked sleeve action. The 77 other tracks stayed identical. Blender checked 12,616 frames of encounters and interruptions, plus 4,540 samples of the new hold and 21 opening transitions with early advances and delayed speech. No tested pairs intersected. The Unreal tests measured 0.178 cm and 0.131 cm between the posed finger and the two cuff marks.
+
+Use the scene checks above when the writing, rig or voice timings change.
