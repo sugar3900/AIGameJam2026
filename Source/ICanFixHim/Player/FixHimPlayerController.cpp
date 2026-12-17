@@ -1029,15 +1029,15 @@ void AFixHimPlayerController::BeginEncounter(AFixHimMalady* Malady)
 		C->SetActorLocationAndRotation(TalkLoc, ToHunk.Rotation(), false, nullptr, ETeleportType::TeleportPhysics);
 		SetControlRotation(FRotator(-12.f, ToHunk.Rotation().Yaw, 0.f));
 	}
-	// He grows gently out of the fixture (a short sparkly beat first) while the camera eases over: no jump scare.
+	// Ease the camera over while the character lands.
 	Malady->SummonHunk();
 	SetViewTargetWithBlend(Malady, 1.25f, VTBlend_EaseInOut, 2.6f);
-	// Talk (or show the intro card) once he has finished growing in.
-	const float Arrived = AFixHimHunk::AppearDelay + AFixHimHunk::AppearGrowSeconds + 0.1f;
+	// Keep the landing clear of the intro card and dialogue.
+	const float Arrived = Malady->IsHunkPresent() ? Malady->GetHunk()->ArrivalSeconds() + 0.1f : 1.25f;
 
 	const UFixHimSaveSubsystem* Save = UFixHimSaveSubsystem::Get(this);
 	const FHunkProgress* P = Save ? Save->FindHunk(Malady->HunkId) : nullptr;
-	const bool bFirstMeeting = !P || !P->bMet;
+	const bool bFirstMeeting = Malady->IsHunkPresent() && (!P || !P->bMet);
 
 	if (bFirstMeeting)
 	{
@@ -1084,7 +1084,7 @@ void AFixHimPlayerController::StartDialogue()
 	}
 	ShowWidget(DialogueWidget, 20);
 	AFixHimHunk* Hunk = ActiveMalady->GetHunk();
-	if (Hunk)
+	if (Hunk && Hunk->IsPresent())
 	{
 		Hunk->SetPortraitLive(true);
 	}
@@ -1116,15 +1116,7 @@ void AFixHimPlayerController::AdvanceDialogue()
 
 void AFixHimPlayerController::HandleDialogueView(const FDialogueView& View)
 {
-	if (ActiveMalady && ActiveMalady->GetHunk())
-	{
-		// The wiring is quiet from the repair cue, several choices before the save is updated.
-		if (View.HunkId == ActiveMalady->HunkId && View.Sfx.Contains(TEXT("FixComplete")))
-		{
-			ActiveMalady->SettleWiring();
-		}
-		ActiveMalady->GetHunk()->ShowExpression(View);
-	}
+	if (ActiveMalady) ActiveMalady->ShowLine(View);
 	if (DialogueWidget)
 	{
 		DialogueWidget->ShowView(View);
@@ -1161,12 +1153,14 @@ void AFixHimPlayerController::HandleConversationEnded(const FString& HunkId, con
 	{
 		if (AFixHimHunk* Hunk = Malady->GetHunk())
 		{
-			Hunk->StopExpressions();
+			if (!Hunk->HasDeparture()) Hunk->StopExpressions();
 			Hunk->SetPortraitLive(false);
 		}
 		Malady->RefreshRepairState();
 	}
-	SetViewTargetWithBlend(GetPawn(), 0.7f, VTBlend_EaseInOut, 2.f);
+	// Preserve the last framing if he already went back inside his fixture.
+	const bool bInside = Malady && Malady->GetHunk() && !Malady->IsHunkPresent();
+	SetViewTargetWithBlend(GetPawn(), 0.7f, VTBlend_EaseInOut, 2.f, bInside);
 	RefreshRepairs();
 	if (Malady)
 	{

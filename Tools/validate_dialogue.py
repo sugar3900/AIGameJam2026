@@ -103,6 +103,27 @@ def validate_expressions(hid, nodes, errs, warns):
         for i, cue in enumerate(cues[nid]):
             if not isinstance(cue, str) or cue.count(">") > 1 or any(p not in poses for p in cue.split(">")):
                 errs.append(f"{nid}#{i}: unknown expression cue {cue!r}")
+    blush = data.get("blush", {})
+    if not isinstance(blush, dict):
+        errs.append("blush must map nodes to line tracks")
+        blush = {}
+    for nid, track in blush.items():
+        if nid not in lines or not isinstance(track, dict):
+            errs.append(f"{nid}: unknown or invalid blush track")
+            continue
+        for line, keys in track.items():
+            if (not re.fullmatch(r"0|[1-9][0-9]*", line) or int(line) >= len(lines[nid])
+                    or not isinstance(keys, list) or not keys):
+                errs.append(f"{nid}#{line}: invalid blush line or empty track")
+                continue
+            previous = 0
+            for key in keys:
+                if (not isinstance(key, list) or len(key) != 2 or type(key[0]) is not int
+                        or not previous < key[0] <= 2147483647 or type(key[1]) not in (int, float)
+                        or not 0 <= key[1] <= 1):
+                    errs.append(f"{nid}#{line}: expected increasing [positive frame, blush from 0 to 1]")
+                    break
+                previous = key[0]
     digest = hashlib.sha256(json.dumps(lines, sort_keys=True).encode()).hexdigest()
     if data.get("lines_sha256") != digest:
         warns.append(f"dialogue text changed. Review expressions before updating lines_sha256 to {digest}")
@@ -113,8 +134,12 @@ def validate(path, hunk_ids):
     d = json.load(open(path))
     hid = d.get("id", "?")
     nodes = d.get("nodes", {})
-    if d.get("look", {}).get("expressions"):
+    look = d.get("look", {})
+    if look.get("expressions"):
         validate_expressions(hid, nodes, errs, warns)
+    for effect, source in (("sleeve_fire", "sleeve"), ("spark_trail", "spark_arc")):
+        if look.get(effect) and not look.get(source):
+            errs.append(f"look.{effect} requires look.{source}")
 
     def ref(where, target):
         if target and target not in nodes:
@@ -190,8 +215,9 @@ def validate(path, hunk_ids):
             for tag in re.findall(r"\{sfx:([^}]*)\}", line):
                 check_sfx(f"{nid} inline {{sfx:{tag}}}", tag, errs)
             for gesture in re.findall(r"\{gesture:([^}]*)\}", line):
-                binding = {"PushGlasses": "push_glasses", "QuietPush": "quiet_push"}.get(gesture)
-                if not binding or not d.get("look", {}).get(binding):
+                binding = {"PushGlasses": "push_glasses", "QuietPush": "quiet_push",
+                           "Sleeve": "sleeve", "Fold": "depart", "Farewell": "farewell"}.get(gesture)
+                if not binding or not look.get(binding):
                     errs.append(f"{nid}: unbound gesture {gesture!r}")
             for tag in re.findall(r"\{([^}]*)\}", line):
                 if not re.match(r"(?:s?fx|gesture):", tag) and tag not in ("player", "name"):

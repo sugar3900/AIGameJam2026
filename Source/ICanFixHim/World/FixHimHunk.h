@@ -33,17 +33,16 @@ public:
 	void ApplyDefinition(const FHunkDefinition& Def);
 	void ShowExpression(const FDialogueView& View);
 	void StopExpressions();
+	/** Ease face colour from its current value to Amount (0 clear, 1 full blush). The next line can take over mid-fade. */
+	UFUNCTION(BlueprintCallable, Category="Performance")
+	void SetBlush(float Amount, float FadeSeconds = 0.65f);
 
-	/**
-	 * Gentle entrance: after a short beat he grows out of the fixture at From (world location, usually the malady's
-	 * centre) to his stand location with a soft ease, while sparkles spiral up and a soft chime plays. Total ~1.25 s.
-	 */
-	void Appear(const FVector& From);
+	/** Play the arrival from the fixture, or the style's default reveal. */
+	void Appear(const FVector& From, bool bRepaired = false);
+	float ArrivalSeconds() const;
+	bool HasDeparture() const;
 	void Appear() { Appear(GetActorLocation()); }
-	/**
-	 * bBubblePop: he swells slightly and pops like a soap bubble (sparkles, bubbles, BubblePop sound). Otherwise he
-	 * is hidden at once with no sound (day transitions, finale, debug).
-	 */
+	/** Pass false on a day change to stop all performance and hide immediately. */
 	void Disappear(bool bBubblePop = true);
 	/** Seconds from Appear() until he's fully grown in. */
 	static constexpr float AppearDelay = 0.3f;
@@ -101,6 +100,7 @@ private:
 	void SetForm(float Alpha, EEntrance Style);
 	EEntrance Enter = EEntrance::Bubble;
 	EEntrance Leave = EEntrance::Bubble;
+	TOptional<EVisibilityBasedAnimTickOption> IdleTickOption;
 	float FormAlpha = 0.f;
 	float LeaveStartForm = 1.f;
 	bool bLeaveFxPlayed = false;
@@ -112,7 +112,7 @@ private:
 	FLinearColor GlowColor = FLinearColor(1.f, 0.4f, 0.7f);
 	EPopAnim PopAnim = EPopAnim::None;
 	float PopTime = 0.f;
-	FVector AppearTo = FVector::ZeroVector;
+	FVector Fixture = FVector::ZeroVector;
 	bool bPresent = false;
 	bool bHasStill = false;
 	FTimerHandle StillTimer;

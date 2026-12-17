@@ -247,6 +247,13 @@ bool UFixHimDialogueSubsystem::LoadHunkFile(const FString& Path)
 		(*Look)->TryGetStringField(TEXT("idle"), Def.Idle);
 		(*Look)->TryGetStringField(TEXT("push_glasses"), Def.PushGlasses);
 		(*Look)->TryGetStringField(TEXT("quiet_push"), Def.QuietPush);
+		(*Look)->TryGetStringField(TEXT("arrive"), Def.Arrive);
+		(*Look)->TryGetStringField(TEXT("depart"), Def.Depart);
+		(*Look)->TryGetStringField(TEXT("farewell"), Def.Farewell);
+		(*Look)->TryGetStringField(TEXT("sleeve"), Def.Sleeve);
+		(*Look)->TryGetStringField(TEXT("sleeve_fire"), Def.SleeveFire);
+		(*Look)->TryGetStringField(TEXT("spark_arc"), Def.SparkArc);
+		(*Look)->TryGetStringField(TEXT("spark_trail"), Def.SparkTrail);
 		(*Look)->TryGetStringField(TEXT("portrait"), Def.Portrait);
 		(*Look)->TryGetBoolField(TEXT("expressions"), Def.bExpressions);
 		(*Look)->TryGetStringField(TEXT("entrance"), Def.Entrance);

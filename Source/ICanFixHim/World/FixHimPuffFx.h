@@ -11,6 +11,25 @@ class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
 class UPointLightComponent;
 class USkeletalMeshComponent;
+class UMaterialInterface;
+
+/** A single discharge. Wait for the evaluated fingertips, then latch the
+ * contact so the little roll at the end cannot strike a second arc. */
+struct FFingerSpark
+{
+	// Vertices 51 and 11253 in Wyatt's bind pose, in engine cm.
+	static inline const FVector Right{-49.726, 2.154, 80.108};
+	static inline const FVector Left{49.111, 2.418, 80.107};
+
+	float TouchedAt = -1.f;
+	float Power = 0.f;
+	float Span = 0.f;
+	float Contact = 0.f;
+	bool bFired = false;
+
+	/** True once for the sound, on the first visible discharge. */
+	bool Update(float Age, float Gap);
+};
 
 /** Which little burst to play. */
 enum class EFixHimPuffStyle : uint8
@@ -24,6 +43,8 @@ enum class EFixHimPuffStyle : uint8
 	/** Sparkles only: the body dissolves in a burst of glitter. */
 	SparkleOut,
 	RimSpark,
+	FingerSpark,
+	SleeveFire,
 	/** A cloud of black spores billowing out of the fixture. */
 	SporesIn,
 	/** The body vanishing in a puff of black spores. */
@@ -33,11 +54,7 @@ enum class EFixHimPuffStyle : uint8
 	SurgeOut
 };
 
-/**
- * Short-lived, self-destroying cosmetic burst built from engine primitives: additive sparkle sprites (M_Sparkle) and
- * translucent spheres (M_Translucent) as bubbles. No Niagara asset needed, so it stays code-only like the rest of the
- * game. Spawn with AFixHimPuffFx::Spawn; it ticks itself and is gone after a second or two.
- */
+/** Self-destroying bursts and short-lived effects attached to animated characters. */
 UCLASS(NotPlaceable, Transient)
 class ICANFIXHIM_API AFixHimPuffFx : public AActor
 {
@@ -49,13 +66,24 @@ public:
 	static AFixHimPuffFx* Spawn(UWorld* World, const FVector& Location, const FLinearColor& Color, EFixHimPuffStyle Style, float Size = 1.f);
 
 	static void SpawnBridgeSpark(USkeletalMeshComponent& Mesh);
+	static void SpawnFingerSpark(USkeletalMeshComponent& Mesh, UMaterialInterface* Material);
+	static void SpawnSleeveFire(USkeletalMeshComponent& Mesh, UMaterialInterface* Material);
 
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
+	static AFixHimPuffFx* Follow(USkeletalMeshComponent& Mesh, EFixHimPuffStyle Effect);
+	static AFixHimPuffFx* FollowCard(USkeletalMeshComponent& Mesh, EFixHimPuffStyle Effect, UMaterialInterface* Material);
+	void AddLight(const FLinearColor& Color, float Radius);
 	void TickBridgeSpark();
+	void TickFingerSpark();
+	void TickSleeveFire();
+	FFingerSpark Finger;
+	FVector CuffLocal = FVector::ZeroVector;
+	FVector CuffNormal = FVector::ZeroVector;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInstanceDynamic> CardMID;
 	TWeakObjectPtr<USkeletalMeshComponent> SparkMesh;
-	FVector BridgeLocal = FVector::ZeroVector;
+	FVector StartLocal = FVector::ZeroVector;
 	FVector PadLocal = FVector::ZeroVector;
 
 	void Build(const FLinearColor& Color, EFixHimPuffStyle InStyle, float Size);

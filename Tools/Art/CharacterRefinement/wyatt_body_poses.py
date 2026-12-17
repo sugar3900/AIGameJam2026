@@ -181,12 +181,14 @@ POSES = {
         Hand((-10, -33, 122), (0.91, -0.52, 0.13), (0.33, 0.21, 0.94), "cup", (-22, 2, -19)),
         (1, 2, -4),
     ),
+    # Keep opposite index pads together. In this grip the contact is at
+    # vertices 51 and 11253, not the centres of the distal phalanges.
     "Fidget": Pose(
         (4, -2, -5),
         (6, -6, -6),
         (7, 12, 4, 9),
-        Hand((-15.55, -28, 125), (0.89, -0.48, 0.20), (0.35, 0.95, -0.38), "fold", (-8, 6, -27)),
-        Hand((-14.55, -27, 124), (0.87, -0.52, 0.27), (0.4, 0.94, -0.05), "fold", (-8, 6, -27)),
+        Hand((-16.286, -26.281, 122.941), (0.89, -0.48, 0.20), (0.35, 0.95, -0.38), "fold", (-8, 6, -27)),
+        Hand((-14.923, -27.58, 122.895), (0.87, -0.52, 0.27), (0.4, 0.94, -0.05), "fold", (-8, 6, -27)),
         (-4, 4, 0),
     ),
 }
@@ -234,7 +236,7 @@ GRIPS = {
         4,
     ),
     "fold": Grip(
-        ((20, 32, 12, 4), (37, 49, 28, 4), (46, 55, 23, 2), (52, 54, 27, 1)),
+        ((8, 14, 6, 4), (44, 59, 31, 4), (49, 64, 29, 2), (54, 62, 29, 1)),
         ((30, 28), (26, 34), (13, 35)),
         5,
     ),
@@ -293,6 +295,8 @@ RESTS = {
     # Shoulders open after the repair. Keep a little weight off centre.
     "RestEasy": Pose((-5, -4, -7), (-3, -4, 3), (-6, -5, -3, -6), Low(10, 0, 20), Low(2, 2, 4), (4, 5, 1)),
 }
+# His shoulder is still up from the fire, but he meets the player's eyes.
+RESTS["RestCaught"] = RESTS["RestShy"]._replace(head=(0, 4, 11))
 
 # Fraction of the transition by which the right arm leads at its midpoint.
 # Negative means left first. In Shy, clear the left sleeve before reaching across.
@@ -415,12 +419,14 @@ ACCENTS = {
         shoulders=(3, 14, -4, -2),
         right=count._replace(wrist=(-21, -37, 134), aim=(0.08, -0.39, 0.93)),
     ),
+    # Compensate for shoulder-to-wrist follow-through in the middle
+    # of the roll as well as aligning the two stationary endpoints.
     "FidgetRoll": POSES["Fidget"]._replace(
-        chest=(5, -3, -6),
+        chest=(3, -0.5, -3.75),
         head=(9, -7, -7),
         shoulders=(7, 11, 6, 10),
-        right=POSES["Fidget"].right._replace(wrist=(-15.1, -28, 125), aim=(0.87, -0.46, 0.13)),
-        left=POSES["Fidget"].left._replace(wrist=(-14.1, -27, 126), aim=(0.88, -0.56, 0.29)),
+        right=POSES["Fidget"].right._replace(wrist=(-15.679, -25.444, 123.376), aim=(0.87, -0.46, 0.152)),
+        left=POSES["Fidget"].left._replace(wrist=(-15.567, -26.991, 122.636), aim=(0.88, -0.56, 0.295)),
     ),
     "PleadSoft": POSES["Plead"]._replace(
         chest=(8, -1, 6),

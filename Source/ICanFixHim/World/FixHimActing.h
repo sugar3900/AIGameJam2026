@@ -25,7 +25,9 @@ struct FDialogueActing
 
 	bool Load(const FHunkDefinition& Def, const USkeletalMeshComponent& Mesh);
 	void Show(const FDialogueView& View);
-	void Advance(float Seconds, TOptional<float> Playback);
+	/** True only on the approach to a new pair of touching fingers. */
+	bool Advance(float Seconds, TOptional<float> Playback);
+	bool HasFingerContact() const { return ContactAt >= 0.f && Frame >= ContactAt; }
 	void Reset();
 
 	const TArray<FJoint>& Snapshot() const { return Current; }
@@ -76,6 +78,8 @@ private:
 	FString Node, Voice;
 	int32 Line = INDEX_NONE;
 	int32 Rest = INDEX_NONE;
+	int32 Fidget = INDEX_NONE;
+	float ContactAt = -1.f;
 	int32 Head = INDEX_NONE;
 	int32 FromGuide = INDEX_NONE, CurrentGuide = INDEX_NONE;
 	float FromGuideWeight = 1.f, GuideWeight = 1.f;

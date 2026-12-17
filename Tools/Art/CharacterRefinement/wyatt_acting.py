@@ -242,6 +242,7 @@ TRAVEL = {
     "ApologySoft": 30,
     "Rest": 33,
     "RestShy": 41,
+    "RestCaught": 38,
     "RestWarm": 39,
     "RestAttentive": 36,
     "RestGuarded": 32,
@@ -276,7 +277,8 @@ def export():
     for node, tracks in lines.items():
         for line, keys in tracks.items():
             text = script[node]["lines"][int(line)]
-            assert int(line) >= 0 and "{gesture:" not in text and keys, (node, line)
+            assert int(line) >= 0 and keys, (node, line)
+            assert "{gesture:PushGlasses}" not in text and "{gesture:QuietPush}" not in text, (node, line)
             last = 0
             for frame, name, weight in keys:
                 assert frame > last and 0 < weight <= 1, (node, line)

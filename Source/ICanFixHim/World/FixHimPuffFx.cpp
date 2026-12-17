@@ -1,6 +1,7 @@
 // I Can Fix Him - AI Game Jam 2026
 
 #include "World/FixHimPuffFx.h"
+#include "Audio/FixHimSfxSubsystem.h"
 #include "Core/FixHimAssets.h"
 #include "World/FixHimGesture.h"
 #include "Components/SkeletalMeshComponent.h"
@@ -37,20 +38,161 @@ AFixHimPuffFx* AFixHimPuffFx::Spawn(UWorld* World, const FVector& Location, cons
 	return Fx;
 }
 
-// Follow both ends of the short arc after the character's bone transforms are finalized.
-void AFixHimPuffFx::SpawnBridgeSpark(USkeletalMeshComponent& Mesh)
+AFixHimPuffFx* AFixHimPuffFx::Follow(USkeletalMeshComponent& Mesh, EFixHimPuffStyle Effect)
 {
-	const int32 Head = Mesh.GetBoneIndex(TEXT("head")), Index = Mesh.GetBoneIndex(TEXT("index_03_r"));
-	UStaticMesh* Cube = FixHim::Assets::ShapeMesh(TEXT("cube"));
-	if (!Cube || Head == INDEX_NONE || Index == INDEX_NONE || !Mesh.GetWorld()) return;
+	if (!Mesh.GetWorld() || !Mesh.GetSkeletalMeshAsset()) return nullptr;
 	auto* Fx = Mesh.GetWorld()->SpawnActor<AFixHimPuffFx>();
-	if (!Fx) return;
-	Fx->Style = EFixHimPuffStyle::RimSpark;
+	if (!Fx) return nullptr;
+	Fx->Style = Effect;
 	Fx->SetTickGroup(TG_PostUpdateWork);
 	Fx->AddTickPrerequisiteComponent(&Mesh);
 	Fx->SparkMesh = &Mesh;
+	return Fx;
+}
+
+void AFixHimPuffFx::AddLight(const FLinearColor& Color, float Radius)
+{
+	SurgeLight = NewObject<UPointLightComponent>(this);
+	SurgeLight->SetupAttachment(GetRootComponent());
+	SurgeLight->SetLightColor(Color);
+	SurgeLight->SetAttenuationRadius(Radius);
+	SurgeLight->SetCastShadows(false);
+	SurgeLight->SetIntensity(0.f);
+	SurgeLight->RegisterComponent();
+}
+
+AFixHimPuffFx* AFixHimPuffFx::FollowCard(USkeletalMeshComponent& Mesh, EFixHimPuffStyle Effect, UMaterialInterface* Material)
+{
+	UStaticMesh* Plane = FixHim::Assets::ShapeMesh(TEXT("plane"));
+	if (!Plane || !Material) return nullptr;
+	auto* Fx = Follow(Mesh, Effect);
+	if (!Fx) return nullptr;
+	Fx->CardMID = UMaterialInstanceDynamic::Create(Material, Fx);
+	Fx->Parts.Add(FixHim::Assets::AddEffectCard(*Fx, Plane, Fx->CardMID));
+	return Fx;
+}
+
+void AFixHimPuffFx::SpawnSleeveFire(USkeletalMeshComponent& Mesh, UMaterialInterface* Material)
+{
+	const int32 Arm = Mesh.GetBoneIndex(TEXT("upperarm_l"));
+	if (Arm == INDEX_NONE) return;
+	auto* Fx = FollowCard(Mesh, EFixHimPuffStyle::SleeveFire, Material);
+	if (!Fx) return;
+	const FTransform Ref(Mesh.GetSkeletalMeshAsset()->GetComposedRefPoseMatrix(Arm));
+	Fx->CuffLocal = Ref.InverseTransformPosition(FVector(27., 3., 126.));
+	Fx->CuffNormal = Ref.InverseTransformVectorNoScale(FVector(.16, .72, .68).GetSafeNormal());
+	Fx->AddLight(FLinearColor(1.f, .34f, .06f), 22.f);
+}
+
+void AFixHimPuffFx::TickSleeveFire()
+{
+	auto* Mesh = SparkMesh.Get();
+	const auto* Body = Mesh ? Cast<UFixHimGesture>(Mesh->GetAnimInstance()) : nullptr;
+	if (!Body || Body->Encounter.Clip != FEncounterGesture::EClip::Sleeve ||
+		Body->Encounter.Frame >= 88.f || Mesh->GetOwner()->IsHidden())
+	{
+		Destroy();
+		return;
+	}
+	// Sample clip time so a hitch cannot leave a flame over a closed hand.
+	const float F = Body->Encounter.Frame;
+	auto Ramp = [F](float A, float B) { return FMath::SmoothStep(A, B, F); };
+	const float Presence = Body->Encounter.Weight();
+	const float Heat = (1.f - Ramp(33.f, 37.f) + .57f * Ramp(39.f, 44.f))
+		* (1.f - Ramp(46.f, 50.f)) * Presence;
+
+	// Stay tangent to the rolled edge as the forearm folds across the
+	// waist. The flame rises against gravity, independent of arm roll.
+	const FTransform Arm = Mesh->GetSocketTransform(TEXT("upperarm_l"));
+	const FVector Anchor = Arm.TransformPosition(CuffLocal);
+	const FVector Normal = Arm.TransformVectorNoScale(CuffNormal);
+	const FVector Up = FVector::UpVector;
+	const FVector Out = (Normal + Mesh->GetRightVector() * .28).GetSafeNormal2D();
+	const FVector Right = FVector::CrossProduct(Out, Up);
+	const FVector Rise = (Up + Out * .33).GetSafeNormal();
+	SetActorLocation(Anchor + Normal * .16);
+	Parts[0]->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXY(Right, Rise).ToQuat(),
+		GetActorLocation() + Rise * 10.2, FVector(.26, .34, 1.)));
+	Parts[0]->SetVisibility(Presence > .01f);
+	CardMID->SetScalarParameterValue(TEXT("Frame"), F);
+	CardMID->SetScalarParameterValue(TEXT("Heat"), Heat);
+	CardMID->SetScalarParameterValue(TEXT("Presence"), Presence * (1.f - Ramp(80.f, 88.f)));
+	SurgeLight->SetRelativeLocation(Out * 3.5 + Up * 2.5);
+	SurgeLight->SetIntensity(Heat * (5.8f + .66f * FMath::Sin(F * .87f) + .55f * FMath::Sin(F * 1.16f)));
+}
+
+bool FFingerSpark::Update(float Age, float Gap)
+{
+	if (TouchedAt < 0.f && Gap <= .60f) TouchedAt = Age;
+	const bool bTouch = TouchedAt >= 0.f;
+	Span = bTouch ? 0.f : Gap;
+	Contact = bTouch ? FMath::Clamp((Age - TouchedAt) / .15f, 0.f, 1.f) : 0.f;
+	Power = bTouch ? 1.f - FMath::SmoothStep(.06f, 1.f, Contact) : 1.f - FMath::SmoothStep(4.4f, 7.4f, Gap);
+	if (bFired || Power <= .02f) return false;
+	bFired = true;
+	return true;
+}
+
+void AFixHimPuffFx::SpawnFingerSpark(USkeletalMeshComponent& Mesh, UMaterialInterface* Material)
+{
+	const int32 Left = Mesh.GetBoneIndex(TEXT("index_03_l"));
+	const int32 Right = Mesh.GetBoneIndex(TEXT("index_03_r"));
+	if (Left == INDEX_NONE || Right == INDEX_NONE) return;
+	auto* Fx = FollowCard(Mesh, EFixHimPuffStyle::FingerSpark, Material);
+	if (!Fx) return;
 	const auto* Model = Mesh.GetSkeletalMeshAsset();
-	Fx->BridgeLocal = FTransform(Model->GetComposedRefPoseMatrix(Head)).InverseTransformPosition(FGlassesGesture::Bridge);
+	Fx->StartLocal = FTransform(Model->GetComposedRefPoseMatrix(Left)).InverseTransformPosition(FFingerSpark::Left);
+	Fx->PadLocal = FTransform(Model->GetComposedRefPoseMatrix(Right)).InverseTransformPosition(FFingerSpark::Right);
+	Fx->AddLight(FLinearColor(.28f, .39f, 1.f), 7.f);
+}
+
+void AFixHimPuffFx::TickFingerSpark()
+{
+	auto* Mesh = SparkMesh.Get();
+	const auto* Body = Mesh ? Cast<UFixHimGesture>(Mesh->GetAnimInstance()) : nullptr;
+	if (!Body || Body->bWiringQuiet || Body->Encounter.Leaving() || Mesh->GetOwner()->IsHidden() ||
+		!Body->Acting.HasFingerContact() || Age > .50f)
+	{
+		Destroy();
+		return;
+	}
+
+	const FVector Left = Mesh->GetSocketTransform(TEXT("index_03_l")).TransformPosition(StartLocal);
+	const FVector Right = Mesh->GetSocketTransform(TEXT("index_03_r")).TransformPosition(PadLocal);
+	const FVector Center = (Left + Right) * .5;
+	if (Finger.Update(Age, FVector::Dist(Left, Right)))
+		FixHim::SfxAt(Mesh, TEXT("Spark"), Center, .24f, .05f);
+	if (Finger.Contact >= 1.f)
+	{
+		Destroy();
+		return;
+	}
+
+	// Local X runs from one moving pad to the other. Once the gap is
+	// gone use a stable basis for the drifting motes.
+	const FVector Axis = Finger.Span > 0.f ? (Left - Right).GetSafeNormal() : Mesh->GetForwardVector();
+	const FVector Front = Mesh->GetRightVector();
+	SetActorLocation(Center + Front * .16);
+	Parts[0]->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXY(Axis, FVector::UpVector).ToQuat(),
+		GetActorLocation(), FVector((Finger.Span + 6.) * .01, .07, 1.)));
+	Parts[0]->SetVisibility(Finger.Power > .02f);
+	CardMID->SetScalarParameterValue(TEXT("Span"), Finger.Span);
+	CardMID->SetScalarParameterValue(TEXT("Contact"), Finger.Contact);
+	CardMID->SetScalarParameterValue(TEXT("Power"), Finger.Power);
+	SurgeLight->SetRelativeLocation(Front * 1.1 + FVector::UpVector * .4);
+	SurgeLight->SetIntensity(.52f * Finger.Power);
+}
+
+void AFixHimPuffFx::SpawnBridgeSpark(USkeletalMeshComponent& Mesh)
+{
+	const int32 From = Mesh.GetBoneIndex(TEXT("head"));
+	const int32 Index = Mesh.GetBoneIndex(TEXT("index_03_r"));
+	UStaticMesh* Cube = FixHim::Assets::ShapeMesh(TEXT("cube"));
+	if (!Cube || From == INDEX_NONE || Index == INDEX_NONE) return;
+	auto* Fx = Follow(Mesh, EFixHimPuffStyle::RimSpark);
+	if (!Fx) return;
+	const auto* Model = Mesh.GetSkeletalMeshAsset();
+	Fx->StartLocal = FTransform(Model->GetComposedRefPoseMatrix(From)).InverseTransformPosition(FGlassesGesture::Bridge);
 	Fx->PadLocal = FTransform(Model->GetComposedRefPoseMatrix(Index)).InverseTransformPosition(FGlassesGesture::Pad);
 	const FLinearColor Ice(.21f, .50f, 1.f);
 	auto* Arc = FixHim::Assets::MakeFlat(Fx, Ice, Ice * 105.f, .2f);
@@ -66,45 +208,39 @@ void AFixHimPuffFx::SpawnBridgeSpark(USkeletalMeshComponent& Mesh)
 		Segment->RegisterComponent();
 		Fx->Parts.Add(Segment);
 	}
-	Fx->SurgeLight = NewObject<UPointLightComponent>(Fx);
-	Fx->SurgeLight->SetupAttachment(Fx->GetRootComponent());
-	Fx->SurgeLight->SetLightColor(Ice);
-	Fx->SurgeLight->SetAttenuationRadius(6.f);
-	Fx->SurgeLight->SetCastShadows(false);
-	Fx->SurgeLight->SetIntensity(0.f);
-	Fx->SurgeLight->RegisterComponent();
+	Fx->AddLight(Ice, 6.f);
 }
 
 void AFixHimPuffFx::TickBridgeSpark()
 {
 	auto* Mesh = SparkMesh.Get();
-	auto* Body = Mesh ? Cast<UFixHimGesture>(Mesh->GetAnimInstance()) : nullptr;
-	if (!Body || !Body->State.bPlaying || Body->State.Frame < 69.f || Body->State.Frame >= 75.f || Age > .3f)
+	const auto* Body = Mesh ? Cast<UFixHimGesture>(Mesh->GetAnimInstance()) : nullptr;
+	if (!Body || Body->bWiringQuiet || Body->Encounter.Leaving() || Mesh->GetOwner()->IsHidden() ||
+		!Body->State.bPlaying || Body->State.Frame < 69.f || Body->State.Frame >= 75.f || Age > .3f)
 	{
 		Destroy();
 		return;
 	}
-	const auto& State = Body->State;
-	const FVector Start = Mesh->GetSocketTransform(TEXT("head")).TransformPosition(BridgeLocal);
+	const float F = Body->State.Frame;
+	const FVector Start = Mesh->GetSocketTransform(TEXT("head")).TransformPosition(StartLocal);
 	const FVector End = Mesh->GetSocketTransform(TEXT("index_03_r")).TransformPosition(PadLocal);
 	const FVector Span = End - Start;
 	const FVector Front = Mesh->GetRightVector();
 	const FVector Side = FVector::CrossProduct(Span, Front).GetSafeNormal();
-	const float Strength = 1.f - FMath::SmoothStep(72.f, 75.f, State.Frame);
-	const float Bend = FMath::Min(Span.Size() * .21, .32) * (State.Frame < 72.f ? 1.f : -1.f);
 	constexpr double Kinks[] = {0., .45, -.82, .86, -.65, .36, 0.};
+	const float Strength = 1.f - FMath::SmoothStep(72.f, 75.f, F);
+	const double Bend = FMath::Min(Span.Size() * .21, .32) * (F < 72.f ? 1.f : -1.f);
 	const double Width = .0017 * Strength;
 	SetActorLocation(Start + Span * .5 + Front * .45);
 	SurgeLight->SetIntensity(1.2f * Strength);
 	FVector Prev = Start;
-	for (int32 I = 0; I < Parts.Num(); ++I)
+	for (int32 I = 1; I <= 6; ++I)
 	{
-		const double T = double(I + 1) / Parts.Num();
-		const FVector Next = Start + Span * T + Side * (Bend * Kinks[I + 1]);
-		const FVector Segment = Next - Prev;
-		Parts[I]->SetWorldTransform(FTransform(Segment.Rotation(), (Prev + Next) * .5,
-			FVector(Segment.Size() * .01 + Width * .45, Width, Width)));
-		Parts[I]->SetVisibility(true);
+		const FVector Next = Start + Span * (double(I) / 6.) + Side * (Bend * Kinks[I]);
+		const FVector Ray = Next - Prev;
+		Parts[I - 1]->SetVisibility(Width > .00012);
+		Parts[I - 1]->SetWorldTransform(FTransform(Ray.Rotation(), (Prev + Next) * .5,
+			FVector(Ray.Size() * .01 + Width * .45, Width, Width)));
 		Prev = Next;
 	}
 }
@@ -332,10 +468,12 @@ void AFixHimPuffFx::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
-	if (Style == EFixHimPuffStyle::RimSpark)
+	switch (Style)
 	{
-		TickBridgeSpark();
-		return;
+	case EFixHimPuffStyle::SleeveFire: return TickSleeveFire();
+	case EFixHimPuffStyle::FingerSpark: return TickFingerSpark();
+	case EFixHimPuffStyle::RimSpark: return TickBridgeSpark();
+	default: break;
 	}
 	const bool bPop = Style == EFixHimPuffStyle::BubblePop || Style == EFixHimPuffStyle::SparkleOut;
 

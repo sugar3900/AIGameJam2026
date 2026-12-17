@@ -12,6 +12,13 @@
         "idle": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Dialogue",
         "push_glasses": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_PushGlasses",
         "quiet_push": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_QuietPush",
+        "arrive": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Arrive",
+        "depart": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Depart",
+        "farewell": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Farewell",
+        "sleeve": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Sleeve",
+        "sleeve_fire": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/M_Wyatt_Cinder",
+        "spark_arc": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/M_Wyatt_Arc",
+        "spark_trail": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/M_Wyatt_Trail",
         "entrance": "surge",
         "skin": "#F1D3BC",
         "shirt": "#C68E5A",
@@ -63,7 +70,7 @@
 
         "v1": {
             "lines": [
-                "*{sfx:Spark}The fuse box pops. Sparks rain down. A slight, boyish guy with a mop of fluffy strawberry-blond hair tumbles out of it, patting out a small fire on the singed sleeve of his coat.*",
+                "*{gesture:Sleeve}{sfx:Spark}The fuse box pops. Sparks rain down. A slight, boyish guy with a mop of fluffy strawberry-blond hair tumbles out of it, patting out a small fire on the singed sleeve of his coat.*",
                 "*His round copper-rimmed glasses are on crooked. Below his rolled-up sleeves, his forearms aren't skin. They're braided cable: red, copper and dark grey.*",
                 "Whoa! Sorry! Hi! G'day. Sorry. Is this the doorbell? I was aiming for the doorbell.",
                 "You: This is the living room. There is no doorbell.",
@@ -295,7 +302,7 @@
                 "Sorry! Sorry. That's a thing my body does. When someone's nice to me.",
                 "*Your hair is standing on end. So is his. His glasses have slid right down to the tip of his nose. You both look like dandelions.*",
                 "It was really nice meeting you. Can I use your first name? Is that... alright? Great. Sorry. Bye.",
-                "*He folds himself back into the fuse box. The door shuts. Then, very quietly, it opens again.*",
+                "*{gesture:Fold}He folds himself back into the fuse box. The door shuts. Then, very quietly, it opens again.*",
                 "Bye."
             ],
             "end": true
@@ -1122,7 +1129,7 @@
                 "No. I'm not staying. You'd have me patching things for you forever, and I'd let you. I'd say yes every time.",
                 "*He kisses your forehead.*",
                 "Yeah, nah. Look after the wiring. I'll know if you don't.",
-                "*The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
+                "*{gesture:Farewell}The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
             ],
             "ending": "romance_failure"
         },
@@ -1131,7 +1138,7 @@
                 "*He searches your face. Then he nods, slowly.*",
                 "Yeah. You're right. You always know what the wiring needs.",
                 "I love you too. Said it first go. Did you notice? Didn't even ask if that was alright.",
-                "*{sfx:Kiss}He kisses you once, warm, no zap. The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
+                "*{gesture:Farewell}{sfx:Kiss}He kisses you once, warm, no zap. The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
             ],
             "ending": "romance_failure"
         },
@@ -1140,7 +1147,7 @@
                 "*He grins and gives you a very Australian thumbs up.*",
                 "Best mate I've ever had, alive or... whatever this was.",
                 "Keep the dehumidifier by the window, yeah? Thanks for sorting that socket. And tell the toaster I forgive it.",
-                "*He goes out in a warm, steady glow. No spark. No flicker. Gone, the way a light goes when someone switches it off properly.*"
+                "*{gesture:Farewell}He goes out in a warm, steady glow. No spark. No flicker. Gone, the way a light goes when someone switches it off properly.*"
             ],
             "ending": "friend_success"
         },
@@ -1151,7 +1158,7 @@
                 "Nobody's ever... yeah. Thanks.",
                 "Then I'll go. Not because I want to leave. Because I can. Because I said the thing.",
                 "No worries. And for once I actually mean it.",
-                "*A soft, steady glow. Then nothing. The porch light flickers twice, just to say bye.*"
+                "*{gesture:Farewell}A soft, steady glow. Then nothing. The porch light flickers twice, just to say bye.*"
             ],
             "ending": "friend_success"
         },
@@ -1160,7 +1167,7 @@
                 "Up to me? Okay. Then I'll go.",
                 "I'm not staying for someone who waits till the house is on fire to listen.",
                 "*He says it gently. He doesn't say sorry. He has never been prouder of himself.*",
-                "*He's gone before you can answer. Taped to the fuse box is a note in very neat capitals: NO WORRIES. (SOME WORRIES.) -W*"
+                "*{gesture:Farewell}He's gone before you can answer. Taped to the fuse box is a note in very neat capitals: NO WORRIES. (SOME WORRIES.) -W*"
             ],
             "ending": "friend_failure"
         },

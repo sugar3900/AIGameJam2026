@@ -11,6 +11,7 @@ class UCameraComponent;
 class UPointLightComponent;
 class UMaterialInterface;
 class AFixHimHunk;
+struct FDialogueView;
 
 /** Procedural "this is broken" dressing played until the malady is repaired. */
 UENUM(BlueprintType)
@@ -37,6 +38,7 @@ public:
 
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	virtual void CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult) override;
 	virtual void Interact(AFixHimPlayerController* Player) override;
 	virtual FText GetPrompt() const override;
 	virtual EFixHimInteractionAction GetInteractionAction() const override;
@@ -146,12 +148,15 @@ public:
 
 	/** Refresh the broken/fixed dressing from save data. */
 	void RefreshRepairState();
-	/** Stop the fuse box bursts during the scene before the ending commits the repair. */
-	void SettleWiring() { bWiringQuiet = true; }
+	/** Coordinate dialogue cues with the physical fixture and its occupant. */
+	void ShowLine(const FDialogueView& View);
 	bool IsRepaired() const { return bRepaired; }
 
 private:
 	void BuildBrokenFx();
+	void FindPanelDoor();
+	void BuildFuseBox();
+	void TickFuseBox(float Glint);
 	void FrameCamera();
 	void TickBrokenFx(float DeltaSeconds);
 	FVector FindStandLocation(const FVector& Around, float Scale) const;
@@ -171,6 +176,10 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UPointLightComponent> FxLight;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UMaterialInstanceDynamic> FuseArc;
+	FVector FuseOrigin = FVector::ZeroVector;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UStaticMeshComponent> Ripple;
@@ -205,6 +214,10 @@ private:
 	FText HunkName;
 	bool bRepaired = false;
 	bool bWiringQuiet = false;
+	TWeakObjectPtr<AFixHimInteractable> PanelDoor;
+	float FoldFrame = -1.f;
+	float ReplyAt = -1.f;
+	bool bEmptyPanel = false;
 	bool bRepairKnown = false;
 	float FxTime = 0.f;
 };

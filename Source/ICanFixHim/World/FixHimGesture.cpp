@@ -32,6 +32,8 @@ namespace
 		explicit FDialoguePoseProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
 		UAnimSequence* Idle = nullptr;
 		UAnimSequence* Push = nullptr;
+		UAnimSequence* Clip = nullptr;
+		float ClipTime = 0.f, ClipWeight = 0.f;
 		TArray<FDialogueActing::FJoint> Acting;
 		float IdleTime = 0.f, Time = 0.f, Weight = 0.f;
 
@@ -45,6 +47,9 @@ namespace
 			IdleTime = Body->IdleTime;
 			Time = Body->State.BodyFrame() / 30.f;
 			Weight = Body->State.BodyWeight();
+			Clip = Body->ActiveClip();
+			ClipWeight = Body->Encounter.Weight();
+			ClipTime = FMath::Max(0.f, Body->Encounter.Frame) / 30.f;
 		}
 
 		virtual bool Evaluate(FPoseContext& Output) override
@@ -64,14 +69,17 @@ namespace
 					Bone.SetRotation(Joint.Apply(Bone.GetRotation()));
 				}
 			}
-			if (Weight > 0.f && Push)
+			auto Blend = [&](UAnimSequence* Sequence, float Seconds, float Alpha)
 			{
+				if (!Sequence || Alpha <= 0.f) return;
 				FPoseContext Gesture(Output);
 				Gesture.ResetToRefPose();
 				FAnimationPoseData Layer(Gesture);
-				Push->GetAnimationPose(Layer, FAnimExtractContext(double(Time)));
-				FAnimationRuntime::BlendTwoPosesTogetherInPlace(Base, Layer, 1.f - Weight);
-			}
+				Sequence->GetAnimationPose(Layer, FAnimExtractContext(double(Seconds)));
+				FAnimationRuntime::BlendTwoPosesTogetherInPlace(Base, Layer, 1.f - Alpha);
+			};
+			Blend(Push, Time, Weight);
+			Blend(Clip, ClipTime, ClipWeight);
 			return true;
 		}
 	};
@@ -186,12 +194,69 @@ void FGlassesGesture::ApplyCurlPose(USkeletalMeshComponent& Mesh) const
 	}
 }
 
+void FEncounterGesture::Start(EClip Which, float Delay)
+{
+	Clip = Which;
+	Frame = -Delay;
+	Release = -1.f;
+}
+
+void FEncounterGesture::Advance(float Seconds)
+{
+	if (Clip == EClip::None) return;
+	Frame += Seconds * 30.f;
+	if (Release > 0.f) Release = FMath::Max(0.f, Release - Seconds * 30.f);
+	if (Clip == EClip::Sleeve && (Frame >= 92.f || Release == 0.f))
+		*this = {};
+}
+
+float FEncounterGesture::Weight() const
+{
+	switch (Clip)
+	{
+	case EClip::Arrive:
+		return 1.f - FMath::SmoothStep(48.f, End, Frame);
+	case EClip::Sleeve:
+		return FMath::SmoothStep(0.f, 9.f, Frame) * (1.f - FMath::SmoothStep(75.f, 92.f, Frame))
+			* (Release >= 0.f ? FMath::SmoothStep(0.f, Fade, Release) : 1.f);
+	case EClip::Depart:
+	case EClip::Farewell:
+		return FMath::SmoothStep(0.f, 16.f, Frame);
+	default:
+		return 0.f;
+	}
+}
+
+UAnimSequence* UFixHimGesture::ActiveClip() const
+{
+	switch (Encounter.Clip)
+	{
+	case FEncounterGesture::EClip::Arrive: return Arrive;
+	case FEncounterGesture::EClip::Sleeve: return Sleeve;
+	case FEncounterGesture::EClip::Depart: return Depart;
+	case FEncounterGesture::EClip::Farewell: return Farewell;
+	default: return nullptr;
+	}
+}
+
 void UFixHimGesture::Step(USkeletalMeshComponent& Mesh, float Seconds)
 {
 	if (!Idle || !Push) return;
+	const float Previous = Encounter.Frame;
+	Encounter.Advance(Seconds);
+	auto Crossed = [&](float Mark) { return Previous < Mark && Encounter.Frame >= Mark && Encounter.Frame < Mark + 6.f; };
+	using EClip = FEncounterGesture::EClip;
+	if (Encounter.Clip == EClip::Arrive && Crossed(19.f))
+		FixHim::SfxAt(&Mesh, TEXT("Thud"), Mesh.GetComponentLocation(), .45f, .03f);
+	if (Encounter.Clip == EClip::Sleeve && Encounter.Release < 0.f && Crossed(49.f))
+		FixHim::SfxAt(&Mesh, TEXT("Sizzle"), Mesh.GetSocketLocation(TEXT("lowerarm_l")), .32f, .04f);
 	IdleTime = FMath::Fmod(IdleTime + Seconds, Idle->GetPlayLength());
 	const auto* Voice = Acting.VoiceKey().IsEmpty() ? nullptr : UFixHimVoiceSubsystem::Get(GetWorld());
-	Acting.Advance(Seconds, Voice ? Voice->PlaybackSeconds(Acting.VoiceKey()) : TOptional<float>());
+	const bool bTouch = Acting.Advance(Seconds, Voice ? Voice->PlaybackSeconds(Acting.VoiceKey()) : TOptional<float>());
+	if (bTouch && !bWiringQuiet && !Encounter.Leaving())
+	{
+		AFixHimPuffFx::SpawnFingerSpark(Mesh, SparkArc);
+	}
 	if (State.bQuiet && !QuietPush)
 	{
 		Stop(Mesh);
@@ -202,7 +267,7 @@ void UFixHimGesture::Step(USkeletalMeshComponent& Mesh, float Seconds)
 	if (!bWasActive && State.Weight == 0.f) return;
 	Mesh.SetMorphTarget(TEXT("GlassesSlip"), State.Slip());
 	State.ApplyCurlPose(Mesh);
-	if (bContact)
+	if (bContact && !bWiringQuiet && !Encounter.Leaving())
 	{
 		AFixHimPuffFx::SpawnBridgeSpark(Mesh);
 		if (auto* Sfx = GetWorld()->GetGameInstance()->GetSubsystem<UFixHimSfxSubsystem>())
@@ -213,6 +278,8 @@ void UFixHimGesture::Step(USkeletalMeshComponent& Mesh, float Seconds)
 void UFixHimGesture::Stop(USkeletalMeshComponent& Mesh)
 {
 	State = {};
+	Encounter = {};
+	bPlayedSleeve = false;
 	Acting.Reset();
 	Mesh.SetMorphTarget(TEXT("GlassesSlip"), 0.f);
 	State.ApplyCurlPose(Mesh);

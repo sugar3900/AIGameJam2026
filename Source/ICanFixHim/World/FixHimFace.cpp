@@ -75,6 +75,7 @@ void FFixHimFace::Speak(FPose& Weights, const FSpeech& Track, float Time)
 		Value = FMath::Lerp(Value, Sample, Mix);
 	}
 	// Retain the smile in the corners while letting a P, B or M close the lips.
+	if (float* Shadow = Weights.Find(TEXT("Tooth Shadow"))) *Shadow *= 1.f - Mix;
 	const float Teeth = Weights.FindRef(TEXT("mouthSmileTeeth"));
 	Weights.Add(TEXT("mouthSmileTeeth"), Teeth * (1.f - Mix));
 	const float Scale = FMath::Lerp(1.f, .78f - .44f * Weights.FindRef(TEXT("mouthPucker")), Mix);
@@ -158,9 +159,72 @@ bool FFixHimFace::Load(const FHunkDefinition& Def, const USkeletalMeshComponent&
 			Track.Add(MoveTemp(Cue));
 		}
 	}
+	LoadBlush(*Root);
+	FaceSlot = Mesh.GetMaterialIndex(TEXT("Wyatt_Face"));
 	LoadSpeech(Def.Id, Mesh);
 	TrimSlot = Mesh.GetMaterialIndex(TEXT("Wyatt_Trim"));
 	return !Cues.IsEmpty();
+}
+
+void FFixHimFace::LoadBlush(const FJsonObject& Root)
+{
+	const TSharedPtr<FJsonObject>* Tracks;
+	if (!Root.TryGetObjectField(TEXT("blush"), Tracks)) return;
+	for (const auto& Pair : (*Tracks)->Values)
+	{
+		auto* Track = Cues.Find(FString(*Pair.Key));
+		const TSharedPtr<FJsonObject>* Lines;
+		if (!Track || !Pair.Value->TryGetObject(Lines)) continue;
+		for (const auto& Entry : (*Lines)->Values)
+		{
+			const TArray<TSharedPtr<FJsonValue>>* Keys;
+			int32 Index;
+			if (!LexTryParseString(Index, *Entry.Key) || !Track->IsValidIndex(Index) ||
+				!Entry.Value->TryGetArray(Keys)) continue;
+			TArray<FBlushKey> Parsed;
+			float Previous = 0.f;
+			for (const auto& Key : *Keys)
+			{
+				const TArray<TSharedPtr<FJsonValue>>* Fields;
+				FBlushKey Mark;
+				if (!Key->TryGetArray(Fields) || Fields->Num() != 2 ||
+					!(*Fields)[0]->TryGetNumber(Mark.Frame) || !(*Fields)[1]->TryGetNumber(Mark.Amount) ||
+					!FMath::IsFinite(Mark.Frame) || Mark.Frame <= Previous ||
+					!FMath::IsWithinInclusive(Mark.Amount, 0.f, 1.f)) break;
+				Parsed.Add(Mark);
+				Previous = Mark.Frame;
+			}
+			if (Parsed.Num() == Keys->Num()) (*Track)[Index].Blush = MoveTemp(Parsed);
+		}
+	}
+}
+
+void FFixHimFace::SetBlush(float Amount, float Seconds)
+{
+	BlushFrom = Blush;
+	BlushFrame = 0.f;
+	Warmth = {{FMath::Max(0.f, Seconds * 30.f), FMath::Clamp(Amount, 0.f, 1.f)}};
+}
+
+void FFixHimFace::TickBlush(USkeletalMeshComponent& Mesh, float Seconds)
+{
+	if (Warmth.IsEmpty()) return;
+	BlushFrame += Seconds * 30.f;
+	FBlushKey A{0.f, BlushFrom};
+	for (const auto& B : Warmth)
+	{
+		if (BlushFrame < B.Frame)
+		{
+			Blush = FMath::Lerp(A.Amount, B.Amount, FMath::SmoothStep(A.Frame, B.Frame, BlushFrame));
+			break;
+		}
+		Blush = B.Amount;
+		A = B;
+	}
+	if (BlushFrame >= Warmth.Last().Frame) Warmth.Reset();
+	if (FaceSlot != INDEX_NONE)
+		if (auto* Skin = Cast<UMaterialInstanceDynamic>(Mesh.GetMaterial(FaceSlot)))
+			Skin->SetScalarParameterValue(TEXT("Blush"), Blush);
 }
 
 void FFixHimFace::UpdateTeeth(USkeletalMeshComponent& Mesh, const FPose& Weights) const
@@ -171,7 +235,9 @@ void FFixHimFace::UpdateTeeth(USkeletalMeshComponent& Mesh, const FPose& Weights
 	{
 		// Measured vertical separation of the middle lip vertices in Wyatt.blend, in cm.
 		const float Gap = 1.477f * Weights.FindRef(TEXT("jawOpen")) + .760f * Weights.FindRef(TEXT("mouthSmileTeeth"));
-		const float Light = FMath::Lerp(.14f, 1.f, FMath::SmoothStep(0.f, .76f, Gap));
+		// The lifted lower lip in a gasp covers the bottom row even with the jaw open.
+		const float Exposure = (1.f - Weights.FindRef(TEXT("Tooth Shadow"))) * FMath::SmoothStep(0.f, .76f, Gap);
+		const float Light = FMath::Lerp(.14f, 1.f, Exposure);
 		Trim->SetScalarParameterValue(TEXT("ToothLight"), Light);
 	}
 }
@@ -185,6 +251,16 @@ void FFixHimFace::BlendTo(const FString& Name, float Seconds)
 	Duration = Seconds;
 }
 
+void FFixHimFace::BeginArrival(USkeletalMeshComponent& Mesh, const FEncounterGesture& Motion)
+{
+	// Send the opening pose with the first render state. Starting with an empty
+	// face and blending during pre-roll can flip UE's GPU morph buffers before
+	// the first one has been filled.
+	BlinkTime = -2.9f;
+	BlendTo(TEXT("Neutral"), 0.f);
+	Tick(Mesh, 0.f, {}, nullptr, {}, &Motion);
+}
+
 void FFixHimFace::Show(const FDialogueView& View)
 {
 	if (Line == View.LineIndex && Node == View.NodeId && !View.bIsReturn) return;
@@ -196,7 +272,18 @@ void FFixHimFace::Show(const FDialogueView& View)
 	ActiveKey = !bReturning && View.Speaker == EDialogueSpeaker::Hunk
 		? UFixHimVoiceSubsystem::MakeKey(View.HunkId, Node, Line) : FString();
 	const TArray<FCue>* Track = Cues.Find(Node);
-	const FCue Cue = Track && Track->IsValidIndex(Line) ? (*Track)[Line] : FCue{TEXT("Neutral"), TEXT("Neutral")};
+	const FCue Neutral{TEXT("Neutral"), TEXT("Neutral"), {}};
+	const FCue& Cue = Track && Track->IsValidIndex(Line) ? (*Track)[Line] : Neutral;
+	// Own the material separately from expression and speech beats. On a
+	// topic return, settle directly into the held colour without replaying it.
+	if (Cue.Blush.IsEmpty()) SetBlush(0.f, 1.15f);
+	else if (bReturning) SetBlush(Cue.Blush.Last().Amount, .45f);
+	else
+	{
+		BlushFrom = Blush;
+		BlushFrame = 0.f;
+		Warmth = Cue.Blush;
+	}
 	const bool bAccent = !View.bIsReturn && Cue.Start != Cue.Hold;
 	Next = bAccent ? Cue.Hold : FString();
 	BlendTo(bAccent ? Cue.Start : Cue.Hold, bAccent ? .18f : .32f);
@@ -207,6 +294,7 @@ void FFixHimFace::Evaluate(FPose& W, float Blink)
 	// Wyatt.blend uses sin/cos corrective targets for rotations, including signed cross terms.
 	// Evaluate AFTER interpolation. Linear interpolation of baked arcs cuts through the eyeball.
 	const float Yaw = W.FindRef(TEXT("Gaze X")), Pitch = W.FindRef(TEXT("Gaze Z"));
+	W.Remove(TEXT("Tooth Shadow")); // Already applied to the trim material.
 	W.Remove(TEXT("Gaze X"));
 	W.Remove(TEXT("Gaze Z"));
 	float X, Z, U, V;
@@ -222,7 +310,11 @@ void FFixHimFace::Evaluate(FPose& W, float Blink)
 	W.Add(TEXT("Gaze_Yaw_and_pitch_arc"), X * V);
 	W.Add(TEXT("Gaze_Pitch_and_yaw_arc"), U * Z);
 	W.Add(TEXT("Gaze_Combined_arcs"), U * V);
-	const float Follow = -.023f * Pitch + .00062f * Pitch * Pitch;
+	// In a gasp the upper lids retract even while the irises turn down.
+	// Sample the existing lift along the lid-follow path, including the lashes.
+	float Lift = 0.f;
+	W.RemoveAndCopyValue(TEXT("Lid Lift"), Lift);
+	const float Follow = FMath::Lerp(-.023f * Pitch + .00062f * Pitch * Pitch, -.28f, Lift);
 	auto Lid = [&](FName Close, FName Arc, FName Track, FName Squint, FName Wide, FName SquintFix, FName WideFix)
 	{
 		const float B = FMath::Lerp(W.FindRef(Close), 1.f, Blink);
@@ -290,10 +382,66 @@ void FFixHimFace::InspectFinger(const USkeletalMeshComponent& Mesh, const FGlass
 	}
 }
 
-void FFixHimFace::Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOptional<FVector> Camera, const FGlassesGesture* Gesture,
-	TOptional<float> Playback)
+float FFixHimFace::StageFace(FPose& Weights, const FEncounterGesture& Motion) const
 {
-	if (Line == INDEX_NONE) return;
+	const float F = Motion.Frame;
+	const float Alpha = Motion.Weight();
+	auto Ramp = [F](float A, float B) { return FMath::SmoothStep(A, B, F); };
+	auto Look = [&](float X, float Z, float Amount)
+	{
+		for (FName Key : { FName(TEXT("Gaze X")), FName(TEXT("Gaze Z")) })
+		{
+			float& Angle = Weights.FindOrAdd(Key);
+			Angle = FMath::Lerp(Angle, Key == TEXT("Gaze X") ? X : Z, Amount * Alpha);
+		}
+	};
+	auto Pose = [&](const TCHAR* Name, float Amount)
+	{
+		const FPose* Goal = Poses.Find(Name);
+		if (!Goal || Amount <= 0.f) return;
+		for (const auto& Pair : *Goal) Weights.FindOrAdd(Pair.Key);
+		for (auto& Pair : Weights)
+			if (Pair.Key != TEXT("Gaze X") && Pair.Key != TEXT("Gaze Z"))
+				Pair.Value = FMath::Lerp(Pair.Value, Goal->FindRef(Pair.Key), Amount * Alpha);
+	};
+	using EClip = FEncounterGesture::EClip;
+	switch (Motion.Clip)
+	{
+	case EClip::Arrive:
+		Pose(TEXT("Surprised"), .85f * (1.f - Ramp(17, 34)));
+		Pose(TEXT("Alert"), .86f * (Ramp(22, 34) - Ramp(42, 54)));
+		Look(1.f, -7.f, 1.f - Ramp(29, 36));
+		return Ramp(17, 21) - Ramp(25, 31);
+	case EClip::Sleeve:
+	{
+		// Keep the held dialogue smile under the performance. His eyes lead
+		// the turn back, then the crooked smile arrives as he lowers his arm.
+		Pose(TEXT("Alert"), 1.f - Ramp(67, 80));
+		const float Discovery = Ramp(6, 13) - Ramp(25, 33);
+		const float Rebound = Ramp(39, 44) - Ramp(45, 49);
+		Pose(TEXT("Flustered"), .7f * (Ramp(26, 34) - Ramp(42, 48)));
+		Pose(TEXT("Gasp"), Discovery + .84f * Rebound);
+		Pose(TEXT("Concerned"), .86f * (Ramp(45, 49) - Ramp(54, 63)));
+		Look(7.f, -8.f, Ramp(1, 7) - Ramp(65, 73));
+		return Alpha * (.37f * (Ramp(33, 37) - Ramp(37, 41)) + Ramp(46, 49) - Ramp(52, 58));
+	}
+	case EClip::Depart:
+		Pose(TEXT("Welcome"), .81f * (1.f - Ramp(24, 41)));
+		Look(-11.f, 4.f, Ramp(21, 26));
+		return Alpha * (Ramp(28, 31) - Ramp(31, 36));
+	case EClip::Farewell:
+		Look(0.f, -6.f, Ramp(19, 30) - Ramp(34, 42));
+		return Alpha * (Ramp(24, 30) - Ramp(34, 42));
+	default:
+		return 0.f;
+	}
+}
+
+void FFixHimFace::Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOptional<FVector> Camera, const FGlassesGesture* Gesture,
+	TOptional<float> Playback, const FEncounterGesture* Motion)
+{
+	TickBlush(Mesh, DeltaSeconds);
+	if (Target.IsEmpty()) return;
 	const bool bMoving = Elapsed < Duration;
 	Elapsed += DeltaSeconds;
 	BlinkTime += DeltaSeconds;
@@ -321,7 +469,8 @@ void FFixHimFace::Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOption
 		BlinkTime = -FMath::FRandRange(2.7f, 5.3f);
 	}
 	const bool bTrack = HeadIndex != INDEX_NONE && Camera.IsSet();
-	if (!Speech.Contains(ActiveKey) && (!Gesture || Gesture->Weight == 0.f) && !bTrack && !bMoving && Elapsed >= Duration && BlinkTime < 0.f) return;
+	if (!Speech.Contains(ActiveKey) && (!Gesture || Gesture->Weight == 0.f) && !bTrack &&
+		(!Motion || Motion->Weight() == 0.f) && !bMoving && Elapsed >= Duration && BlinkTime < 0.f) return;
 	const float Alpha = FMath::SmoothStep(0.f, Duration, Elapsed);
 	const FPose& Goal = Poses.FindChecked(Target);
 	Current = Goal;
@@ -346,6 +495,10 @@ void FFixHimFace::Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOption
 	// Keep the contact visible and let the spark motivate the blink.
 	if (Gesture && Gesture->bPlaying && Gesture->Frame >= (Gesture->bQuiet ? 26.f : 48.f)
 		&& Gesture->Frame < (Gesture->bQuiet ? 84.f : 79.f)) BlinkTime = -1.f;
+	// The pat and the press supply both blinks. Protect the look back while
+	// the arms settle, even if a reader has advanced to the second card.
+	if (Motion && Motion->Clip == FEncounterGesture::EClip::Sleeve && Motion->Release < 0.f)
+		BlinkTime = -1.f;
 	const float Blink = BlinkTime < .09f ? FMath::SmoothStep(0.f, .09f, BlinkTime)
 		: 1.f - FMath::SmoothStep(.115f, .24f, BlinkTime);
 	FPose Weights = Current;
@@ -387,6 +540,7 @@ void FFixHimFace::Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOption
 		for (FName Name : {FName(TEXT("mouthFrownLeft")), FName(TEXT("mouthFrownRight")), FName(TEXT("mouthFunnel"))})
 			Weights.FindOrAdd(Name) *= 1.f - .75f * Flinch;
 	}
+	if (Motion && Motion->Weight() > 0.f) Flinch = FMath::Max(Flinch, StageFace(Weights, *Motion));
 	// Speech never enters Current, so advancing mid-syllable cannot leak into the next pose.
 	if (Clip) Speak(Weights, *Clip, *Playback);
 	UpdateTeeth(Mesh, Weights);
@@ -408,6 +562,10 @@ void FFixHimFace::Stop(USkeletalMeshComponent& Mesh)
 	ActiveKey.Reset();
 	NextBeat = 0;
 	Applied.Reset();
+	Target.Reset();
+	Next.Reset();
+	SetBlush(0.f, 0.f);
+	TickBlush(Mesh, 0.f);
 	UpdateTeeth(Mesh, Applied);
 	Current.Reset();
 	From.Reset();

@@ -16,8 +16,8 @@
   },
   "looks": {
     "v1": {
-      "0": [[7, "Sleeve"]],
-      "1": [[7, "Sleeve"], [31, "Player"]],
+      "0": [[7, "Player"]],
+      "1": [[7, "Player"]],
       "2": [[6, "Player"], [94, "Room"], [119, "Player"]],
       "4": [[6, "Lower"], [31, "Player"], [136, "Aside"], [165, "Player"]]
     },

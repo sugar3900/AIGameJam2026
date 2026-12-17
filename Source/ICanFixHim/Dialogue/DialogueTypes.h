@@ -131,6 +131,8 @@ struct FHunkDefinition
 	FString Idle;
 	FString PushGlasses;
 	FString QuietPush;
+	FString Arrive, Depart, Farewell, Sleeve, SleeveFire;
+	FString SparkArc, SparkTrail;
 	/** Optional painted portrait texture (look.portrait); empty uses the scene capture. */
 	FString Portrait;
 	/** Opt in to Data/Expressions/<id>.json for rigs with eyelid and gaze correctives. */

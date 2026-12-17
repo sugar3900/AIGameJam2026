@@ -1,6 +1,6 @@
 {
   "eye_center_cm": [0, 5.139, 163.102],
-  "lines_sha256": "2797ea745457ca67dfda2355229abb9851196fae45837e0ce9b8881905de5a86",
+  "lines_sha256": "53e6ced0a73f0eccc83acf5920d3efe5684a9164476f242e756365aa500f562a",
   "poses": {
     "Welcome": {"eyeSquintRight": 0.22, "eyeSquintLeft": 0.22, "browInnerUpRight": 0.11, "browInnerUpLeft": 0.11, "browOuterUpRight": 0.18, "browOuterUpLeft": 0.18, "mouthSmileRight": 0.72, "mouthSmileLeft": 0.72, "mouthWide": 0.37, "mouthPress": 0.14},
     "Laugh": {"eyeBlinkRight": 1, "eyeBlinkLeft": 1, "eyeSquintRight": 1, "eyeSquintLeft": 1, "browInnerUpRight": 0.19, "browInnerUpLeft": 0.19, "browOuterUpRight": 0.72, "browOuterUpLeft": 0.72, "mouthSmileRight": 1, "mouthSmileLeft": 1, "jawOpen": 0.64, "mouthWide": 1, "mouthF": 0.31},
@@ -17,6 +17,8 @@
     "Contrite": {"eyeBlinkLeft": 0.11, "eyeBlinkRight": 0.11, "eyeSquintLeft": 0.09, "eyeSquintRight": 0.09, "browInnerUpLeft": 1, "browInnerUpRight": 1, "browDownLeft": 0.22, "browDownRight": 0.22, "mouthSmileLeft": 0.28, "mouthSmileRight": 0.12, "mouthPress": 0.14, "Gaze X": 7, "Gaze Z": -6},
     "Full Smile": {"mouthSmileTeeth": 1.0, "eyeSquintLeft": 0.27, "eyeSquintRight": 0.27, "browOuterUpLeft": 0.15, "browOuterUpRight": 0.15, "browInnerUpLeft": 0.08, "browInnerUpRight": 0.08},
     "Flirty": {"eyeSquintRight": 0.44, "eyeSquintLeft": 0.27, "eyeBlinkLeft": 0.12, "eyeBlinkRight": 0.16, "browOuterUpLeft": 0.63, "browDownRight": 0.34, "mouthSmileLeft": 0.52, "mouthSmileRight": 0.98, "mouthWide": 0.24, "mouthSmileTeeth": 0.18},
+    "Gasp": {"eyeWideRight": 1, "eyeWideLeft": 1, "Lid Lift": 1, "browInnerUpRight": 1, "browInnerUpLeft": 1, "browOuterUpRight": 0.89, "browOuterUpLeft": 0.93, "mouthFrownRight": 1, "mouthFrownLeft": 1, "jawOpen": 0.55, "mouthFunnel": 0.24, "mouthWide": 0.1, "mouthF": 0.45, "Tooth Shadow": 1},
+    "Embarrassed": {"eyeWideRight": 0.56, "eyeWideLeft": 0.53, "eyeSquintRight": 0.16, "eyeSquintLeft": 0.09, "browInnerUpRight": 1, "browInnerUpLeft": 0.94, "browOuterUpRight": 0.04, "mouthSmileRight": 0.94, "mouthSmileLeft": 0.41, "mouthWide": 0.59, "mouthPress": 0.14},
     "Neutral": {},
     "Startled": {"jawOpen": 0.14, "eyeWideLeft": 1, "eyeWideRight": 0.95, "browInnerUpLeft": 0.82, "browInnerUpRight": 0.94, "browOuterUpLeft": 0.95, "browOuterUpRight": 0.87},
     "Urgent": {"mouthFrownRight": 1, "mouthFrownLeft": 1, "mouthPress": 0.29, "eyeWideLeft": 0.86, "eyeWideRight": 0.95, "browDownLeft": 1, "browDownRight": 0.96, "browOuterUpLeft": 0.58, "browOuterUpRight": 0.44},
@@ -30,8 +32,45 @@
     "Squint": {"eyeSquintLeft": 0.88, "eyeSquintRight": 0.88, "eyeBlinkLeft": 0.48, "eyeBlinkRight": 0.48, "browDownLeft": 0.25, "browDownRight": 0.25, "mouthSmileLeft": 0.27, "mouthSmileRight": 0.27},
     "Kiss": {"eyeBlinkLeft": 1, "eyeBlinkRight": 1, "browInnerUpLeft": 0.2, "browInnerUpRight": 0.2, "mouthSmileLeft": 0.18, "mouthSmileRight": 0.18, "mouthPucker": 0.64}
   },
+  "blush": {
+    "v1": {
+      "0": [[54, 0], [81, 0.55], [120, 0.39]],
+      "1": [[35, 0.36], [105, 0.1]]
+    },
+    "v1_flirt": {
+      "0": [[32, 0.12], [74, 0.53], [101, 0.83], [146, 0.63]],
+      "1": [[40, 0.45], [118, 0.52], [151, 0.79], [207, 0.62]],
+      "2": [[31, 0.74], [155, 0.35]]
+    },
+    "v1_cute": {
+      "0": [[45, 0.49]],
+      "1": [[37, 0.8], [126, 0.47]],
+      "2": [[65, 0.18]]
+    },
+    "v2_glasses": {
+      "0": [[23, 0.09], [74, 1]],
+      "1": [[35, 0.89]],
+      "2": [[56, 0.78], [157, 0.32]]
+    },
+    "v3_cb_blackout": {
+      "3": [[36, 0.38], [139, 0.61], [214, 0.26]]
+    },
+    "v3_question": {
+      "0": [[66, 0.25]],
+      "1": [[44, 0.37]],
+      "2": [[35, 0.64], [128, 0.42]]
+    },
+    "v4_bossy": {
+      "0": [[38, 0.81]],
+      "1": [[41, 0.64], [134, 0.33]]
+    },
+    "v4_proud": {
+      "0": [[66, 1]],
+      "1": [[29, 1], [155, 0.43]]
+    }
+  },
   "cues": {
-    "v1": ["Surprised>Alert", "Apology", "Flustered", "Alert", "Bashful"],
+    "v1": ["Alert>Embarrassed", "Embarrassed", "Flustered", "Alert", "Bashful"],
     "v1_aside_wrong": ["Listening", "Concerned", "Surprised>Alert", "Full Smile", "Welcome"],
     "v1_flirt": ["Surprised>Flustered", "Flirty", "Bashful"],
     "v1_lights": ["Apology", "Alert", "Bashful"],

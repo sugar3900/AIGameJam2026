@@ -37,7 +37,25 @@ struct FGlassesGesture
 	float Pulse(float Start, float Peak, float Hold, float End) const;
 };
 
-/** Blend the dialogue idle with the active glasses gesture. Other characters keep single-node playback. */
+/** Absolute body acting layered over the current dialogue posture. */
+struct FEncounterGesture
+{
+	enum class EClip : uint8 { None, Arrive, Sleeve, Depart, Farewell };
+	EClip Clip = EClip::None;
+	float Frame = 0.f;
+	float Release = -1.f;
+	static constexpr float Fade = 15.f;
+	static constexpr float Lead = 5.f;
+	static constexpr float End = 63.f;
+	static constexpr float ArrivalTime = (Lead + End) / 30.f;
+
+	void Start(EClip Which, float Delay = 0.f);
+	void Advance(float Seconds);
+	float Weight() const;
+	bool Leaving() const { return Clip == EClip::Depart || Clip == EClip::Farewell; }
+};
+
+/** Dialogue idle, authored gestures and full-body encounter sequences. */
 UCLASS(Transient)
 class UFixHimGesture : public UAnimInstance
 {
@@ -46,6 +64,18 @@ public:
 	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Idle;
 	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Push;
 	UPROPERTY(Transient) TObjectPtr<UAnimSequence> QuietPush;
+	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Arrive;
+	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Depart;
+	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Farewell;
+	UPROPERTY(Transient) TObjectPtr<UAnimSequence> Sleeve;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInterface> SleeveFire;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInterface> SparkArc;
+	UPROPERTY(Transient) TObjectPtr<UMaterialInterface> SparkTrail;
+	FEncounterGesture Encounter;
+	bool bWiringQuiet = false;
+	bool bPlayedSleeve = false;
+	UAnimSequence* ActiveClip() const;
+
 	FGlassesGesture State;
 	FDialogueActing Acting;
 	float IdleTime = 0.f;

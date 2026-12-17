@@ -6,6 +6,8 @@
 class USkeletalMeshComponent;
 struct FDialogueView;
 struct FGlassesGesture;
+struct FEncounterGesture;
+class FJsonObject;
 struct FHunkDefinition;
 
 /** A dialogue performance layered over skeletal idle playback. Only owns the face channels. */
@@ -13,19 +15,33 @@ class FFixHimFace
 {
 public:
 	bool Load(const FHunkDefinition& Def, const USkeletalMeshComponent& Mesh);
+	void BeginArrival(USkeletalMeshComponent& Mesh, const FEncounterGesture& Motion);
 	void Show(const FDialogueView& View);
+	void SetBlush(float Amount, float Seconds);
 	void Tick(USkeletalMeshComponent& Mesh, float DeltaSeconds, TOptional<FVector> Camera = {}, const FGlassesGesture* Gesture = nullptr,
-		TOptional<float> Playback = {});
+		TOptional<float> Playback = {}, const FEncounterGesture* Motion = nullptr);
 	const FString& VoiceKey() const { return ActiveKey; }
 	void Stop(USkeletalMeshComponent& Mesh);
 
 private:
 	friend class FFixHimFaceTest;
 	using FPose = TMap<FName, float>;
+	struct FBlushKey
+	{
+		float Frame, Amount;
+	};
+	int32 FaceSlot = INDEX_NONE;
+	float Blush = 0.f, BlushFrom = 0.f, BlushFrame = 0.f;
+	TArray<FBlushKey> Warmth;
+	void LoadBlush(const FJsonObject& Root);
+	void TickBlush(USkeletalMeshComponent& Mesh, float Seconds);
+	float StageFace(FPose& Weights, const FEncounterGesture& Motion) const;
+
 	struct FCue
 	{
 		FString Start;
 		FString Hold;
+		TArray<FBlushKey> Blush;
 	};
 	struct FBeat
 	{

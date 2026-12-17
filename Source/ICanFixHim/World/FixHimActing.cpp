@@ -10,6 +10,13 @@ namespace
 {
 	using FJsonRow = TArray<TSharedPtr<FJsonValue>>;
 
+	// The glasses clips own the entire pose. Other sequences can have
+	// a lead-in (the kiss) or a landing (the tucked-in sleeve check).
+	bool Exclusive(FName Gesture)
+	{
+		return Gesture == TEXT("PushGlasses") || Gesture == TEXT("QuietPush");
+	}
+
 	bool ReadRotations(const FJsonRow& Values, int32 Count, TArray<FQuat>& Out)
 	{
 		if (Values.Num() != 4 * Count) return false;
@@ -87,6 +94,7 @@ bool FDialogueActing::Load(const FHunkDefinition& Def, const USkeletalMeshCompon
 	}
 	if (!Names.Contains(TEXT("Rest"))) return false;
 	New.Rest = Names[TEXT("Rest")];
+	if (const int32* Id = Names.Find(TEXT("Fidget"))) New.Fidget = *Id;
 	// Pin contacts to the sampled idle. Between gestures, let the live idle
 	// move the collar, elbows and fingers under the authored stance.
 	New.PoseLock.Init(1.f, New.Poses.Num());
@@ -159,7 +167,7 @@ bool FDialogueActing::Load(const FHunkDefinition& Def, const USkeletalMeshCompon
 				int32 Number;
 				const FJsonRow* Keys;
 				if (!LexTryParseString(Number, *Entry.Key) || !Script->Lines.IsValidIndex(Number) ||
-					!Script->Lines[Number].Gesture.IsNone() || !Entry.Value->TryGetArray(Keys) || Keys->IsEmpty()) return false;
+					Exclusive(Script->Lines[Number].Gesture) || !Entry.Value->TryGetArray(Keys) || Keys->IsEmpty()) return false;
 				auto& Cue = New.Cues.FindOrAdd(NodeId).FindOrAdd(Number);
 				// Body tracks are loaded first. A glance must belong to an existing track.
 				if (!Cue.Looks.IsEmpty() || (bBody ? !Cue.Body.IsEmpty() : Cue.Body.IsEmpty())) return false;
@@ -254,7 +262,7 @@ void FDialogueActing::Show(const FDialogueView& View)
 	FromGuideWeight = GuideWeight;
 	Track.Body.Reset();
 	Track.Looks.Reset();
-	if (!View.Gesture.IsNone())
+	if (Exclusive(View.Gesture))
 	{
 		// The absolute clip takes priority. Prepare the same relaxed arms
 		// underneath it, so its fade-out does not produce another gesture.
@@ -287,6 +295,18 @@ void FDialogueActing::Show(const FDialogueView& View)
 			const FQuat Target = FQuat::Slerp(Poses[Rest][I], Poses[First.Pose][I], First.Amount);
 			const float Degrees = FMath::RadiansToDegrees(From[I].AngularDistance(Target));
 			First.Frame = FMath::Max(First.Frame, FMath::Min(Limit, Degrees / 4.5f));
+		}
+	}
+	// Arm the first approach only. The hold and the subsequent fingertip
+	// roll are part of the same contact, even across two lines.
+	ContactAt = -1.f;
+	if (!View.bIsReturn)
+	{
+		for (const auto& Key : Track.Body)
+		{
+			if (Key.Pose != Fidget || Key.Amount < .95f) continue;
+			ContactAt = FMath::Max(1.f, Key.Frame - 6.f);
+			break;
 		}
 	}
 	// Compress the overlap on quick reactions, including the warning palm.
@@ -408,9 +428,10 @@ FVector FDialogueActing::GazeTarget(const USkeletalMeshComponent& Mesh, const FV
 	return Pivot + Direction.GetSafeNormal() * Distance;
 }
 
-void FDialogueActing::Advance(float Seconds, TOptional<float> Playback)
+bool FDialogueActing::Advance(float Seconds, TOptional<float> Playback)
 {
-	if (Track.Body.IsEmpty() && Track.Looks.IsEmpty()) return;
+	if (Track.Body.IsEmpty() && Track.Looks.IsEmpty()) return false;
+	const bool bBefore = !HasFingerContact();
 	const float Step = Seconds * 30.f;
 	if (Playback.IsSet())
 	{
@@ -434,6 +455,7 @@ void FDialogueActing::Advance(float Seconds, TOptional<float> Playback)
 	SampleBody();
 	SampleLook();
 	if (Track.Body.IsEmpty() && Track.Looks.IsEmpty()) Voice.Reset();
+	return bBefore && HasFingerContact() && Frame - ContactAt < 9.f;
 }
 
 void FDialogueActing::Reset()
@@ -441,6 +463,7 @@ void FDialogueActing::Reset()
 	Voice.Reset();
 	Line = INDEX_NONE;
 	Frame = CarryFrame = Follow = 0.f;
+	ContactAt = -1.f;
 	CurrentGuide = FromGuide = INDEX_NONE;
 	GuideWeight = FromGuideWeight = 1.f;
 	Track.Body.Reset();

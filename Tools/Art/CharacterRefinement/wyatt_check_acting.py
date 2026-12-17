@@ -2,7 +2,9 @@
 
 Run in Blender on Wyatt.blend after wyatt_acting.py. Pass -- --skips to also
 interrupt the movements at three phases, delay voice onset, check grip releases
-across the idle and cancel both glasses clips. Test the bridge contact in game.
+across the idle and cancel both glasses clips. Pass -- --encounters for just
+the four encounter fades, early advances and dialogue exits. Test the bridge
+contact in game.
 """
 
 import json
@@ -74,10 +76,14 @@ class Skin:
             indices, local = np.unique(np.asarray(triangles), return_inverse=True)
             self.parts[part] = (indices, local.reshape(-1, 3).tolist(), triangles)
 
-    def collisions(self, world):
+    def vertices(self, world):
         vertices = np.zeros((self.count, 3))
         for bone, indices, points in self.weights:
             vertices[indices] += points @ np.asarray(world[bone])[:3].T
+        return vertices
+
+    def collisions(self, world):
+        vertices = self.vertices(world)
         boxes = {}
         trees = {}
 
@@ -125,7 +131,7 @@ def transitions(data, nodes, skips=False):
     paths = {}
 
     def keys(n, i):
-        if "{gesture:" in nodes[n]["lines"][i]:
+        if any(tag in nodes[n]["lines"][i] for tag in ("{gesture:PushGlasses}", "{gesture:QuietPush}")):
             # The rest under the clip matches the stance at either end.
             return ((30, "Rest", 1),)
         return tuple(map(tuple, data["lines"].get(n, {}).get(str(i), [[33, "Rest", 1]])))
@@ -416,14 +422,108 @@ def check_glasses(playback, sweep, quiet):
                 sweep(f"Leaving the inspection at idle {tick} frame {at}", cancel(at, tick, back, 0))
 
 
-def check(skips=False):
+def check_encounters(playback, nodes, sweep):
+    """All four clip boundaries and early advance through either sleeve contact."""
+    from wyatt_scenes import SEQUENCES, sequence
+
+    clips = {name: [frame for frame, _ in sequence(name)] for name in SEQUENCES}
+    lines = playback.data["lines"]
+    rest = ("Rest", 1)
+    watch = lines["v1"]["0"]
+    before = playback.track(rest, watch)
+    neutral = playback.pose(rest)
+
+    def pat(frame):
+        return ease(frame / 9) * ease((92 - frame) / 17)
+
+    def cancel(at, tick):
+        start = Interrupted(rest, watch, at)
+        next_line = playback.track(start, lines["v1"]["2"])
+        for f in range(1, min(16, 93 - at)):
+            blend = pat(at + f) * ease(1 - f / 15)
+            yield playback.world(next_line(max(0, f - 2), f), tick + at + f, clips["Sleeve"][at + f], blend)
+
+    for phase in range(4):
+        tick = len(playback.idle) * phase // 4
+        sweep(
+            f"Landing at idle {tick}",
+            (
+                playback.world(neutral, tick + f, clips["Arrive"][f], ease((63 - f) / 15))
+                for f in range(48, 64)
+            ),
+        )
+        sweep(
+            f"Sleeve at idle {tick}",
+            (playback.world(before(f), tick + f, frame, pat(f)) for f, frame in enumerate(clips["Sleeve"])),
+        )
+        for at in range(1, 92):
+            sweep(f"Sleeve at idle {tick} interrupted at {at}", cancel(at, tick))
+
+        # The first wave can start while one hand is gripping the opposite sleeve.
+        farewell = lines["v1_end"]
+        prior = tuple(farewell["3"][-1][1:])
+        for at in range(0, farewell["4"][-1][0] + 10, 3):
+            start = Interrupted(prior, farewell["4"], at)
+            pose = playback.track(start, farewell["5"])
+            sweep(
+                f"Fold at idle {tick} leaving at {at}",
+                (playback.world(pose(f), tick + f, clips["Depart"][f], ease(f / 16)) for f in range(17)),
+            )
+
+        for node, scene in nodes.items():
+            if not scene.get("end") and not scene.get("ending"):
+                continue
+            i = len(scene["lines"]) - 1
+            if i < 0 or node in {"after_rf", "after_fs", "after_ff"}:
+                continue
+            line = scene["lines"][i]
+            previous = tuple(lines.get(node, {}).get(str(i - 1), [(0, *rest)])[-1][1:])
+            last = lines.get(node, {}).get(str(i), [(33, *rest)])
+            pose = playback.track(previous, last)
+            name = "Farewell" if scene.get("ending") or node == "after_rs" else "Depart"
+            if "{gesture:Farewell}" in line:
+                starts = (45 if "{sfx:Kiss}" in line else 0,)
+            else:
+                starts = (0, last[0][0] // 2, last[-1][0] + 6)
+            for at in starts:
+                sweep(
+                    f"{name} at {node} line frame {at} idle {tick}",
+                    (playback.world(pose(at + f), tick + f, clips[name][f], ease(f / 16)) for f in range(17)),
+                )
+
+
+def check_fingertips(mesh, playback):
+    """Measure the same two weighted index pads as FFingerSpark, including the roll."""
+    pads = (51, 11253)
+    obj = bpy.data.objects["Wyatt"]
+    for index, target in zip(pads, ((-49.726, -2.154, 80.108), (49.111, -2.418, 80.107)), strict=True):
+        if (obj.data.vertices[index].co - V(target)).length > 0.01:
+            raise ValueError("Recalibrate FFingerSpark for the revised mesh")
+    gaps = []
+    for start, end in (("Fidget", "FidgetRoll"), ("FidgetRoll", "Fidget")):
+        roll = playback.track((start, 1), [(23, end, 1)])
+        for tick in range(len(playback.idle)):
+            for frame in (0, 13, roll.end):
+                world = playback.world(roll(frame), tick)
+                right, left = mesh.vertices(world)[list(pads)]
+                gaps.append(np.linalg.norm(right - left))
+        for i in range(roll.end * 4 + 1):
+            world = playback.world(roll(i / 4), i // 4)
+            right, left = mesh.vertices(world)[list(pads)]
+            gaps.append(np.linalg.norm(right - left))
+            if any(mesh.collisions(world)):
+                raise ValueError(f"Hand intersection during {start} to {end} at {i / 4}")
+    print(f"Index pad separation on hold and roll: {min(gaps):.3f}–{max(gaps):.3f} cm", flush=True)
+    if max(gaps) > 0.15:
+        raise ValueError("Index pads drift apart during the spark")
+
+
+def check(skips=False, encounters=False):
     data = json.loads((DEST / "wyatt.json").read_text())
     nodes = json.loads((DEST.parent / "Dialogue/wyatt.json").read_text())["nodes"]
-    paths = transitions(data, nodes, skips)
     mesh = Skin()
     playback = Playback(data)
     failures = samples = 0
-    print(f"Checking {len(paths)} distinct movements and {len(data['rests'])} resting holds", flush=True)
 
     def sweep(route, worlds):
         nonlocal failures, samples
@@ -436,6 +536,17 @@ def check(skips=False):
             failures += 1
             print(route, "first overlap", issues, flush=True)
 
+    if encounters:
+        print("Checking encounter blends and interruptions", flush=True)
+        check_encounters(playback, nodes, sweep)
+        print(f"Sampled {samples} encounter frames. Movements with intersections = {failures}", flush=True)
+        if failures:
+            raise RuntimeError("Review the indicated trajectories")
+        return
+
+    check_fingertips(mesh, playback)
+    paths = transitions(data, nodes, skips)
+    print(f"Checking {len(paths)} distinct movements and {len(data['rests'])} resting holds", flush=True)
     for name in data["rests"]:
         pose = playback.pose((name, 1))
         sweep(name, (playback.world(pose, tick) for tick in range(len(playback.idle))))
@@ -487,4 +598,4 @@ def check(skips=False):
 
 
 if __name__ == "__main__":
-    check("--skips" in sys.argv)
+    check("--skips" in sys.argv, "--encounters" in sys.argv)

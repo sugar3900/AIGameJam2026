@@ -1,7 +1,7 @@
 {
   "v1": {
-    "0": [[11, "Flinch", 1], [36, "Alarm", 0.75], [85, "RestShy", 1]],
-    "1": [[45, "RestShy", 1]],
+    "0": [[45, "RestCaught", 1]],
+    "1": [[45, "RestCaught", 1]],
     "2": [[44, "Apology", 1], [75, "ApologySoft", 1], [134, "RestShy", 1]],
     "3": [[31, "RestAttentive", 1]],
     "4": [[34, "RestAttentive", 1], [92, "Touched", 1], [159, "RestShy", 1]]

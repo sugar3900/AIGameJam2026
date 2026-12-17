@@ -150,6 +150,23 @@ void AFixHimHunk::ApplyDefinition(const FHunkDefinition& Def)
 				auto* Body = CastChecked<UFixHimGesture>(GetMesh()->GetAnimInstance());
 				Body->Idle = CastChecked<UAnimSequence>(Idle);
 				Body->Push = Push;
+				auto Clip = [&](const FString& Path, float LastFrame) -> UAnimSequence*
+				{
+					if (Path.IsEmpty()) return nullptr;
+					UAnimSequence* Asset = LoadAssetPath<UAnimSequence>(Path);
+					if (Asset && Asset->GetSkeleton() == Model->GetSkeleton() &&
+						FMath::IsNearlyEqual(Asset->GetPlayLength() * 30.f, LastFrame, .01f)) return Asset;
+					UE_LOG(LogFixHim, Warning, TEXT("Invalid encounter sequence %s for %s"), *Path, *Def.Id);
+					return nullptr;
+				};
+				Body->Arrive = Clip(Def.Arrive, FEncounterGesture::End);
+				IdleTickOption = GetMesh()->VisibilityBasedAnimTickOption;
+				Body->Depart = Clip(Def.Depart, FEncounterGesture::End);
+				Body->Farewell = Clip(Def.Farewell, FEncounterGesture::End);
+				Body->Sleeve = Clip(Def.Sleeve, 92.f);
+				if (!Def.SleeveFire.IsEmpty()) Body->SleeveFire = LoadAssetPath<UMaterialInterface>(Def.SleeveFire);
+				if (!Def.SparkArc.IsEmpty()) Body->SparkArc = LoadAssetPath<UMaterialInterface>(Def.SparkArc);
+				if (!Def.SparkTrail.IsEmpty()) Body->SparkTrail = LoadAssetPath<UMaterialInterface>(Def.SparkTrail);
 				if (!Body->Acting.Load(Def, *GetMesh()))
 					UE_LOG(LogFixHim, Warning, TEXT("Dialogue poses unavailable for %s"), *Def.Id);
 				if (!Def.QuietPush.IsEmpty())
@@ -256,6 +273,12 @@ void AFixHimHunk::SetPresentImmediate(bool bVisible)
 	PopAnim = EPopAnim::None;
 	if (!bVisible)
 	{
+		StopExpressions();
+		if (IdleTickOption)
+		{
+			GetMesh()->VisibilityBasedAnimTickOption = *IdleTickOption;
+			GetMesh()->SetVisibleInSceneCaptureOnly(false);
+		}
 		SetActorHiddenInGame(true);
 		GetWorldTimerManager().ClearTimer(StillTimer);
 	}
@@ -265,7 +288,19 @@ void AFixHimHunk::SetPresentImmediate(bool bVisible)
 	SetActorHiddenInGame(!bVisible);
 }
 
-void AFixHimHunk::Appear(const FVector& From)
+float AFixHimHunk::ArrivalSeconds() const
+{
+	const auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance());
+	return Body && Body->Arrive ? FEncounterGesture::ArrivalTime : AppearDelay + AppearGrowSeconds;
+}
+
+bool AFixHimHunk::HasDeparture() const
+{
+	const auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance());
+	return Body && (Body->bWiringQuiet ? Body->Farewell : Body->Depart);
+}
+
+void AFixHimHunk::Appear(const FVector& From, bool bRepaired)
 {
 	if (bPresent && PopAnim != EPopAnim::Pop)
 	{
@@ -277,15 +312,39 @@ void AFixHimHunk::Appear(const FVector& From)
 	bPresent = true;
 	PopAnim = EPopAnim::Appear;
 	PopTime = 0.f;
-	AppearTo = GetActorLocation();
-	// Hidden for the first short beat (the fixture sparkles first), then he grows out of it.
-	// No scaling and no travel for any style: he stands where he will be, and the transition effect builds him there.
+	Fixture = From;
+	auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance());
+	if (Body)
+	{
+		Body->bWiringQuiet = bRepaired;
+		if (Body->Arrive)
+		{
+			// Evaluate the airborne pose before the first pixels of the reveal.
+			GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+			Body->Encounter.Start(FEncounterGesture::EClip::Arrive, FEncounterGesture::Lead);
+			if (Face)
+			{
+				Face->BeginArrival(*GetMesh(), Body->Encounter);
+				// SetMorphTarget writes the curves. Evaluate them now, while
+				// hidden, so a visit that starts after the mesh tick still
+				// sends weighted morphs with its first render proxy.
+				GetMesh()->RefreshBoneTransforms();
+				PortraitMesh->UpdateFollowerComponent();
+			}
+		}
+	}
 	SetActorHiddenInGame(true);
 	SetActorEnableCollision(true);
 	SetActorScale3D(FVector(BaseScale));
-	SetActorLocation(AppearTo);
 	SetForm(0.f, Enter);
-	PlayEntranceFx(AppearTo, true);
+	if (Body && Body->Arrive)
+	{
+		// Create the render proxy before it is allowed in the main view.
+		// Otherwise a cold first visit can expose one frame of fallback material.
+		GetMesh()->SetVisibleInSceneCaptureOnly(true);
+		SetActorHiddenInGame(false);
+	}
+	if (!Body || !Body->bWiringQuiet) PlayEntranceFx(Body && Body->Arrive ? From : GetActorLocation(), true);
 
 	if (!bHasStill)
 	{
@@ -296,19 +355,48 @@ void AFixHimHunk::Appear(const FVector& From)
 				{
 					CapturePortraitNow(true);
 				}
-			}), AppearDelay + AppearGrowSeconds + 0.1f, false);
+			}), ArrivalSeconds() + 0.1f, false);
 	}
 }
 
 void AFixHimHunk::ShowExpression(const FDialogueView& View)
 {
-	if (!bPresent || View.HunkId != HunkId) return;
+	// A quick advance can start his last spoken word during the wave.
+	if ((!bPresent && PopAnim != EPopAnim::Pop) || View.HunkId != HunkId) return;
 	if (Face) Face->Show(View);
 	if (auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance()))
 	{
+		using EClip = FEncounterGesture::EClip;
+		Body->bWiringQuiet |= View.Sfx.Contains(TEXT("FixComplete"));
+		if (Body->Encounter.Clip == EClip::Sleeve && Body->Encounter.Release < 0.f &&
+			(View.bIsReturn || View.NodeId != Body->State.Node || View.LineIndex > 1))
+		{
+			// A fast reader may already be on the spoken apology. Let the
+			// hand land back in the current posture without a second pat.
+			Body->Encounter.Release = FEncounterGesture::Fade;
+		}
+		if (!View.bIsReturn && View.Gesture == TEXT("Sleeve") && Body->Sleeve &&
+			!Body->bWiringQuiet && !Body->bPlayedSleeve)
+		{
+			Body->bPlayedSleeve = true;
+			Body->Encounter.Start(EClip::Sleeve);
+			AFixHimPuffFx::SpawnSleeveFire(*GetMesh(), Body->SleeveFire);
+		}
+		if (!View.bIsReturn && View.Gesture == TEXT("Farewell") && Body->Farewell && !Body->Encounter.Leaving())
+		{
+			Body->bWiringQuiet = true;
+			// Let the existing lean reach the kiss before he draws back.
+			Body->Encounter.Start(EClip::Farewell, View.Sfx.Contains(TEXT("Kiss")) ? 45.f : 0.f);
+			Disappear();
+		}
 		Body->State.Show(View);
 		Body->Acting.Show(View);
 	}
+}
+
+void AFixHimHunk::SetBlush(float Amount, float FadeSeconds)
+{
+	if (Face && (bPresent || PopAnim == EPopAnim::Pop)) Face->SetBlush(Amount, FadeSeconds);
 }
 
 void AFixHimHunk::StopExpressions()
@@ -319,9 +407,10 @@ void AFixHimHunk::StopExpressions()
 
 void AFixHimHunk::Disappear(bool bBubblePop)
 {
-	StopExpressions();
 	if (!bPresent)
 	{
+		// A day change can interrupt an animated exit that is already in flight.
+		if (!bBubblePop && PopAnim == EPopAnim::Pop) SetPresentImmediate(false);
 		return;
 	}
 	bPresent = false;
@@ -332,6 +421,13 @@ void AFixHimHunk::Disappear(bool bBubblePop)
 		SetPresentImmediate(false);
 		return;
 	}
+	if (HasDeparture())
+	{
+		auto* Body = CastChecked<UFixHimGesture>(GetMesh()->GetAnimInstance());
+		if (!Body->Encounter.Leaving())
+			Body->Encounter.Start(Body->bWiringQuiet ? FEncounterGesture::EClip::Farewell : FEncounterGesture::EClip::Depart);
+	}
+	else StopExpressions();
 	PopAnim = EPopAnim::Pop;
 	PopTime = 0.f;
 	bLeaveFxPlayed = false;
@@ -386,6 +482,7 @@ void AFixHimHunk::SetForm(float Alpha, EEntrance Style)
 	//   Bubble  a soft, glassy bubble-pink shimmer
 	FLinearColor Edge;
 	float Glow = 0.f, Arcs = 0.f, Dark = 0.f;
+	bool bSteady = false;
 	switch (Style)
 	{
 	case EEntrance::Spores:
@@ -394,8 +491,17 @@ void AFixHimHunk::SetForm(float Alpha, EEntrance Style)
 		break;
 	case EEntrance::Surge:
 		Edge = FMath::Lerp(GlowColor, FLinearColor(0.45f, 0.8f, 1.f), 0.6f);
-		Glow = 14.f;
-		Arcs = 6.f;
+		if (const auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance()); Body && Body->ActiveClip())
+		{
+			bSteady = Body->bWiringQuiet;
+			Glow = bSteady ? 0.f : 4.f;
+			Arcs = bSteady ? 0.f : 1.2f;
+		}
+		else
+		{
+			Glow = 14.f;
+			Arcs = 6.f;
+		}
 		break;
 	case EEntrance::Sparkle:
 		Edge = FMath::Lerp(GlowColor, FLinearColor(1.f, 0.95f, 0.8f), 0.55f);
@@ -412,7 +518,9 @@ void AFixHimHunk::SetForm(float Alpha, EEntrance Style)
 		{
 			continue;
 		}
-		MID->SetScalarParameterValue(TEXT("Dissolve"), Alpha);
+		MID->SetScalarParameterValue(TEXT("Dissolve"), bSteady ? 1.f : Alpha);
+		if (Style == EEntrance::Surge)
+			MID->SetScalarParameterValue(TEXT("SteadyFade"), bSteady ? Alpha : 1.f);
 		MID->SetScalarParameterValue(TEXT("FormHeight"), 190.f * BaseScale);
 		MID->SetVectorParameterValue(TEXT("EdgeColor"), Edge);
 		MID->SetScalarParameterValue(TEXT("EdgeGlow"), Glow);
@@ -432,7 +540,9 @@ void AFixHimHunk::PlayEntranceFx(const FVector& At, bool bIn)
 	switch (bIn ? Enter : Leave)
 	{
 	case EEntrance::Surge:
-		AFixHimPuffFx::Spawn(GetWorld(), At, GlowColor, bIn ? EFixHimPuffStyle::SurgeIn : EFixHimPuffStyle::SurgeOut, BaseScale);
+		// The fixture owns the sparks during the panel jump.
+		if (const auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance()); !Body || !Body->ActiveClip())
+			AFixHimPuffFx::Spawn(GetWorld(), At, GlowColor, bIn ? EFixHimPuffStyle::SurgeIn : EFixHimPuffStyle::SurgeOut, BaseScale);
 		Play(bIn ? "SurgeIn" : "SurgeOut", bIn ? "Zap" : "HunkLeave", 1.f);
 		break;
 	case EEntrance::Sparkle:
@@ -531,8 +641,11 @@ void AFixHimHunk::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
 	auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance());
-	if (Body && bPresent) Body->Step(*GetMesh(), DeltaSeconds);
-	if (Face && bPresent)
+	const bool bActing = bPresent || (Body && Body->Encounter.Leaving());
+	if (Body && bActing) Body->Step(*GetMesh(), DeltaSeconds);
+	// Hold the opening expression while the capture-only mesh warms up.
+	const bool bPreparing = PopAnim == EPopAnim::Appear && Body && Body->Arrive && FormAlpha == 0.f;
+	if (Face && bActing && !bPreparing)
 	{
 		const APlayerController* Player = GetWorld()->GetFirstPlayerController();
 		TOptional<FVector> Camera;
@@ -543,9 +656,37 @@ void AFixHimHunk::Tick(float DeltaSeconds)
 		}
 		const auto* Voice = UFixHimVoiceSubsystem::Get(this);
 		Face->Tick(*GetMesh(), DeltaSeconds, Camera, Body ? &Body->State : nullptr,
-			Voice ? Voice->PlaybackSeconds(Face->VoiceKey()) : TOptional<float>());
+			Voice ? Voice->PlaybackSeconds(Face->VoiceKey()) : TOptional<float>(), Body ? &Body->Encounter : nullptr);
 	}
 
+	if (PopAnim != EPopAnim::None && Body && Body->ActiveClip())
+	{
+		// The body travels first. Only the frames at the panel use the mask.
+		const auto& Motion = Body->Encounter;
+		if (PopAnim == EPopAnim::Appear)
+		{
+			const float Form = FMath::SmoothStep(0.f, 10.f, Motion.Frame);
+			if (FormAlpha == 0.f && Form > 0.f) GetMesh()->SetVisibleInSceneCaptureOnly(false);
+			if (FormAlpha != Form) SetForm(Form, Enter);
+			if (Motion.Frame >= FEncounterGesture::End)
+			{
+				PopAnim = EPopAnim::None;
+				Body->Encounter = {};
+				if (IdleTickOption) GetMesh()->VisibilityBasedAnimTickOption = *IdleTickOption;
+			}
+			return;
+		}
+		const bool bSoft = Motion.Clip == FEncounterGesture::EClip::Farewell;
+		if (!bLeaveFxPlayed && !bSoft && Motion.Frame >= 44.f)
+		{
+			bLeaveFxPlayed = true;
+			PlayEntranceFx(Fixture, false);
+		}
+		const float Form = LeaveStartForm * (1.f - FMath::SmoothStep(bSoft ? 32.f : 50.f, 62.f, Motion.Frame));
+		if (FormAlpha != Form) SetForm(Form, Leave);
+		if (Motion.Frame >= FEncounterGesture::End) SetPresentImmediate(false);
+		return;
+	}
 	if (PopAnim == EPopAnim::Appear)
 	{
 		// Built in place by the transition shader (no scaling): the front sweeps from his feet to his head.

@@ -1,9 +1,13 @@
 """Import only the generated Wyatt variant into FaultyWiring/Studio, sharing the existing skeleton."""
 
 import json
+import sys
 from pathlib import Path
 
 import unreal as u
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from wyatt_effects import face_material, panel_reveal
 
 E = u.EditorAssetLibrary
 A = u.AssetToolsHelpers.get_asset_tools()
@@ -146,7 +150,10 @@ def shade(mesh):
             if E.does_asset_exist(path)
             else A.create_asset(name, dst, u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew())
         )
-        L.set_material_instance_parent(mat, trim_material(parent) if region == "Trim" else parent)
+        variant = {"Trim": trim_material, "Face": face_material}.get(region)
+        material = variant(parent) if variant else parent
+        panel_reveal(material)
+        L.set_material_instance_parent(mat, material)
         L.clear_all_material_instance_parameters(mat)
         if region == "Cloth":
             # Preserve the unlined interior of the open shirt and rolled sleeves.

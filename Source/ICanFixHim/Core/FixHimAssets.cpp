@@ -23,6 +23,20 @@ namespace FixHim::Assets
 		return S->CubeMesh.LoadSynchronous();
 	}
 
+	UStaticMeshComponent* AddEffectCard(AActor& Owner, UStaticMesh* Plane, UMaterialInterface* Material)
+	{
+		auto* Card = NewObject<UStaticMeshComponent>(&Owner);
+		Card->SetupAttachment(Owner.GetRootComponent());
+		Card->SetStaticMesh(Plane);
+		Card->SetMaterial(0, Material);
+		Card->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Card->SetCanEverAffectNavigation(false);
+		Card->SetCastShadow(false);
+		Card->SetVisibility(false);
+		Card->RegisterComponent();
+		return Card;
+	}
+
 	UMaterialInstanceDynamic* MakeFlat(UObject* Outer, const FLinearColor& Color, const FLinearColor& Emissive, float Roughness)
 	{
 		UMaterialInterface* Base = UFixHimSettings::Get()->FlatMaterial.LoadSynchronous();

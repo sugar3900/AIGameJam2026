@@ -3,6 +3,9 @@
 #include "Core/FixHimWarmupSubsystem.h"
 #include "ICanFixHim.h"
 #include "Core/FixHimSettings.h"
+#include "Core/FixHimAssets.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Components/StaticMeshComponent.h"
 #include "Dialogue/DialogueTypes.h"
 #include "Dialogue/FixHimDialogueSubsystem.h"
 #include "World/FixHimPuffFx.h"
@@ -187,7 +190,9 @@ void UFixHimWarmupSubsystem::LoadGameplayAssets()
 	{
 		for (const TPair<FString, FHunkDefinition>& Pair : Dialogue->GetAllHunks())
 		{
-			for (const FString* Path : { &Pair.Value.Mesh, &Pair.Value.Idle, &Pair.Value.PushGlasses, &Pair.Value.QuietPush, &Pair.Value.Portrait })
+			for (const FString* Path : { &Pair.Value.Mesh, &Pair.Value.Idle, &Pair.Value.PushGlasses, &Pair.Value.QuietPush,
+				&Pair.Value.Arrive, &Pair.Value.Depart, &Pair.Value.Farewell, &Pair.Value.Sleeve, &Pair.Value.SleeveFire,
+				&Pair.Value.SparkArc, &Pair.Value.SparkTrail, &Pair.Value.Portrait })
 			{
 				if (!Path->IsEmpty())
 				{
@@ -229,6 +234,36 @@ void UFixHimWarmupSubsystem::WarmEffects(UWorld& World)
 		if (AFixHimPuffFx* Fx = AFixHimPuffFx::Spawn(&World, FVector::ZeroVector, FLinearColor::White, Style))
 		{
 			Fx->SetActorHiddenInGame(true);
+		}
+	}
+
+	// Loading a material alone does not issue the plane's pipeline requests.
+	// On a cold cache even a complete finger strike can fit inside that wait.
+	const auto* Dialogue = UFixHimDialogueSubsystem::Get(&World);
+	UStaticMesh* Plane = FixHim::Assets::ShapeMesh(TEXT("plane"));
+	if (!Dialogue || !Plane) return;
+	AFixHimPuffFx* Cards = nullptr;
+	for (const auto& Pair : Dialogue->GetAllHunks())
+	{
+		for (const FString* Path : { &Pair.Value.SleeveFire, &Pair.Value.SparkArc, &Pair.Value.SparkTrail })
+		{
+			if (Path->IsEmpty()) continue;
+			if (auto* Material = Cast<UMaterialInterface>(HunkAssetPath(*Path).ResolveObject()))
+			{
+				if (!Cards)
+				{
+					Cards = World.SpawnActor<AFixHimPuffFx>();
+					if (!Cards) return;
+					Cards->SetActorHiddenInGame(true);
+				}
+#if WITH_EDITOR
+				// The editor can defer even loaded shaders until the first
+				// visible draw. Submit them while the loading screen is up.
+				if (!Material->IsComplete()) Material->CacheShaders();
+#endif
+				auto* MID = UMaterialInstanceDynamic::Create(Material, Cards);
+				FixHim::Assets::AddEffectCard(*Cards, Plane, MID);
+			}
 		}
 	}
 }

@@ -15,6 +15,9 @@ namespace FixHim::Assets
 {
 	ICANFIXHIM_API UStaticMesh* ShapeMesh(const FString& Shape);
 
+	/** Registered and initially invisible, shared by the loading screen and animated effects. */
+	ICANFIXHIM_API UStaticMeshComponent* AddEffectCard(AActor& Owner, UStaticMesh* Plane, UMaterialInterface* Material);
+
 	/** Dynamic instance of the flat lit material. */
 	ICANFIXHIM_API UMaterialInstanceDynamic* MakeFlat(UObject* Outer, const FLinearColor& Color, const FLinearColor& Emissive = FLinearColor::Black, float Roughness = 0.6f);
 

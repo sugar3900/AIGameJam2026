@@ -2,6 +2,7 @@
 
 #include "World/FixHimMalady.h"
 #include "World/FixHimHunk.h"
+#include "World/FixHimGesture.h"
 #include "Player/FixHimPlayerController.h"
 #include "Audio/FixHimSfxSubsystem.h"
 #include "Core/FixHimAssets.h"
@@ -15,6 +16,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
+#include "Engine/StaticMesh.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/Engine.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -217,6 +219,190 @@ void AFixHimMalady::FrameCamera()
 	DialogueCamera->SetWorldLocationAndRotation(CamLoc, Rot);
 }
 
+void AFixHimMalady::ShowLine(const FDialogueView& View)
+{
+	if (!Hunk || View.HunkId != HunkId) return;
+	// The wiring goes quiet several choices before the save commits the repair.
+	if (View.Sfx.Contains(TEXT("FixComplete"))) bWiringQuiet = true;
+	Hunk->ShowExpression(View);
+	if (FoldFrame >= 0.f && View.Speaker == EDialogueSpeaker::Hunk && ReplyAt < 0.f)
+		ReplyAt = FMath::Max(84.f, FoldFrame);
+	if (View.bIsReturn || View.Gesture != TEXT("Fold") || bWiringQuiet ||
+		!Hunk->IsPresent() || !Hunk->HasDeparture()) return;
+
+	// He speaks the final word from inside the fuse box.
+	FoldFrame = 0.f;
+	Hunk->Disappear();
+}
+
+void AFixHimMalady::CalcCamera(float DeltaTime, FMinimalViewInfo& OutResult)
+{
+	Super::CalcCamera(DeltaTime, OutResult);
+	if (!bEmptyPanel && FoldFrame < 0.f) return;
+	// Follow his eyeline into the jump, then settle on the door before
+	// the second click. Leave the normal dialogue camera untouched.
+	const float Pan = bEmptyPanel ? 1.f : FMath::SmoothStep(30.f, 64.f, FoldFrame);
+	const FVector Aim = Body->Bounds.Origin - FVector(0., 0., 13.);
+	OutResult.Rotation = FMath::Lerp(OutResult.Rotation, (Aim - OutResult.Location).Rotation(), Pan);
+	const float Push = bEmptyPanel ? 1.f : FMath::SmoothStep(45.f, 82.f, FoldFrame);
+	OutResult.FOV = FMath::Lerp(OutResult.FOV, 34.f, Push);
+}
+
+namespace
+{
+	// One small fan authored in the plane of the fuse box. The short
+	// leading particles also serve as its idle crackle when the door is open.
+	struct FFuseSpark
+	{
+		float Start, Life;
+		float Across, Out, Rise; // launch velocity in cm/s
+		float Width;
+		bool bWarm;
+	};
+
+	constexpr FFuseSpark FuseSparks[] = {
+		{.00f, .28f, -39, 45,   4, .84f, false},
+		{.04f, .41f,  18, 26,  40, .73f, true},
+		{.07f, .36f, -62, 35,  52, .66f, true},
+		{.14f, .24f,  26, 39, -24, .58f, false},
+		{.02f, .68f, -81, 37,  16, .78f, true},
+		{.05f, .58f, -96, 58,  57, .58f, false},
+		{.06f, .59f, -25, 48, -15, .72f, true},
+		{.09f, .65f, -47, 65,  76, .81f, false},
+		{.12f, .64f, -88, 46,  33, .68f, true},
+		{.15f, .64f, -53, 36,  84, .64f, true},
+		{.15f, .55f, -38, 27,  12, .89f, false},
+		{.18f, .60f,   6, 20, -14, .64f, true},
+		{.19f, .62f, -66, 59,  28, .73f, true},
+		{.22f, .64f,-117, 69,  47, .62f, true},
+		{.23f, .59f, -34, 21,  41, .64f, false},
+		{.26f, .63f, -49, 51,  54, .83f, true},
+		{.31f, .54f, -21, 25,  -6, .64f, true},
+		{.35f, .58f, -66, 37,  24, .54f, false},
+		{.02f, .73f, -38, 46,  66, .59f, true},
+		{.07f, .67f,   9, 43,  32, .63f, true},
+		{.09f, .58f, -62, 38,  -5, .54f, false},
+		{.11f, .65f,-125, 57,  12, .71f, true},
+		{.13f, .53f,-102, 33,  -4, .59f, true},
+		{.26f, .61f, -64, 26, -41, .61f, false},
+	};
+}
+
+void AFixHimMalady::FindPanelDoor()
+{
+	if (HunkId == TEXT("wyatt") && !PanelDoor.IsValid())
+	{
+		// Find the actual hinged mesh. Actor labels are unavailable in a cooked game.
+		for (TActorIterator<AFixHimInteractable> It(GetWorld()); It; ++It)
+		{
+			const UStaticMesh* Mesh = It->Body ? It->Body->GetStaticMesh() : nullptr;
+			if (Mesh && Mesh->GetFName() == TEXT("LV_FUSE_01_Door") &&
+				FVector::DistSquared(It->GetActorLocation(), Body->Bounds.Origin) < FMath::Square(55.))
+			{
+				PanelDoor = *It;
+				break;
+			}
+		}
+	}
+}
+
+void AFixHimMalady::BuildFuseBox()
+{
+	FindPanelDoor();
+	const FVector Out = GetActorForwardVector();
+	const FVector Up = FVector::UpVector;
+	const FVector Across = FVector::CrossProduct(Out, Up);
+	// The center strip between the two rows of porcelain fuses sits in
+	// front of the backplate, well above this fixture's interaction point.
+	FuseOrigin = Body->Bounds.Origin + Out * 7. + Up * .45;
+	FxLight = NewObject<UPointLightComponent>(this);
+	FxLight->SetupAttachment(Root);
+	FxLight->SetLightColor(FLinearColor(.28f, .57f, 1.f));
+	FxLight->SetAttenuationRadius(82.f);
+	FxLight->SetIntensity(0.f);
+	FxLight->SetCastShadows(false);
+	FxLight->RegisterComponent();
+	FxLight->SetWorldLocation(FuseOrigin + Out * 8.);
+
+	const auto* Anim = Hunk ? Cast<UFixHimGesture>(Hunk->GetMesh()->GetAnimInstance()) : nullptr;
+	UStaticMesh* Plane = FixHim::Assets::ShapeMesh(TEXT("plane"));
+	if (!Anim || !Anim->SparkArc || !Anim->SparkTrail || !Plane) return;
+	auto Card = [&](UMaterialInterface* Material)
+	{
+		auto* Part = FixHim::Assets::AddEffectCard(*this, Plane, Material);
+		BrokenFx.Add(Part);
+		return Part;
+	};
+	FuseArc = UMaterialInstanceDynamic::Create(Anim->SparkArc, this);
+	FuseArc->SetScalarParameterValue(TEXT("Fixture"), 1.f);
+	Card(FuseArc)->SetWorldTransform(FTransform(FRotationMatrix::MakeFromXY(Across, Up).ToQuat(),
+		FuseOrigin - Up * 6., FVector(.36, .36, 1.)));
+	auto* Cool = UMaterialInstanceDynamic::Create(Anim->SparkTrail, this);
+	auto* Warm = UMaterialInstanceDynamic::Create(Anim->SparkTrail, this);
+	Warm->SetScalarParameterValue(TEXT("Warmth"), 1.f);
+	for (const auto& Spark : FuseSparks) Card(Spark.bWarm ? Warm : Cool);
+}
+
+void AFixHimMalady::TickFuseBox(float Glint)
+{
+	if (!FxLight) return;
+	const auto* Anim = Hunk ? Cast<UFixHimGesture>(Hunk->GetMesh()->GetAnimInstance()) : nullptr;
+	using EClip = FEncounterGesture::EClip;
+	const bool bOpen = !PanelDoor.IsValid() || PanelDoor->IsOn();
+	const bool bLive = bOpen && !bWiringQuiet && Anim && !Anim->bWiringQuiet;
+	const bool bIn = bLive && Anim->Encounter.Clip == EClip::Arrive;
+	const bool bOut = bLive && Anim->Encounter.Clip == EClip::Depart;
+	const bool bIdle = bLive && FoldFrame < 0.f && !Hunk->IsPresent() && !Hunk->IsTransitioning();
+	// The panel shares the jump's clip time. The door closes on frame 63.
+	const float Age = bIn ? (Anim->Encounter.Frame + FEncounterGesture::Lead) / 30.f :
+		bOut ? (Anim->Encounter.Frame - 44.f) / 30.f : bIdle ? FMath::Fmod(FxTime, 1.7f) : -1.f;
+	const float T = Age - (bOut ? .11f : .02f);
+	auto Pulse = [T](float A, float B, float C)
+	{
+		return FMath::SmoothStep(A, B, T) - FMath::SmoothStep(B, C, T);
+	};
+	const float Flash = Pulse(0.f, .062f, .21f) + .80f * Pulse(.11f, .18f, bIn ? 1.02f : .38f);
+	const float Light = (bIdle ? .17f : 1.f) * Flash;
+	FxLight->SetIntensity(Glint + Light * 276.f);
+	if (!FuseArc) return;
+	const float Power = Light * 5.5f + Glint / 450.f;
+	BrokenFx[0]->SetVisibility(Power > .01f);
+	if (Power > .01f)
+	{
+		FuseArc->SetScalarParameterValue(TEXT("Power"), Power);
+		FuseArc->SetScalarParameterValue(TEXT("Contact"), FxTime);
+	}
+
+	const FVector Out = GetActorForwardVector();
+	const FVector Up = FVector::UpVector;
+	const FVector Across = FVector::CrossProduct(Out, Up);
+	const int32 Count = bIn ? UE_ARRAY_COUNT(FuseSparks) : bOut ? 10 : 4;
+	for (int32 I = 0; I < int32(UE_ARRAY_COUNT(FuseSparks)); ++I)
+	{
+		const auto& S = FuseSparks[I];
+		auto* Trail = BrokenFx[I + 1].Get();
+		// Late emissions keep the last sparks in the air at touchdown.
+		const float Time = T - (bIn ? .049f + S.Start * 1.36f : S.Start);
+		const float Life = bIn ? S.Life : S.Life * .72f;
+		const bool bVisible = I < Count && Time >= 0.f && Time < Life;
+		Trail->SetVisibility(bVisible);
+		if (!bVisible) continue;
+		const float Drag = FMath::Exp(-1.45f * Time);
+		const FVector Launch = (Across * S.Across + Out * S.Out + Up * S.Rise) * (bIdle ? .65 : 1.);
+		const FVector Velocity = Launch * Drag - Up * (660. * Time);
+		const FVector Point = FuseOrigin + Launch * ((1. - Drag) / 1.45) - Up * (330. * Time * Time);
+		// As hot metal cools the long exposure contracts to a single mote.
+		const float U = Time / Life;
+		const float Fade = 1.f - FMath::SmoothStep(.76f, 1.f, U);
+		const float Width = S.Width * Fade * (bIdle ? 1.f : 1.18f);
+		const float Tail = 1.f - FMath::SmoothStep(.58f, .92f, U);
+		const float Length = Width + FMath::Min(7.3f, float(Velocity.Size()) * .031f) * Tail;
+		const FVector Axis = Velocity.GetSafeNormal();
+		const FQuat Facing = FRotationMatrix::MakeFromXZ(Axis, Out).ToQuat();
+		Trail->SetWorldTransform(FTransform(Facing, Point - Axis * (.32 * Length), FVector(Length, Width, 100.) * .01));
+	}
+}
+
 void AFixHimMalady::BuildBrokenFx()
 {
 	const FVector O = FxOffset;
@@ -287,22 +473,8 @@ void AFixHimMalady::BuildBrokenFx()
 		break;
 	}
 	case EMaladyStyle::Wiring:
-	{
-		FxLight = NewObject<UPointLightComponent>(this);
-		FxLight->SetupAttachment(Root);
-		FxLight->SetRelativeLocation(O + FVector(15.f, 0.f, 0.f));
-		FxLight->SetLightColor(FLinearColor(0.6f, 0.8f, 1.f));
-		FxLight->SetAttenuationRadius(300.f);
-		FxLight->SetCastShadows(false);
-		FxLight->RegisterComponent();
-		for (int32 i = 0; i < 6; ++i)
-		{
-			UStaticMeshComponent* Spark = FixHim::Assets::AddShape(this, Root, TEXT("cube"), O, FVector(1.2f, 1.2f, 4.f), FLinearColor(1.f, 0.9f, 0.4f));
-			FixHim::Assets::PaintComponent(Spark, FLinearColor(1.f, 0.9f, 0.4f), FLinearColor(30.f, 22.f, 6.f));
-			BrokenFx.Add(Spark);
-		}
+		BuildFuseBox();
 		break;
-	}
 	case EMaladyStyle::Tile:
 	case EMaladyStyle::Glow:
 	default:
@@ -428,6 +600,8 @@ void AFixHimMalady::RefreshRepairState()
 	const FHunkProgress* P = Save ? Save->FindHunk(HunkId) : nullptr;
 	const bool bWasRepaired = bRepaired;
 	bRepaired = P && P->bFixed;
+	// Only the ending where Wyatt stays has a live conversation on a return visit.
+	bEmptyPanel = bRepaired && HunkId == TEXT("wyatt") && P->Ending != TEXT("romance_success");
 	bWiringQuiet = false;
 	// A repair that happens while playing (not just loaded from the save): celebrate a good ending, sigh at a bad one.
 	if (bRepairKnown && bRepaired && !bWasRepaired)
@@ -440,7 +614,7 @@ void AFixHimMalady::RefreshRepairState()
 	{
 		if (Fx)
 		{
-			Fx->SetVisibility(!bRepaired);
+			Fx->SetVisibility(!bRepaired && Style != EMaladyStyle::Wiring);
 		}
 	}
 	if (FxLight)
@@ -552,24 +726,29 @@ void AFixHimMalady::TickBrokenFx(float DeltaSeconds)
 		break;
 	case EMaladyStyle::Wiring:
 	{
-		const bool bBurst = !bWiringQuiet && FMath::Fmod(FxTime, 1.7f) < 0.35f;
-		for (UStaticMeshComponent* Spark : BrokenFx)
+		float Glint = 0.f;
+		if (FoldFrame >= 0.f)
 		{
-			if (!Spark)
+			const float Before = FoldFrame;
+			FoldFrame += DeltaSeconds * 30.f;
+			// Close after the jump, hold for ten frames, then open gently.
+			auto Hinge = [&](float At, bool bOpen)
 			{
-				continue;
-			}
-			Spark->SetVisibility(bBurst && FMath::FRand() > 0.3f);
-			if (bBurst)
+				if (Before >= At || FoldFrame < At || !PanelDoor.IsValid()) return;
+				PanelDoor->SetOn(bOpen);
+				FixHim::SfxAt(this, bOpen ? TEXT("CabinetOpen") : TEXT("CabinetClose"),
+					Body->Bounds.Origin, bOpen ? .18f : .46f);
+			};
+			Hinge(63.f, false);
+			Hinge(82.f, true);
+			Glint = 285.f * (FMath::SmoothStep(82.f, 91.f, FoldFrame) - FMath::SmoothStep(92.f, 112.f, FoldFrame));
+			if (ReplyAt >= 0.f)
 			{
-				Spark->SetRelativeLocation(FxOffset + FVector(FMath::FRandRange(4.f, 30.f), FMath::FRandRange(-18.f, 18.f), FMath::FRandRange(-12.f, 18.f)));
-				Spark->SetRelativeRotation(FRotator(FMath::FRandRange(0.f, 360.f), FMath::FRandRange(0.f, 360.f), 0.f));
+				const float Beat = FoldFrame - ReplyAt;
+				Glint += 380.f * (FMath::SmoothStep(1.f, 6.f, Beat) - FMath::SmoothStep(7.f, 23.f, Beat));
 			}
 		}
-		if (FxLight)
-		{
-			FxLight->SetIntensity(bBurst ? FMath::FRandRange(800.f, 3000.f) : 0.f);
-		}
+		TickFuseBox(Glint);
 		break;
 	}
 	default:
@@ -627,7 +806,7 @@ EFixHimInteractionAction AFixHimMalady::GetInteractionAction() const
 {
 	const UFixHimSaveSubsystem* Save = UFixHimSaveSubsystem::Get(this);
 	const FHunkProgress* P = Save ? Save->FindHunk(HunkId) : nullptr;
-	return P && P->bMet ? EFixHimInteractionAction::Talk : EFixHimInteractionAction::Inspect;
+	return P && P->bMet && !bEmptyPanel ? EFixHimInteractionAction::Talk : EFixHimInteractionAction::Inspect;
 }
 
 FText AFixHimMalady::GetPrompt() const
@@ -641,6 +820,10 @@ FText AFixHimMalady::GetPrompt() const
 
 void AFixHimMalady::SummonHunk()
 {
+	FoldFrame = ReplyAt = -1.f;
+	FindPanelDoor();
+	// The normal click is already through the open door. Also support direct visits.
+	if (PanelDoor.IsValid() && !PanelDoor->IsOn()) PanelDoor->SetOn(true);
 	if (HunkId.Equals(TEXT("malcolm"), ESearchCase::IgnoreCase))
 	{
 		for (TActorIterator<AFixHimInteractable> It(GetWorld()); It; ++It)
@@ -660,7 +843,7 @@ void AFixHimMalady::SummonHunk()
 	{
 		FrameCamera();
 	}
-	if (Hunk)
+	if (Hunk && !bEmptyPanel)
 	{
 		FRotator Facing = HunkSpawn->GetComponentRotation();
 		if (HunkId.Equals(TEXT("wyatt"), ESearchCase::IgnoreCase))
@@ -676,12 +859,17 @@ void AFixHimMalady::SummonHunk()
 		Hunk->SetActorLocationAndRotation(HunkStandLocation, Facing);
 		// Grow out of the glowing fixture itself.
 		const FVector From = Body && Body->GetStaticMesh() ? Body->Bounds.Origin : GetActorLocation();
-		Hunk->Appear(From);
+		Hunk->Appear(From, bRepaired);
 	}
 }
 
 void AFixHimMalady::DismissHunk(bool bBubblePop)
 {
+	if (FoldFrame >= 0.f)
+	{
+		if (PanelDoor.IsValid() && !PanelDoor->IsOn()) PanelDoor->SetOn(true);
+		FoldFrame = ReplyAt = -1.f;
+	}
 	if (Hunk)
 	{
 		Hunk->Disappear(bBubblePop);
