@@ -187,7 +187,7 @@ void UFixHimWarmupSubsystem::LoadGameplayAssets()
 	{
 		for (const TPair<FString, FHunkDefinition>& Pair : Dialogue->GetAllHunks())
 		{
-			for (const FString* Path : { &Pair.Value.Mesh, &Pair.Value.Idle, &Pair.Value.Portrait })
+			for (const FString* Path : { &Pair.Value.Mesh, &Pair.Value.Idle, &Pair.Value.PushGlasses, &Pair.Value.QuietPush, &Pair.Value.Portrait })
 			{
 				if (!Path->IsEmpty())
 				{

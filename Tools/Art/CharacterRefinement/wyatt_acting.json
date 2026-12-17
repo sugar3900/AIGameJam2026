@@ -1,0 +1,632 @@
+{
+  "v1": {
+    "0": [[11, "Flinch", 1], [36, "Alarm", 0.75], [85, "RestShy", 1]],
+    "1": [[45, "RestShy", 1]],
+    "2": [[44, "Apology", 1], [75, "ApologySoft", 1], [134, "RestShy", 1]],
+    "3": [[31, "RestAttentive", 1]],
+    "4": [[34, "RestAttentive", 1], [92, "Touched", 1], [159, "RestShy", 1]]
+  },
+  "v1_aside_wrong": {
+    "0": [[32, "RestAttentive", 1]],
+    "1": [[35, "Explain", 1], [83, "Trace", 1], [154, "RestGuarded", 1]],
+    "2": [[19, "Still", 1], [49, "Dip", 0.68]],
+    "3": [[24, "Dip", 0.68]],
+    "4": [[31, "RestEasy", 1]]
+  },
+  "v1_flirt": {
+    "1": [[40, "RestWarm", 1], [135, "Fidget", 1], [169, "FidgetRoll", 1], [216, "RestShy", 1]],
+    "2": [[43, "Turn", 0.54], [115, "RestShy", 1]]
+  },
+  "v1_lights": {
+    "0": [[40, "RestShy", 1], [134, "Turn", 0.62]],
+    "1": [[26, "Turn", 0.62]],
+    "2": [[38, "RestShy", 1]]
+  },
+  "v1_fire": {
+    "0": [[23, "Defend", 1], [90, "RestShy", 1]],
+    "1": [[28, "Dip", 0.85]],
+    "2": [[46, "RestShy", 1]]
+  },
+  "v1_what": {
+    "0": [[35, "Listen", 0.82]],
+    "1": [[43, "Listen", 0.82], [135, "RestGuarded", 1]],
+    "2": [[40, "RestGuarded", 1], [129, "Reason", 1], [154, "PointBeat", 1], [211, "RestAttentive", 1], [294, "Present", 1], [366, "RestAttentive", 1]],
+    "3": [[53, "RestShy", 1]]
+  },
+  "v1_aside_theories": {
+    "0": [[34, "RestAttentive", 1]],
+    "1": [[45, "Reason", 1], [115, "RestAttentive", 1], [202, "Explain", 1], [279, "RestShy", 1]],
+    "2": [[52, "RestAttentive", 1], [159, "RestShy", 1]]
+  },
+  "v1_accent": {
+    "0": [[25, "RestAttentive", 1], [99, "Bright", 0.66], [171, "RestAttentive", 1]],
+    "1": [[30, "RestGuarded", 1]],
+    "2": [[40, "RestAttentive", 1]]
+  },
+  "v1_cute": {
+    "0": [[22, "Bright", 0.78]],
+    "1": [[45, "Shy", 1], [112, "Shy", 1], [169, "RestShy", 1]],
+    "2": [[42, "RestShy", 1]]
+  },
+  "v1_schedule": {
+    "0": [[27, "RestGuarded", 1]],
+    "1": [[41, "Shrink", 0.9]],
+    "2": [[48, "RestShy", 1], [132, "Confide", 0.83], [223, "RestAttentive", 1]]
+  },
+  "v1_budget": {
+    "0": [[38, "RestAttentive", 1]],
+    "1": [[48, "RestGuarded", 1]],
+    "2": [[40, "RestGuarded", 1]],
+    "3": [[28, "Bright", 0.66], [96, "RestGuarded", 1]]
+  },
+  "v1_aside_dan": {
+    "0": [[40, "RestAttentive", 1]],
+    "1": [[50, "RestGuarded", 1], [121, "Fidget", 1]],
+    "2": [[48, "FidgetRoll", 1], [123, "RestShy", 1]],
+    "4": [[33, "RestShy", 1]]
+  },
+  "v1_ask": {
+    "0": [[25, "Still", 1]],
+    "1": [[63, "RestAttentive", 1], [165, "Explain", 1], [210, "WatchTrace", 1], [295, "RestGuarded", 1]],
+    "2": [[23, "Defend", 0.92], [103, "RestShy", 1]]
+  },
+  "v1_corners": {
+    "0": [[43, "RestGuarded", 1]],
+    "1": [[23, "Turn", 0.81]],
+    "2": [[52, "RestShy", 1]]
+  },
+  "v1_assistant": {
+    "0": [[24, "Bright", 1]],
+    "1": [[46, "Bright", 1], [128, "RestAttentive", 1], [180, "RestGuarded", 1]],
+    "2": [[48, "RestWarm", 1]]
+  },
+  "v1_fusebox": {
+    "0": [[36, "Present", 1]],
+    "1": [[40, "Present", 1], [94, "RestEasy", 1], [204, "Turn", 0.69], [288, "RestShy", 1]],
+    "3": [[34, "RestShy", 1], [78, "Shy", 1], [143, "RestShy", 1]]
+  },
+  "v1_aside_mystery": {
+    "0": [[38, "RestAttentive", 1]],
+    "1": [[42, "RestAttentive", 1], [129, "Turn", 0.74], [201, "RestAttentive", 1]],
+    "2": [[39, "Confide", 1]],
+    "3": [[37, "Confide", 1]]
+  },
+  "v1_flustered": {
+    "0": [[22, "Still", 1]],
+    "1": [[38, "RestShy", 1]],
+    "2": [[25, "Defend", 0.82], [79, "RestShy", 1]]
+  },
+  "v1_dont": {
+    "0": [[33, "RestAttentive", 1], [104, "Reason", 1], [131, "PointBeat", 1], [201, "RestAttentive", 1]],
+    "1": [[32, "Turn", 0.93]],
+    "2": [[41, "RestEasy", 1]]
+  },
+  "v1_cupboard": {
+    "0": [[35, "RestGuarded", 1], [96, "Steeling", 1]],
+    "1": [[31, "Nod", 1], [57, "RestGuarded", 1]],
+    "2": [[42, "RestWarm", 1]]
+  },
+  "v1_dehumidifier": {
+    "0": [[30, "Turn", 1]],
+    "1": [[47, "RestGuarded", 1], [104, "Present", 1], [191, "RestGuarded", 1]],
+    "2": [[49, "RestGuarded", 1]],
+    "3": [[43, "PleadSoft", 1], [126, "RestAttentive", 1]]
+  },
+  "v1_move": {
+    "0": [[29, "Exhale", 1], [52, "Relief", 1]],
+    "1": [[41, "Relief", 1], [122, "RestWarm", 1]]
+  },
+  "v1_worry": {
+    "0": [[40, "RestGuarded", 1], [119, "Explain", 1], [205, "RestGuarded", 1]],
+    "1": [[50, "Reason", 1], [78, "WatchPoint", 1], [166, "RestHeavy", 1]],
+    "2": [[37, "RestHeavy", 1]]
+  },
+  "v1_stay": {
+    "0": [[37, "RestGuarded", 1]],
+    "1": [[19, "Turn", 0.73]],
+    "2": [[50, "RestGuarded", 1]]
+  },
+  "v1_end": {
+    "0": [[37, "WatchReach", 1], [62, "Offer", 1]],
+    "1": [[10, "PullBack", 1], [31, "WatchSpark", 1]],
+    "2": [[33, "PullBackHold", 1], [85, "RestShy", 1], [177, "RestWarm", 1]],
+    "3": [[38, "RestEasy", 1]],
+    "4": [[52, "RestWarm", 1], [146, "Shy", 1], [225, "RestWarm", 1]],
+    "5": [[39, "Shrink", 0.76]],
+    "6": [[20, "Bright", 0.62]]
+  },
+  "v2_cb_asked": {
+    "0": [[36, "Touched", 1], [116, "RestWarm", 1]],
+    "1": [[41, "RestWarm", 1], [97, "RestShy", 1]]
+  },
+  "v2_cb_grudge": {
+    "0": [[54, "RestShy", 1], [176, "RestHeavy", 1]],
+    "1": [[32, "RestHeavy", 1]]
+  },
+  "v2": {
+    "0": [[39, "Read", 1]],
+    "1": [[36, "RestAttentive", 1], [86, "Fidget", 1], [125, "FidgetRoll", 1], [183, "RestShy", 1]]
+  },
+  "v2_aside_song": {
+    "0": [[36, "RestAttentive", 1]],
+    "1": [[39, "RestEasy", 1], [164, "RestGuarded", 1]],
+    "2": [[36, "Turn", 0.53]],
+    "3": [[58, "RestAttentive", 1], [161, "RestHeavy", 1]]
+  },
+  "v2_aside_towel": {
+    "0": [[34, "RestAttentive", 1]],
+    "1": [[50, "Gauge", 1], [114, "Firm", 1], [195, "RestEasy", 1], [328, "RestWarm", 1]],
+    "2": [[40, "Read", 1]],
+    "3": [[39, "Read", 1], [95, "RestShy", 1], [173, "RestAttentive", 1]]
+  },
+  "v2_untangle": {
+    "0": [[34, "WatchReach", 1], [45, "PullBack", 1], [65, "PullBackHold", 1]],
+    "1": [[48, "RestShy", 1], [156, "RestWarm", 1]]
+  },
+  "v2_aside_grounding": {
+    "0": [[34, "RestWarm", 1]],
+    "1": [[32, "Reason", 1], [59, "WatchPoint", 1], [123, "RestWarm", 1]],
+    "2": [[43, "RestWarm", 1], [139, "Shy", 1], [207, "RestShy", 1]]
+  },
+  "v2_cords": {
+    "0": [[43, "Present", 1], [99, "RestGuarded", 1], [207, "Read", 0.7]],
+    "1": [[35, "Handoff", 1]],
+    "2": [[39, "Handoff", 1], [94, "RestAttentive", 1], [184, "Turn", 0.59]]
+  },
+  "v2_ridiculous": {
+    "0": [[34, "RestHeavy", 1]],
+    "1": [[32, "Shrink", 0.84]],
+    "2": [[45, "RestGuarded", 1]]
+  },
+  "v2_plan": {
+    "0": [[39, "Read", 1]],
+    "1": [[44, "ReadAcross", 1], [93, "RestAttentive", 1]],
+    "2": [[40, "RestGuarded", 1]],
+    "3": [[32, "ApologySoft", 0.91], [108, "RestShy", 1]],
+    "4": [[36, "RestGuarded", 1]]
+  },
+  "v2_aside_greige": {
+    "0": [[32, "RestAttentive", 1]],
+    "1": [[54, "Measure", 1], [151, "RestAttentive", 1]],
+    "2": [[56, "RestShy", 1]]
+  },
+  "v2_wouldyou": {
+    "0": [[26, "Bright", 0.86]],
+    "1": [[12, "Flinch", 0.63], [46, "RestGuarded", 1]],
+    "2": [[51, "RestShy", 1]]
+  },
+  "v2_push": {
+    "0": [[27, "Breathe", 0.72]],
+    "1": [[40, "RestGuarded", 1], [96, "Explain", 1], [126, "WatchTrace", 1], [188, "RestAttentive", 1]],
+    "2": [[51, "Measure", 1], [86, "Gauge", 1], [118, "Measure", 1], [180, "RestSteady", 1], [266, "RestGuarded", 1]],
+    "3": [[28, "Catch", 0.79]],
+    "4": [[47, "RestShy", 1], [134, "RestAttentive", 1]]
+  },
+  "v2_reward": {
+    "0": [[38, "Relief", 1]],
+    "1": [[44, "RestAttentive", 1]],
+    "2": [[41, "Touched", 1], [91, "Catch", 0.78]],
+    "3": [[26, "Catch", 0.78]],
+    "4": [[51, "RestGuarded", 1]]
+  },
+  "v2_cheap": {
+    "0": [[46, "Measure", 1], [137, "RestAttentive", 1]],
+    "1": [[39, "RestAttentive", 1], [95, "Explain", 1], [127, "WatchTrace", 1], [201, "RestShy", 1]],
+    "2": [[38, "Explain", 1], [69, "Trace", 1], [121, "Catch", 1], [178, "RestAttentive", 1]]
+  },
+  "v2_patch": {
+    "0": [[44, "Handoff", 1]],
+    "1": [[39, "Handoff", 1], [94, "RestGuarded", 1]],
+    "2": [[32, "Turn", 0.64]]
+  },
+  "v2_break": {
+    "0": [[38, "Rest", 1]],
+    "2": [[48, "ApologySoft", 1], [121, "RestShy", 1], [224, "Shy", 1], [302, "RestShy", 1]]
+  },
+  "v2_alive": {
+    "0": [[25, "Bright", 0.69], [64, "RestGuarded", 1]],
+    "1": [[34, "RestGuarded", 1]],
+    "2": [[44, "RestGuarded", 1], [123, "Present", 1], [201, "RestAttentive", 1], [284, "RestHeavy", 1]]
+  },
+  "v2_glasses": {
+    "0": [[38, "RestShy", 1]],
+    "1": [[36, "Lean", 1]],
+    "2": [[46, "Lean", 1], [113, "RestWarm", 1], [166, "PleadSoft", 1], [232, "RestWarm", 1]]
+  },
+  "v2_sparking": {
+    "0": [[30, "RestShy", 1]],
+    "1": [[39, "Shy", 1]],
+    "2": [[31, "Shy", 1]]
+  },
+  "v2_week": {
+    "0": [[44, "RestAttentive", 1], [116, "Lean", 0.89], [208, "RestWarm", 1]]
+  },
+  "v2_flirty": {
+    "0": [[30, "Bright", 0.78], [103, "RestGuarded", 1]],
+    "1": [[38, "Turn", 0.69]],
+    "2": [[44, "RestGuarded", 1]]
+  },
+  "v2_lamp": {
+    "0": [[34, "Present", 1], [102, "RestShy", 1]],
+    "1": [[36, "Turn", 0.67]],
+    "2": [[42, "RestShy", 1]]
+  },
+  "v2_cool": {
+    "0": [[48, "RestWarm", 1], [117, "RestShy", 1]],
+    "1": [[28, "Turn", 0.76]]
+  },
+  "v2_sparky": {
+    "0": [[35, "RestEasy", 1], [97, "Reason", 1], [166, "RestEasy", 1]],
+    "1": [[33, "Still", 1]],
+    "2": [[51, "RestAttentive", 1], [131, "RestHeavy", 1]]
+  },
+  "v2_busy": {
+    "0": [[46, "RestShy", 1]],
+    "1": [[34, "Turn", 0.69]],
+    "2": [[42, "RestWarm", 1]]
+  },
+  "v2_weird": {
+    "0": [[25, "Defend", 1], [100, "RestShy", 1]],
+    "1": [[39, "Read", 0.58], [98, "RestShy", 1]]
+  },
+  "v2_end": {
+    "0": [[37, "Present", 0.84], [106, "RestEasy", 1]],
+    "1": [[50, "RestWarm", 1], [135, "Shy", 1], [209, "RestWarm", 1]]
+  },
+  "v3_cb_blackout": {
+    "0": [[24, "Defend", 1]],
+    "1": [[39, "Defend", 1], [113, "Defend", 0.93]],
+    "2": [[44, "RestGuarded", 1]],
+    "3": [[53, "RestShy", 1], [144, "Fidget", 1], [177, "FidgetRoll", 1], [248, "RestShy", 1]],
+    "4": [[37, "RestShy", 1]]
+  },
+  "v3": {
+    "0": [[34, "Turn", 0.71]],
+    "1": [[39, "RestGuarded", 1]],
+    "2": [[31, "Defend", 1], [115, "RestGuarded", 1]]
+  },
+  "v3_aside_toast": {
+    "0": [[32, "RestAttentive", 1]],
+    "1": [[43, "Present", 1], [117, "RestGuarded", 1]],
+    "2": [[55, "RestShy", 1]]
+  },
+  "v3_itsthe": {
+    "0": [[20, "Still", 1]],
+    "1": [[44, "RestGuarded", 1], [121, "Turn", 0.68]],
+    "2": [[47, "Steeling", 1], [119, "RestHeavy", 1]]
+  },
+  "v3_fire": {
+    "0": [[35, "HoldBreath", 1]],
+    "1": [[49, "RestSteady", 1], [162, "Confide", 0.76], [225, "RestGuarded", 1]],
+    "2": [[47, "RestHeavy", 1], [164, "RestWarm", 1]]
+  },
+  "v3_leave": {
+    "0": [[52, "RestGuarded", 1], [126, "Turn", 0.71], [231, "RestSteady", 1]],
+    "1": [[29, "Turn", 0.75]],
+    "2": [[53, "Plead", 1], [112, "PleadSoft", 1], [191, "RestAttentive", 1]],
+    "3": [[35, "Read", 0.76]],
+    "4": [[43, "RestAttentive", 1]]
+  },
+  "v3_wall": {
+    "0": [[38, "Turn", 0.78]],
+    "1": [[37, "Read", 1]],
+    "2": [[53, "ReadAcross", 1], [103, "ReadFine", 1]],
+    "3": [[31, "ReadFine", 1]],
+    "4": [[38, "Still", 1]]
+  },
+  "v3_paper": {
+    "0": [[31, "Read", 1], [64, "ReadAcross", 1]],
+    "1": [[27, "Read", 1], [57, "ReadAcross", 1], [93, "ReadFine", 1]],
+    "2": [[36, "ReadFine", 1]],
+    "3": [[54, "ReadFine", 1], [102, "RestHeavy", 1], [194, "ReadFine", 1]],
+    "4": [[46, "RestHeavy", 1]]
+  },
+  "v3_hold": {
+    "0": [[22, "FirstTouch", 1], [45, "WatchReach", 1]],
+    "1": [[26, "WatchReach", 1]],
+    "2": [[18, "WatchReach", 1], [43, "Offer", 1]],
+    "3": [[29, "Offer", 1], [70, "WatchReach", 1], [136, "RestHeavy", 1]]
+  },
+  "v3_person": {
+    "0": [[43, "HoldBreath", 1], [127, "RestHeavy", 1]],
+    "1": [[43, "Fidget", 1], [91, "FidgetRoll", 1]],
+    "2": [[52, "RestHeavy", 1]],
+    "3": [[60, "RestWarm", 1], [174, "RestHeavy", 1]]
+  },
+  "v3_wollongong": {
+    "0": [[27, "Bright", 1], [84, "Present", 1], [148, "RestEasy", 1]],
+    "1": [[37, "Still", 1]],
+    "2": [[46, "Bright", 1], [100, "Touched", 1], [143, "RestWarm", 1]],
+    "3": [[31, "RestEasy", 1]]
+  },
+  "v3_budget": {
+    "0": [[44, "RestHeavy", 1]],
+    "1": [[58, "RestHeavy", 1]],
+    "2": [[26, "Bright", 0.4], [61, "RestHeavy", 1]]
+  },
+  "v3_gary": {
+    "0": [[57, "RestHeavy", 1], [205, "Turn", 0.6], [315, "ReadFine", 1], [430, "Present", 0.93], [517, "RestGuarded", 1]],
+    "1": [[62, "HoldBreath", 1], [196, "RestSteady", 1], [346, "RestHeavy", 1]],
+    "2": [[67, "RestHeavy", 1], [193, "Shy", 1], [287, "RestHeavy", 1]],
+    "3": [[91, "Turn", 0.54], [189, "RecallHand", 1]],
+    "4": [[54, "RestHeavy", 1]],
+    "5": [[50, "RestHeavy", 1], [129, "RestGuarded", 1]]
+  },
+  "v3_aside_bother": {
+    "0": [[37, "RestAttentive", 1]],
+    "1": [[46, "Confide", 0.73], [151, "RestHeavy", 1]],
+    "2": [[61, "RestWarm", 1]]
+  },
+  "v3_tellme": {
+    "0": [[32, "Breathe", 0.84], [75, "RestSteady", 1]]
+  },
+  "v3_likegary": {
+    "0": [[47, "Still", 1]],
+    "1": [[48, "RestHeavy", 1], [164, "RestSteady", 1]]
+  },
+  "v3_afford": {
+    "0": [[47, "RestSteady", 1]]
+  },
+  "v3_ask": {
+    "0": [[39, "Plead", 1], [93, "PleadSoft", 1], [151, "RestSteady", 1]],
+    "1": [[52, "RestGuarded", 1], [152, "Explain", 1], [227, "RestAttentive", 1]],
+    "2": [[62, "Confide", 1], [188, "RestSteady", 1]],
+    "3": [[35, "Breathe", 0.86], [43, "Tremble", 1], [52, "Breathe", 0.93], [63, "Tremble", 1], [101, "RestSteady", 1]],
+    "4": [[55, "RestSteady", 1], [109, "Steeling", 1], [193, "Firm", 1]]
+  },
+  "v3_realfix": {
+    "0": [[31, "Bright", 1]],
+    "1": [[42, "Lean", 1]],
+    "2": [[35, "Lean", 1]],
+    "3": [[32, "Touched", 1], [84, "RestWarm", 1]]
+  },
+  "v3_kiss": {
+    "0": [[45, "Lean", 0.87]],
+    "1": [[39, "Bright", 0.88]],
+    "2": [[34, "RestWarm", 1]],
+    "3": [[58, "RestWarm", 1]]
+  },
+  "v3_think": {
+    "0": [[36, "RestShy", 1]],
+    "1": [[36, "RestShy", 1]],
+    "2": [[42, "Confide", 0.82], [89, "RestAttentive", 1]]
+  },
+  "v3_house": {
+    "0": [[35, "Explain", 1], [65, "WatchTrace", 1], [112, "Trace", 1]],
+    "1": [[21, "Catch", 1], [81, "RestShy", 1]],
+    "2": [[57, "Lean", 1]]
+  },
+  "v3_question": {
+    "0": [[45, "Fidget", 1], [83, "FidgetRoll", 1]],
+    "1": [[45, "RestShy", 1]],
+    "2": [[43, "RestShy", 1], [127, "Confide", 0.78], [235, "RestAttentive", 1]]
+  },
+  "v3_fine": {
+    "0": [[34, "Bright", 0.75], [76, "RestGuarded", 1]],
+    "1": [[36, "Turn", 0.71]],
+    "2": [[43, "RestHeavy", 1]]
+  },
+  "v3_notfine": {
+    "0": [[10, "RestHeavy", 1]],
+    "1": [[42, "Dip", 0.79], [78, "RestGuarded", 1]],
+    "2": [[52, "RestGuarded", 1], [146, "RestSteady", 1]]
+  },
+  "v3_you": {
+    "0": [[36, "Bright", 1]],
+    "1": [[40, "Touched", 1], [121, "RestWarm", 1]],
+    "2": [[41, "RestWarm", 1]]
+  },
+  "v3_weirdos": {
+    "0": [[28, "Bright", 1], [82, "Touched", 1], [140, "RestWarm", 1]],
+    "1": [[39, "Turn", 0.79]]
+  },
+  "v3_business": {
+    "0": [[42, "RestHeavy", 1]],
+    "1": [[51, "Steeling", 1]],
+    "2": [[60, "Firm", 1], [185, "Confide", 0.87], [248, "RestEasy", 1]]
+  },
+  "v3_storm": {
+    "0": [[30, "Turn", 1]],
+    "1": [[40, "Turn", 1], [94, "Still", 1]],
+    "2": [[43, "Still", 1]],
+    "3": [[45, "RestSteady", 1]]
+  },
+  "v3_right": {
+    "0": [[35, "Steeling", 1]],
+    "1": [[49, "Firm", 1]],
+    "2": [[68, "RestSteady", 1]]
+  },
+  "v3_pruitt": {
+    "0": [[44, "RestAttentive", 1]],
+    "1": [[48, "Confide", 0.85]],
+    "2": [[31, "Still", 1]],
+    "3": [[38, "Still", 1]],
+    "4": [[39, "RestSteady", 1]]
+  },
+  "v3_rain": {
+    "0": [[35, "RestSteady", 1]],
+    "1": [[42, "RestGuarded", 1]]
+  },
+  "v3_end": {
+    "0": [[39, "Read", 0.78]],
+    "1": [[44, "Remember", 1], [103, "RestHeavy", 1], [186, "Steeling", 1]],
+    "2": [[55, "Firm", 1], [95, "Nod", 1], [123, "Firm", 1]],
+    "3": [[17, "Firm", 1]]
+  },
+  "v4_love": {
+    "0": [[45, "RestGuarded", 1]],
+    "1": [[33, "HoldBreath", 1]],
+    "2": [[51, "RestWarm", 1], [106, "RestShy", 1], [204, "Confide", 1]],
+    "3": [[44, "RestWarm", 1]]
+  },
+  "v4": {
+    "0": [[45, "RestGuarded", 1]],
+    "1": [[33, "HoldBreath", 1]],
+    "2": [[38, "Relief", 1], [111, "RestAttentive", 1]]
+  },
+  "v4_storm": {
+    "0": [[38, "Turn", 0.71]],
+    "1": [[43, "RestGuarded", 1]],
+    "2": [[40, "Turn", 0.68]],
+    "3": [[48, "RecallHand", 1]],
+    "4": [[59, "RestHeavy", 1]],
+    "5": [[37, "Read", 0.74]],
+    "6": [[57, "RestGuarded", 1]]
+  },
+  "v4_aside_pruitt": {
+    "0": [[35, "RestGuarded", 1]],
+    "1": [[35, "RestGuarded", 1]],
+    "2": [[49, "RestAttentive", 1]]
+  },
+  "v4_sayit": {
+    "0": [[40, "HoldBreath", 1], [86, "Brace", 1]]
+  },
+  "v4_whatwould": {
+    "0": [[21, "Still", 1]],
+    "1": [[34, "RestHeavy", 1], [72, "Brace", 1]]
+  },
+  "v4_plug": {
+    "0": [[15, "Alarm", 1], [37, "Brace", 1]]
+  },
+  "v4_no": {
+    "0": [[10, "Stop", 1], [23, "StopHold", 1]],
+    "1": [[24, "StopHold", 1]],
+    "2": [[12, "StopHold", 1], [39, "Steady", 1], [61, "SteadySoft", 1], [97, "Firm", 1]],
+    "3": [[55, "RestSteady", 1], [161, "Present", 1], [245, "RestSteady", 1], [338, "Confide", 0.8]],
+    "4": [[61, "RestSteady", 1]]
+  },
+  "v4_aside_switch": {
+    "0": [[39, "RestAttentive", 1]],
+    "1": [[51, "Measure", 1], [123, "Explain", 1], [199, "RestSteady", 1]],
+    "2": [[36, "Bright", 0.76], [108, "RestSteady", 1]]
+  },
+  "v4_down": {
+    "0": [[33, "Exhale", 1], [56, "Relief", 1]],
+    "1": [[24, "Relief", 1], [65, "Touched", 1]],
+    "2": [[43, "RestEasy", 1], [91, "RestSteady", 1]]
+  },
+  "v4_bossy": {
+    "0": [[41, "Shy", 1]],
+    "1": [[53, "Shy", 1], [124, "RestWarm", 1], [194, "RestEasy", 1]]
+  },
+  "v4_shout": {
+    "0": [[11, "Flinch", 1], [53, "Firm", 1]],
+    "1": [[44, "Firm", 1]],
+    "2": [[47, "Steeling", 1], [91, "RestSteady", 1]]
+  },
+  "v4_fix": {
+    "0": [[30, "RestSteady", 1]],
+    "1": [[47, "DirectRepair", 1], [119, "RestSteady", 1]],
+    "2": [[39, "Bright", 1]],
+    "3": [[41, "Breathe", 0.74]],
+    "4": [[35, "Exhale", 1], [64, "Relief", 1]],
+    "5": [[57, "RestEasy", 1], [134, "Turn", 0.6], [230, "RestEasy", 1]]
+  },
+  "v4_house": {
+    "0": [[40, "Hands", 1], [71, "LookCloser", 1]],
+    "1": [[28, "LookCloser", 1], [77, "Wonder", 1], [149, "Hands", 1]],
+    "2": [[38, "LookUp", 1], [106, "RestEasy", 1], [207, "RestWarm", 1]]
+  },
+  "v4_dan": {
+    "0": [[22, "Bright", 1], [78, "RestGuarded", 1], [170, "RestSteady", 1]],
+    "1": [[34, "RestSteady", 1]],
+    "2": [[59, "Present", 1], [141, "RestEasy", 1], [203, "RestWarm", 1]]
+  },
+  "v4_calm": {
+    "0": [[13, "RestWarm", 1]],
+    "2": [[40, "RestWarm", 1], [93, "Wonder", 1], [188, "LookUp", 1], [244, "RestEasy", 1]]
+  },
+  "v4_honest": {
+    "0": [[41, "RestEasy", 1]],
+    "1": [[52, "RestWarm", 1]],
+    "2": [[47, "RestEasy", 1], [114, "Present", 1], [199, "RestWarm", 1]],
+    "3": [[38, "RestWarm", 1]],
+    "4": [[48, "Bright", 0.73], [109, "RestWarm", 1]],
+    "5": [[62, "RestAttentive", 1]]
+  },
+  "v4_feelings": {
+    "0": [[57, "RestWarm", 1], [171, "Confide", 1]],
+    "1": [[59, "RestWarm", 1]],
+    "2": [[44, "RestWarm", 1]]
+  },
+  "v4_jealous": {
+    "0": [[45, "RestGuarded", 1]],
+    "1": [[45, "RestGuarded", 1], [141, "Turn", 0.62], [192, "RestAttentive", 1]],
+    "2": [[64, "Touched", 1], [153, "RestWarm", 1], [244, "Steeling", 1], [308, "Firm", 1]],
+    "3": [[48, "RestAttentive", 1]]
+  },
+  "v4_blackout": {
+    "0": [[41, "Steeling", 1]],
+    "1": [[54, "RestGuarded", 1], [159, "Turn", 0.6], [229, "RestHeavy", 1]],
+    "2": [[61, "RestSteady", 1]]
+  },
+  "v4_after": {
+    "0": [[48, "RestEasy", 1]],
+    "1": [[52, "RestWarm", 1], [139, "Remember", 1], [203, "RestEasy", 1]]
+  },
+  "v4_proud": {
+    "0": [[43, "RestShy", 1]],
+    "1": [[49, "Touched", 1], [158, "RestWarm", 1]]
+  },
+  "v4_more": {
+    "0": [[22, "Laugh", 1], [32, "LaughOut", 1], [43, "LaughIn", 1], [57, "LaughOut", 1], [99, "RestEasy", 1]],
+    "1": [[47, "RestWarm", 1], [167, "RestEasy", 1]]
+  },
+  "v4_took": {
+    "0": [[46, "RestWarm", 1]],
+    "1": [[33, "Bright", 0.77]],
+    "2": [[41, "RestEasy", 1]]
+  },
+  "v4_choose": {
+    "0": [[37, "Turn", 0.78], [81, "RestEasy", 1]],
+    "1": [[47, "RestEasy", 1], [135, "Present", 1], [218, "RestEasy", 1]],
+    "2": [[64, "Confide", 0.81], [143, "RestWarm", 1], [240, "RestAttentive", 1]]
+  },
+  "v4_rs": {
+    "0": [[40, "Lean", 1]],
+    "1": [[52, "RestWarm", 1], [128, "RestSteady", 1]],
+    "2": [[54, "RestEasy", 1], [149, "RestWarm", 1]]
+  },
+  "v4_rs2": {
+    "0": [[48, "RestEasy", 1]],
+    "1": [[47, "Lean", 0.73]]
+  },
+  "v4_rf_no": {
+    "0": [[43, "Offer", 1]],
+    "1": [[55, "Offer", 1], [128, "RestHeavy", 1], [199, "RestSteady", 1]],
+    "2": [[44, "Firm", 1], [166, "HoldBreath", 1], [260, "RestSteady", 1]],
+    "3": [[42, "Confide", 0.89]],
+    "4": [[59, "RestWarm", 1]]
+  },
+  "v4_rf_go": {
+    "0": [[38, "Lean", 0.78], [79, "Dip", 0.75], [120, "Steeling", 1]],
+    "1": [[53, "RestAttentive", 1]],
+    "2": [[62, "Confide", 1], [174, "RestWarm", 1]],
+    "3": [[45, "Lean", 0.82]]
+  },
+  "v4_fs": {
+    "0": [[17, "ThumbPrep", 1], [29, "Thumb", 1], [49, "ThumbHold", 1]],
+    "1": [[20, "ThumbHold", 1], [59, "Touched", 1], [126, "RestWarm", 1]],
+    "2": [[46, "RestWarm", 1], [161, "RestEasy", 1]]
+  },
+  "v4_call_kind": {
+    "0": [[34, "Still", 1]],
+    "1": [[53, "Remember", 1], [104, "RestSteady", 1]],
+    "2": [[53, "Touched", 1], [111, "RestWarm", 1]],
+    "3": [[64, "RestSteady", 1]],
+    "4": [[58, "RestEasy", 1]]
+  },
+  "v4_call_grumpy": {
+    "0": [[69, "Firm", 1]],
+    "1": [[44, "RestSteady", 1]],
+    "2": [[37, "RestSteady", 1]]
+  },
+  "today": {
+    "0": [[40, "RestGuarded", 1]],
+    "1": [[49, "RestWarm", 1], [158, "RestShy", 1]]
+  },
+  "after_rs": {
+    "0": [[44, "RestWarm", 1], [127, "Reason", 1], [197, "RestEasy", 1]],
+    "2": [[48, "RestWarm", 1]]
+  }
+}

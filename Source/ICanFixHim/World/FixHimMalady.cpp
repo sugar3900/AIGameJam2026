@@ -428,6 +428,7 @@ void AFixHimMalady::RefreshRepairState()
 	const FHunkProgress* P = Save ? Save->FindHunk(HunkId) : nullptr;
 	const bool bWasRepaired = bRepaired;
 	bRepaired = P && P->bFixed;
+	bWiringQuiet = false;
 	// A repair that happens while playing (not just loaded from the save): celebrate a good ending, sigh at a bad one.
 	if (bRepairKnown && bRepaired && !bWasRepaired)
 	{
@@ -551,7 +552,7 @@ void AFixHimMalady::TickBrokenFx(float DeltaSeconds)
 		break;
 	case EMaladyStyle::Wiring:
 	{
-		const bool bBurst = FMath::Fmod(FxTime, 1.7f) < 0.35f;
+		const bool bBurst = !bWiringQuiet && FMath::Fmod(FxTime, 1.7f) < 0.35f;
 		for (UStaticMeshComponent* Spark : BrokenFx)
 		{
 			if (!Spark)

@@ -106,6 +106,7 @@ namespace
 			}
 		};
 		StripTags(TEXT("{fx:"), [&Line](const FString& Tag) { Line.Fx = Tag.ToLower(); });
+		StripTags(TEXT("{gesture:"), [&Line](const FString& Tag) { Line.Gesture = FName(*Tag); });
 		StripTags(TEXT("{sfx:"), [&Line](const FString& Tag) { if (!Tag.IsEmpty()) { Line.Sfx.Add(Tag); } });
 		if (Text.StartsWith(TEXT("You:"), ESearchCase::IgnoreCase))
 		{
@@ -244,7 +245,10 @@ bool UFixHimDialogueSubsystem::LoadHunkFile(const FString& Path)
 	{
 		(*Look)->TryGetStringField(TEXT("mesh"), Def.Mesh);
 		(*Look)->TryGetStringField(TEXT("idle"), Def.Idle);
+		(*Look)->TryGetStringField(TEXT("push_glasses"), Def.PushGlasses);
+		(*Look)->TryGetStringField(TEXT("quiet_push"), Def.QuietPush);
 		(*Look)->TryGetStringField(TEXT("portrait"), Def.Portrait);
+		(*Look)->TryGetBoolField(TEXT("expressions"), Def.bExpressions);
 		(*Look)->TryGetStringField(TEXT("entrance"), Def.Entrance);
 		(*Look)->TryGetStringField(TEXT("exit"), Def.Exit);
 		Def.Shirt = ParseColor((*Look)->TryGetField(TEXT("shirt")), Def.Shirt);
@@ -1044,6 +1048,7 @@ void UFixHimDialogueSubsystem::RebuildView(bool bIsReturn)
 		{
 			View.Sfx = Node->Sfx;
 		}
+		View.Gesture = Line.Gesture;
 		View.Sfx.Append(Line.Sfx);
 	}
 

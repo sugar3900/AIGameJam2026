@@ -52,6 +52,7 @@ struct FDialogueLine
 	FString Text;
 	/** From an inline {fx:name} tag: plays when this line appears (e.g. "hearts"). */
 	FString Fx;
+	FName Gesture;
 	/** From inline {sfx:Name} tags (any number): SFX cues played when this line first appears. */
 	TArray<FString> Sfx;
 };
@@ -128,8 +129,12 @@ struct FHunkDefinition
 	FString Mesh;
 	/** Looping idle animation for Mesh (look.idle), retargeted onto its skeleton by Tools/Editor/import_characters.py. */
 	FString Idle;
+	FString PushGlasses;
+	FString QuietPush;
 	/** Optional painted portrait texture (look.portrait); empty uses the scene capture. */
 	FString Portrait;
+	/** Opt in to Data/Expressions/<id>.json for rigs with eyelid and gaze correctives. */
+	bool bExpressions = false;
 	/** How he arrives / leaves (look.entrance, look.exit): bubble (default), sparkle, spores or surge. Empty exit = same as entrance. */
 	FString Entrance;
 	FString Exit;
@@ -164,6 +169,7 @@ struct FDialogueView
 	FString NodeId;
 	int32 LineIndex = 0;
 	FString HunkName;
+	FName Gesture;
 	EDialogueSpeaker Speaker = EDialogueSpeaker::Hunk;
 	/** Set when Speaker == Named. */
 	FString SpeakerName;

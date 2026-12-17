@@ -9,10 +9,22 @@
   "voice": "lukey",
   "text": "Look. It's a free market. Rival franchises. Everybody's welcome. ...But I'm your favorite. Don't answer that."
  },
+ "epilogue/VO_epilogue_fh_wyatt_1.wav": {
+  "hash": "1638a9e09232062d1141307a321857313a443a9dd9870f92fe84babc74aa2280",
+  "voice": "wyatt",
+  "text": "I'm good. Actually good. You can check the lamp.",
+  "take": "Take2/VO_epilogue_fh_wyatt_1.wav"
+ },
  "epilogue/VO_epilogue_fl_rs_2.wav": {
   "hash": "725e1eb77221",
   "voice": "lukey",
   "text": "Thirty-nine years in that house, sweetheart. Well. Twenty minutes and thirty-nine years. I'm still counting it."
+ },
+ "epilogue/VO_epilogue_fw_rs_1.wav": {
+  "hash": "f8015abffb3dea44f4fa6c15bb99f2af9a0d87d65a679298339970e7d1f993e9",
+  "voice": "wyatt",
+  "text": "Sorry the house didn't make it, love. ...No. Not sorry. Sad. Different thing. I'm learning.",
+  "take": "Take1/VO_epilogue_fw_rs_1.wav"
  },
  "epilogue/VO_epilogue_intro_together_4.wav": {
   "hash": "b9ea9a4bb3f1",
@@ -28,6 +40,18 @@
   "hash": "0fa660c3f1ef",
   "voice": "lukey",
   "text": "No he isn't."
+ },
+ "epilogue/VO_epilogue_w_rs_home_1.wav": {
+  "hash": "9cff3772883bf92ce7061939a940bbc2bf67deae8e0cd79259e49e3dfc8e3b80",
+  "voice": "wyatt",
+  "text": "Said no to the toaster today, love. It was about toast. Big day.",
+  "take": "Take1/VO_epilogue_w_rs_home_1.wav"
+ },
+ "epilogue/VO_epilogue_w_rs_moved_1.wav": {
+  "hash": "ab0f6c14384a5929775db9f0ca7497d43217dd848ef7148d300defd57816a585",
+  "voice": "wyatt",
+  "text": "Who wired this? ...Was it a Gary? It feels like a Gary.",
+  "take": "Take1/VO_epilogue_w_rs_moved_1.wav"
  },
  "lukey/VO_lukey_after_rs_0.wav": {
   "hash": "96c3533dc350",
@@ -968,5 +992,1379 @@
   "hash": "df13dcc12e8e",
   "voice": "lukey",
   "text": "There. Feel that? That's the last one. You did it, sweetheart."
+ },
+ "wyatt/VO_wyatt_after_rs_0.wav": {
+  "hash": "0484b5813fc056d7e0b34a2c719d6ff72369a9c7e685aa0841ed3ec977206242",
+  "voice": "wyatt",
+  "text": "Hey, love. I told the kettle it boils too loud. Out loud. To its face.",
+  "take": "Take3/VO_wyatt_after_rs_0.wav"
+ },
+ "wyatt/VO_wyatt_after_rs_2.wav": {
+  "hash": "2d888cc557cc472fe8bc12a6c998cf1dedd48150a58255016b7d4ab24ac16920",
+  "voice": "wyatt",
+  "text": "It didn't say anything back. I reckon I won.",
+  "take": "Take2/VO_wyatt_after_rs_2.wav"
+ },
+ "wyatt/VO_wyatt_today_0.wav": {
+  "hash": "f770af0fccee99f65d15516a826eeb2e008a8903385a564e325a830c8fe5191d",
+  "voice": "wyatt",
+  "text": "We've had our chat today. I'm a fuse box, not talkback radio.",
+  "take": "Take2/VO_wyatt_today_0.wav"
+ },
+ "wyatt/VO_wyatt_today_1.wav": {
+  "hash": "ed2a786efb1206f4b49bbc99b6544640ac4070b55ce95fa0cd84096605e2de40",
+  "voice": "wyatt",
+  "text": "Come back next week? If that's... yeah. Please. I'll be here. I'm always here. That's sort of the problem.",
+  "take": "Take1/VO_wyatt_today_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_2.wav": {
+  "hash": "39343eef75ace26d9f4a8de596ca0c84f27be815bc5223b10c83dde9e31beda3",
+  "voice": "wyatt",
+  "text": "Whoa! Sorry! Hi! g'day. Sorry. Is this the doorbell? I was aiming for the doorbell.",
+  "take": "Take2/VO_wyatt_v1_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_4.wav": {
+  "hash": "f064ebc597c2418c99e81da4703a5f6cb9fc31f9c71b8be3facc223e633dec48",
+  "voice": "wyatt",
+  "text": "Right. Yep. Crossed wires. Happens heaps. I'm Wyatt. Like 'wire it.' Like, wire it wrong.",
+  "take": "Take2/VO_wyatt_v1_4.wav"
+ },
+ "wyatt/VO_wyatt_v1_accent_0.wav": {
+  "hash": "0f13911eedf7ea1d23f3776f69ba38147914f99b35da3f1918c04bf4bff3e273",
+  "voice": "wyatt",
+  "text": "Have I got an accent? Huh. Imported components, maybe. Heaps of fittings are made overseas.",
+  "take": "Take2/VO_wyatt_v1_accent_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_accent_2.wav": {
+  "hash": "0be8ba60d5341d7b6abca7760ff5cd1b900e2deecfc32f3aed392114bf54d2e4",
+  "voice": "wyatt",
+  "text": "...Never met a fuse box with a passport, though.",
+  "take": "Take2/VO_wyatt_v1_accent_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_dan_1.wav": {
+  "hash": "43576fb6bf536de8349c7a3a911f2666bd138bc2c30e16888a91764882052d29",
+  "voice": "wyatt",
+  "text": "A clipboard. Right. Lovely. I'm sure he's lovely.",
+  "take": "Take1/VO_wyatt_v1_aside_dan_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_dan_2.wav": {
+  "hash": "265e12b8b8f8ebb46a59e8286de077188868a3e7ce201faa469b19372c1a7aa1",
+  "voice": "wyatt",
+  "text": "Does he look behind the faceplates? Not that... I'm just asking. For a friend.",
+  "take": "Take1/VO_wyatt_v1_aside_dan_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_dan_4.wav": {
+  "hash": "26f17336437addf016f022443cf399a93e57d54107386ae459dee9744a3655c1",
+  "voice": "wyatt",
+  "text": "The friend is the wiring.",
+  "take": "Take2/VO_wyatt_v1_aside_dan_4.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_mystery_1.wav": {
+  "hash": "630e162eab8a51a083798ae55b6f0ed2a701a47845cb050f2689335978511fe7",
+  "voice": "wyatt",
+  "text": "Nobody knows. I flicked it once. Somewhere in the house, a doorbell rang.",
+  "take": "Take3/VO_wyatt_v1_aside_mystery_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_mystery_3.wav": {
+  "hash": "799b37231794e2b98efc670e868c45803f0be54abf062c191c0473fe54f2534c",
+  "voice": "wyatt",
+  "text": "We haven't got a doorbell. I've been looking for it ever since.",
+  "take": "Pickups/Take1/VO_wyatt_v1_aside_mystery_3.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_theories_1.wav": {
+  "hash": "71fd6ae5e2cc851ac861772eb3afa8084648f41ce11b8c0bf8e97010d3ede71e",
+  "voice": "wyatt",
+  "text": "Forty-one. Theory one: surge. Theory nine: committed static charge. Theory thirty: I'm the millennium bug, and I owe everyone an apology.",
+  "take": "Take2/VO_wyatt_v1_aside_theories_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_theories_2.wav": {
+  "hash": "ddd674fb531831958f08b51d050a6f30f34ef72772ddaf3de68326beec1a789d",
+  "voice": "wyatt",
+  "text": "Theory forty-one is just a drawing of a sad lightbulb. I was having a week.",
+  "take": "Take1/VO_wyatt_v1_aside_theories_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_wrong_1.wav": {
+  "hash": "faeeb3ad822194833bdb7a655405fdbc67eae44ad10b1b3e6bbd316ba17fd3fc",
+  "voice": "wyatt",
+  "text": "Live to neutral, upside down, back to front. Everything in this house is wired wrong. I can feel it. In my teeth.",
+  "take": "Pickups/Take3/VO_wyatt_v1_aside_wrong_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_wrong_2.wav": {
+  "hash": "eb53a3f7e85014c7d3af348c793d17f9d46c96afc2b0e7000078b8bbf3e2a9d4",
+  "voice": "wyatt",
+  "text": "...Have I got teeth? Hang on.",
+  "take": "Take3/VO_wyatt_v1_aside_wrong_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_aside_wrong_4.wav": {
+  "hash": "51bfa1f116e392e74fb141d51403b585d373fb48c79240a215b0f15aa85600a1",
+  "voice": "wyatt",
+  "text": "Yep. Teeth. Good.",
+  "take": "Take2/VO_wyatt_v1_aside_wrong_4.wav"
+ },
+ "wyatt/VO_wyatt_v1_ask_1.wav": {
+  "hash": "c1480ddd8ec3648e09d799b59741be1ee7ff65722248afa0fb6135b3e738a62a",
+  "voice": "wyatt",
+  "text": "What do I... oh. Um. Well. Technically, a house this old, with what's in these walls, the minimum's a bit... It's a bit of a fire...",
+  "take": "Take2/VO_wyatt_v1_ask_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_ask_2.wav": {
+  "hash": "5c1156deb4c2a98184dc1d7bb3a943a87ca1321695d5f6376686067d10e64f96",
+  "voice": "wyatt",
+  "text": "It's fine! It's your house. Your call. Sorry. Forget I said anything.",
+  "take": "Take2/VO_wyatt_v1_ask_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_assistant_1.wav": {
+  "hash": "3e4abb3bec33f78cc398b81635d4e81c4fc958e41f404fdf38d08d1f85fb8006",
+  "voice": "wyatt",
+  "text": "Assistant! Yeah! I can assist! I'm basically an apprentice. To... someone. Somewhere.",
+  "take": "Take2/VO_wyatt_v1_assistant_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_assistant_2.wav": {
+  "hash": "e2a30f7282e15bcdf3eeff1899a744001a8609d3e4dbf03b14af694ebf360ba3",
+  "voice": "wyatt",
+  "text": "Just tell me what to do. I'm really good at being told what to do.",
+  "take": "Take1/VO_wyatt_v1_assistant_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_budget_3.wav": {
+  "hash": "5de6614767b2cc82b89fd4e820c6118154da7c02275e6efe4267fc45febf440f",
+  "voice": "wyatt",
+  "text": "The minimum! Right! Love the minimum. Very... efficient.",
+  "take": "Take2/VO_wyatt_v1_budget_3.wav"
+ },
+ "wyatt/VO_wyatt_v1_corners_0.wav": {
+  "hash": "93e9ca64e35bab3285d618244a89b1d76c55c18f55e6ec7f3da9d0678626ebe3",
+  "voice": "wyatt",
+  "text": "Corners. Yep. Love a corner. Cutting 'em.",
+  "take": "Take2/VO_wyatt_v1_corners_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_corners_2.wav": {
+  "hash": "9a182a89f6963b4123ec46e1cceb5e189e5a87491bc815c214d92ea43217bb5c",
+  "voice": "wyatt",
+  "text": "...That's just a wall noise. Ignore the wall. I do.",
+  "take": "Take2/VO_wyatt_v1_corners_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_cupboard_0.wav": {
+  "hash": "852410c8510dae4c8999d31e73195f01c36d0b59eb60ff0e90602fa2fe3f6fec",
+  "voice": "wyatt",
+  "text": "It's a box. A fuse box. It's very different.",
+  "take": "Take1/VO_wyatt_v1_cupboard_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_cupboard_2.wav": {
+  "hash": "94ab340c4cdb2b68427aa63ed87a1d4076ab9c7dcdf2431d94a3e742cb5871a5",
+  "voice": "wyatt",
+  "text": "...Fair. But it's my box.",
+  "take": "Take3/VO_wyatt_v1_cupboard_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_cute_1.wav": {
+  "hash": "8b2b64e2c83e390b53523d58d886cceb65197715c2b1d8cc3f6e9e9836c1a508",
+  "voice": "wyatt",
+  "text": "Cute. Right. Yep. Thank you. That's... thanks.",
+  "take": "Take1/VO_wyatt_v1_cute_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_cute_2.wav": {
+  "hash": "34bfa9c72a1b22716229f8cc923162d540dff93e8a6cdcf12bd0825d8727542e",
+  "voice": "wyatt",
+  "text": "Sorry about the bulb. You'll need a new bulb. Sorry.",
+  "take": "Take1/VO_wyatt_v1_cute_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_dehumidifier_1.wav": {
+  "hash": "ab03877c1ceedf3fab7d5d37a674924b0ee66d0a44ab197f222027ea68fb3a35",
+  "voice": "wyatt",
+  "text": "Sorry. Last thing. That dehumidifier. It's plugged into the socket by the stairs, and that socket's a bit...",
+  "take": "Take1/VO_wyatt_v1_dehumidifier_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_dehumidifier_2.wav": {
+  "hash": "ddbfaff3e7fb688a2f4ebde453c910bdbe4fb7be23cf4328ee2fefe5adbbf1a9",
+  "voice": "wyatt",
+  "text": "I can feel it from here. Like a loose tooth.",
+  "take": "Take1/VO_wyatt_v1_dehumidifier_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_dehumidifier_3.wav": {
+  "hash": "0b643b3d5f22bf192a8351ff23fb7a444296d80a5259399ca6892ee927207380",
+  "voice": "wyatt",
+  "text": "Could you maybe move it? Not that it's my business. It's a bit my business.",
+  "take": "Take2/VO_wyatt_v1_dehumidifier_3.wav"
+ },
+ "wyatt/VO_wyatt_v1_dont_0.wav": {
+  "hash": "5651366a8652d9e87702b50f620ba3ada0fb309a0481d120ab4bbfef7f6bec15",
+  "voice": "wyatt",
+  "text": "No idea. Same bloke as the other labels. But look, it's underlined three times. He meant that one.",
+  "take": "Take1/VO_wyatt_v1_dont_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_dont_2.wav": {
+  "hash": "aff60ba209cfb38e6b9587e868dda3283cea42a49dbf6e71ccb5edb581b70802",
+  "voice": "wyatt",
+  "text": "I've never flicked it. It's the only instruction in this house anyone's ever followed.",
+  "take": "Take2/VO_wyatt_v1_dont_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_end_2.wav": {
+  "hash": "331f0ee83a145e30f0ab3d8fb6311b326eb6e3d709a30c7b3a7170ffd8872ba5",
+  "voice": "wyatt",
+  "text": "Sorry! Sorry. That's a thing my body does. When someone's nice to me.",
+  "take": "Take1/VO_wyatt_v1_end_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_end_4.wav": {
+  "hash": "5a2bcd80dc4149b4560615ba076bc59d74037af4f4018cab9c44916d45c65dc4",
+  "voice": "wyatt",
+  "text": "It was really nice meeting you. Can I use your first name? Is that... alright? Great. Sorry. Bye.",
+  "take": "Pickups/Take2/VO_wyatt_v1_end_4.wav"
+ },
+ "wyatt/VO_wyatt_v1_end_6.wav": {
+  "hash": "1acfa996833c6a8f1aa2f7b3c7b24ac3b555d921a1a974f4fc4e3754388b1508",
+  "voice": "wyatt",
+  "text": "Bye.",
+  "take": "Take2/VO_wyatt_v1_end_6.wav"
+ },
+ "wyatt/VO_wyatt_v1_fire_0.wav": {
+  "hash": "fb5cc4221c003a491cbac8683d02ffbcc1c631c685fafe52fd1caf23b468dbe2",
+  "voice": "wyatt",
+  "text": "It's a small fire! It's a starter fire! Fires have gotta start somewhere!",
+  "take": "Take2/VO_wyatt_v1_fire_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_fire_2.wav": {
+  "hash": "c83f33e5313910074ccc6a206a19848503c13e40fbf160c2ab990197298ef1bd",
+  "voice": "wyatt",
+  "text": "Sorry. That one's on me. Most things are a bit on me.",
+  "take": "Take3/VO_wyatt_v1_fire_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_flirt_1.wav": {
+  "hash": "f0a8cea243983b5034ade6ddc1a21b64ee247eadd0e9abde23c21939f9bfb7ca",
+  "voice": "wyatt",
+  "text": "Electric? Me? Oh. Okay. You're making my current do a thing.",
+  "take": "Take1/VO_wyatt_v1_flirt_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_flirt_2.wav": {
+  "hash": "3fd3cc62f433e0b0f34fa4b83d01099f6f948a22708516d14f4d477653684235",
+  "voice": "wyatt",
+  "text": "Is it hot in here? Sorry. It might be me. I'm technically a fire hazard.",
+  "take": "Take1/VO_wyatt_v1_flirt_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_flustered_2.wav": {
+  "hash": "3154d6bd840423310b497d962fb1cadb262f83631f02202a72a3484923473905",
+  "voice": "wyatt",
+  "text": "I'm not flustered! This is just my resting frequency.",
+  "take": "Take2/VO_wyatt_v1_flustered_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_fusebox_1.wav": {
+  "hash": "d6954060c9f7594e5c6e04712f282dda45220df5841f2ad26991526894be93c9",
+  "voice": "wyatt",
+  "text": "This is me. Home sweet home. Sorry about the labels. They're not mine. Someone with very confident handwriting and no idea what he was doing.",
+  "take": "Take2/VO_wyatt_v1_fusebox_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_fusebox_3.wav": {
+  "hash": "c3b1a41bfbf7163d87a05a7c29b1966b7a917f0d12e2d2c06d38e623b72fc56f",
+  "voice": "wyatt",
+  "text": "Sorry. Static. Happens every time I'm nervous. Which is every time.",
+  "take": "Take2/VO_wyatt_v1_fusebox_3.wav"
+ },
+ "wyatt/VO_wyatt_v1_lights_0.wav": {
+  "hash": "9c86bed475dbdda78bbb8222e7c290e8f5bd6d499388f7a0917b23e95e9efca8",
+  "voice": "wyatt",
+  "text": "Yeah. Sorry. That's me thinking. When I think hard, the bulbs go bzzt. When I'm nervous, it's the whole room.",
+  "take": "Take2/VO_wyatt_v1_lights_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_lights_2.wav": {
+  "hash": "98fc23ca4957e8ec55c991b1cbb8a6f959268024ece576ff58bc2b3ed3dc978c",
+  "voice": "wyatt",
+  "text": "...Like that. Sorry.",
+  "take": "Take2/VO_wyatt_v1_lights_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_move_1.wav": {
+  "hash": "52576d1f1afedd89135e4d751970d41766bc3f867708a76b43f37f0b99609fa9",
+  "voice": "wyatt",
+  "text": "Thanks. Honestly. Most people don't move things just 'cause I asked.",
+  "take": "Pickups/Take1/VO_wyatt_v1_move_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_schedule_0.wav": {
+  "hash": "5c72c551d3b0f2e8604d6d480a576d1fd9b254230909e2c0fecb935316d19445",
+  "voice": "wyatt",
+  "text": "Oh! Course. Yep. Sorry. I'll just...",
+  "take": "Take1/VO_wyatt_v1_schedule_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_schedule_2.wav": {
+  "hash": "b4effff80213cab10657e69dfa6abb01951d21f015dffa50581f0d8da52ea470",
+  "voice": "wyatt",
+  "text": "...Can I ask what the schedule is? Not being nosy. They're my walls. Sort of. If that's... alright?",
+  "take": "Take3/VO_wyatt_v1_schedule_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_stay_0.wav": {
+  "hash": "4535b8fe39e36c30c2731f947c3371be95c39a51c4c923a1a432d383a36e9402",
+  "voice": "wyatt",
+  "text": "No worries! Totally fine. It'll be...",
+  "take": "Take2/VO_wyatt_v1_stay_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_stay_2.wav": {
+  "hash": "af3c5302144bfbeaad530eb6313a44aeb4166220670ad92004951a2393a1d057",
+  "voice": "wyatt",
+  "text": "...Fine. Probably fine.",
+  "take": "Take3/VO_wyatt_v1_stay_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_what_1.wav": {
+  "hash": "18cfbbae9238648f46799645c18792a037c3417a8c76a8111c8c7f17d3de5791",
+  "voice": "wyatt",
+  "text": "Ah. Good question. Big question. Honestly? Not a hundred percent sure.",
+  "take": "Pickups/Take1/VO_wyatt_v1_what_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_what_2.wav": {
+  "hash": "de27ef0c6918a08d99eaa578e684827beffcd8cc295878ab4fb50064c0700df8",
+  "voice": "wyatt",
+  "text": "I've been in these walls a long time. Long enough to come up with a few theories. Main one: I'm a surge. Or a really committed static charge.",
+  "take": "Take1/VO_wyatt_v1_what_2.wav"
+ },
+ "wyatt/VO_wyatt_v1_what_3.wav": {
+  "hash": "69f02392e8324b3dee97e10c50fe0a028c13f23660ddd5ba0e115b842bef9fea",
+  "voice": "wyatt",
+  "text": "Sorry. You asked a small question and I've given you a big answer. I do that.",
+  "take": "Take1/VO_wyatt_v1_what_3.wav"
+ },
+ "wyatt/VO_wyatt_v1_worry_0.wav": {
+  "hash": "85185e79d56ae94bf1856e097684f5a6e5dbdf6ed9f79961a8fbffb95f2d535c",
+  "voice": "wyatt",
+  "text": "Not the dehumidifier. The socket. Those things pull current all night, and that socket's down to one screw, hanging on for dear life.",
+  "take": "Take2/VO_wyatt_v1_worry_0.wav"
+ },
+ "wyatt/VO_wyatt_v1_worry_1.wav": {
+  "hash": "f74133f877ae876a6223e60fe2e505f33c08e567450b92483d1e736fbdd41a53",
+  "voice": "wyatt",
+  "text": "One very tired screw, doing the job of four, and nobody's ever said thanks.",
+  "take": "Take1/VO_wyatt_v1_worry_1.wav"
+ },
+ "wyatt/VO_wyatt_v1_worry_2.wav": {
+  "hash": "69483c7d2ea4b9d228d3b861d02583784b61ff6833d57480f27828fdfe103ebe",
+  "voice": "wyatt",
+  "text": "...I relate to the screw.",
+  "take": "Take2/VO_wyatt_v1_worry_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_1.wav": {
+  "hash": "d451fe13d59e46bba45c5fb7fd48ae57f90a601204cdc73be541736dc88184cb",
+  "voice": "wyatt",
+  "text": "Sorry! One sec. I'm in a knot. I was checking all the cords in the house, and one of them checked me back.",
+  "take": "Pickups/Take1/VO_wyatt_v2_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_alive_0.wav": {
+  "hash": "0eb5a4356cd60bd300747a8e8885916e2c5e45f7ecac28f9c23243aa999d348e",
+  "voice": "wyatt",
+  "text": "Alive. Ha! Yeah. Alive. Totally.",
+  "take": "Take2/VO_wyatt_v2_alive_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_alive_2.wav": {
+  "hash": "6c6ca9c39a8f31219023d7225a4abb3589b5adc3438377c49c40d108f102b4d8",
+  "voice": "wyatt",
+  "text": "...Theory fourteen is that I'm a really long-life light bulb. Those go for decades. Nobody remembers putting them in.",
+  "take": "Take1/VO_wyatt_v2_alive_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_greige_1.wav": {
+  "hash": "8a4f5e853bd0abd97c46e8e9b0ce260c3777b9a2f7ca412282ec54dedc3b7212",
+  "voice": "wyatt",
+  "text": "It's gray and beige. It's a color that's too scared to commit to being a color.",
+  "take": "Take3/VO_wyatt_v2_aside_greige_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_greige_2.wav": {
+  "hash": "b48b11f2dac58105a43880a399b9b511e58a9b7c18ed636fe954be25ad28717e",
+  "voice": "wyatt",
+  "text": "...I relate to it, actually. Lovely choice. Sorry.",
+  "take": "Take2/VO_wyatt_v2_aside_greige_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_grounding_1.wav": {
+  "hash": "73123353454d1be5c565f433b17349f28298239832494154da60695ec5aab5ce",
+  "voice": "wyatt",
+  "text": "Like a third prong. Like a copper rod in wet soil.",
+  "take": "Take1/VO_wyatt_v2_aside_grounding_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_grounding_2.wav": {
+  "hash": "80c4b5535e9f8ba711c44e4113f39fc3365f287b6b57f3c83663975e2ae17795",
+  "voice": "wyatt",
+  "text": "That's the most romantic thing I know how to say. Sorry. It's a lot.",
+  "take": "Take1/VO_wyatt_v2_aside_grounding_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_song_1.wav": {
+  "hash": "cfa545d16cabf4c73c5f1101296daf38c57b1931975c036fd21934ca57f97797",
+  "voice": "wyatt",
+  "text": "Dunno! It's always in my head. Something about partying like it's a certain year.",
+  "take": "Take2/VO_wyatt_v2_aside_song_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_song_3.wav": {
+  "hash": "a72af377067cbe78d36eb0232aea0d877b6bc05fbb392b34295537adc6997e16",
+  "voice": "wyatt",
+  "text": "Big year, whatever it was. Everyone was gonna party. I reckon I missed it.",
+  "take": "Take1/VO_wyatt_v2_aside_song_3.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_towel_1.wav": {
+  "hash": "e343663b54701dc47dd28bfbeae4dc419839c7345b885abc0b2c5e49421f8df6",
+  "voice": "wyatt",
+  "text": "Oh! Tyler's. He wants it 'folded in thirds, Private. Like a flag.' He's a tile. He doesn't technically use towels. He likes knowing it's there.",
+  "take": "Take3/VO_wyatt_v2_aside_towel_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_aside_towel_3.wav": {
+  "hash": "3d2bc7634519ac6d4bd5e867a9024a14b0320e5324e0de54305f4b595228883e",
+  "voice": "wyatt",
+  "text": "He's just used to people saying yes. And I'm really good at yes. Anyway!",
+  "take": "Take1/VO_wyatt_v2_aside_towel_3.wav"
+ },
+ "wyatt/VO_wyatt_v2_break_2.wav": {
+  "hash": "1ad55031e3be225e39e0aee5ddb66067b595412412edeb4cba53f5e93c965cb4",
+  "voice": "wyatt",
+  "text": "Sorry. Static. Every time I push them up. Which is every time I'm nervous. Which is... now. Mostly now.",
+  "take": "Take1/VO_wyatt_v2_break_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_busy_0.wav": {
+  "hash": "4175b8cda7196cd22377f34c3369144f14fb9687d581745ad0a323e3667345fb",
+  "voice": "wyatt",
+  "text": "Oh! Course. Yep. Go. Houses don't fix themselves.",
+  "take": "Take1/VO_wyatt_v2_busy_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_busy_2.wav": {
+  "hash": "7a7288b9a39e93af94cc9fe0b7e16620751c724a818514c46088a6ec9a0a71ec",
+  "voice": "wyatt",
+  "text": "...Well. One of them's trying.",
+  "take": "Take3/VO_wyatt_v2_busy_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_cb_asked_0.wav": {
+  "hash": "0f13327632c2f85c6fdc61678ec5b4330c22fcddd2be4e9c67bdfdbb2e372611",
+  "voice": "wyatt",
+  "text": "You asked what I thought. Last week. About the wiring.",
+  "take": "Take1/VO_wyatt_v2_cb_asked_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_cb_asked_1.wav": {
+  "hash": "2f512230c7af53ce3c85bfe030dc4fd1ad5ca29fb0ef4a03934fcb0ac51bf44d",
+  "voice": "wyatt",
+  "text": "I've been thinking about that. A lot. A lot a lot. Anyway! Hi.",
+  "take": "Take2/VO_wyatt_v2_cb_asked_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_cb_grudge_0.wav": {
+  "hash": "3e8896718bb7c294e4c9402cfc82f44ffd1c4f80d3dd1f59d59aec03be8d9051",
+  "voice": "wyatt",
+  "text": "Oh! Hi. Not upset about last week. I don't really get upset. I get... slightly dimmer.",
+  "take": "Pickups/Take2/VO_wyatt_v2_cb_grudge_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_cheap_0.wav": {
+  "hash": "efd4501ca4452e6b439716a8660241d111539ca79084e3d84ef48b4794bee983",
+  "voice": "wyatt",
+  "text": "Properly and cheaply? They don't really get along. They're like water and a toaster.",
+  "take": "Take2/VO_wyatt_v2_cheap_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_cheap_1.wav": {
+  "hash": "93150b97f6c5cc489b46830ad109688cda003a0e2a9f164621cf8d8add6b8609",
+  "voice": "wyatt",
+  "text": "But I know which circuits are the worst. We could do those first, properly, and save the rest for later. If that's... alright?",
+  "take": "Take2/VO_wyatt_v2_cheap_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_cool_0.wav": {
+  "hash": "04c31a4aa1e8e291eabd74b8e4d6773fc8a09c32140ac4051ceb1b39b6fdcccc",
+  "voice": "wyatt",
+  "text": "So cool. Coolest. I'm basically a fridge.",
+  "take": "Take1/VO_wyatt_v2_cool_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_cords_0.wav": {
+  "hash": "32adf5898859b02b2a870b0b7861caa4b8b5b4e3f21b39fd3b89589d40b15475",
+  "voice": "wyatt",
+  "text": "Every cord in this house is somebody's bad idea. I can feel them all, like stones in a shoe.",
+  "take": "Take1/VO_wyatt_v2_cords_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_cords_2.wav": {
+  "hash": "83237c00bcf50a4422a83f4034e341bed0a5352c4c565d42da40429b268f10d2",
+  "voice": "wyatt",
+  "text": "See? Someone fixed this by making it worse. Very confidently. Same handwriting as the fuse box.",
+  "take": "Take2/VO_wyatt_v2_cords_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_end_1.wav": {
+  "hash": "0dce4ac20af7047e6ce2420b624d024ad2af9994c7255ec6dfb8085f4e438e4e",
+  "voice": "wyatt",
+  "text": "Thanks for today. Come back next week? If that's... yeah. Come back.",
+  "take": "Take3/VO_wyatt_v2_end_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_flirty_0.wav": {
+  "hash": "d2539322a3b6e16df5c69f98525eb64c94a84260494c531e623d19d1256a9d34",
+  "voice": "wyatt",
+  "text": "Oh! Great! That's great. That's fine. Totally fine.",
+  "take": "Take1/VO_wyatt_v2_flirty_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_flirty_2.wav": {
+  "hash": "260b62461fef978464cea671ed2c75a2c52ec522bf802e645c69c3b506497e51",
+  "voice": "wyatt",
+  "text": "That's a lamp thing. Old lamp. It's fine.",
+  "take": "Take2/VO_wyatt_v2_flirty_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_glasses_2.wav": {
+  "hash": "0bd04683fe51ac140da29f5125800aa4939392bd50dcd5d2999f883090085f8f",
+  "voice": "wyatt",
+  "text": "You're still really nice-looking at this resolution. Sorry. Can I have them back? I'd like the high-definition version.",
+  "take": "Take2/VO_wyatt_v2_glasses_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_lamp_0.wav": {
+  "hash": "85e548ad5b7c7c969291e7ebcb7c28abd3f740f02f101d8249abcd0425c4c196",
+  "voice": "wyatt",
+  "text": "The lamp's very dramatic. It doesn't speak for me.",
+  "take": "Take2/VO_wyatt_v2_lamp_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_lamp_2.wav": {
+  "hash": "161fd55a8d744d34664673d51672fe53cfec9ee3f32f9298ba70523b0aa987da",
+  "voice": "wyatt",
+  "text": "...It speaks a little bit for me.",
+  "take": "Take2/VO_wyatt_v2_lamp_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_patch_1.wav": {
+  "hash": "a32431ec390efbba99a281e23c8b2d926cab341f1bfa53e6f61fbd96d33de85f",
+  "voice": "wyatt",
+  "text": "There you go. All in. No more tripping. Brilliant. Great job.",
+  "take": "Take3/VO_wyatt_v2_patch_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_plan_3.wav": {
+  "hash": "92336c392fdf913feb958198e7f82fc01704ea4ab19bf746d8aaacede3c5a3e9",
+  "voice": "wyatt",
+  "text": "Yeah! No! I mean, yeah. Great. No worries. If that's what you... yeah.",
+  "take": "Take2/VO_wyatt_v2_plan_3.wav"
+ },
+ "wyatt/VO_wyatt_v2_push_1.wav": {
+  "hash": "ffedb00016c895acb390dbf8d8340ecf4d22676a698f54aa4687898c284ee10a",
+  "voice": "wyatt",
+  "text": "It's just... a breaker's meant to trip before the wire gets hot. That's its whole job. It's a smoke alarm for the wire.",
+  "take": "Take1/VO_wyatt_v2_push_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_push_2.wav": {
+  "hash": "a29a3a12d26310ed1a1afac2213d3bd29c28ee474ffd48a730f87192c351ed1e",
+  "voice": "wyatt",
+  "text": "Put a thirty on fifteen-amp wire and the wire can get hot before the breaker trips. Hotter and hotter, inside the wall where nobody can see, and then one night, when it's cold and every heater's on...",
+  "take": "Pickups/Take3/VO_wyatt_v2_push_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_push_4.wav": {
+  "hash": "5aa9f2cabf9b13ba96b738caf1e1e0dd5dcb54a8b9213e479bb1b8d24c5aa31f",
+  "voice": "wyatt",
+  "text": "Sorry! Sorry. That was a lot of words. I went fast. I do that. It's your call. Honestly. Ignore me.",
+  "take": "Take1/VO_wyatt_v2_push_4.wav"
+ },
+ "wyatt/VO_wyatt_v2_reward_1.wav": {
+  "hash": "a79bde55d5049a95bb3d94c21f17c846d71ebdc1ce2b59300c91bed8e5f2b9c9",
+  "voice": "wyatt",
+  "text": "...Oh. You're not cross?",
+  "take": "Take1/VO_wyatt_v2_reward_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_reward_2.wav": {
+  "hash": "f83d9ea1ae7238a4b34d3c1efb791ccfb5b6e5aa829d442fff7ee76a18690536",
+  "voice": "wyatt",
+  "text": "Nobody's ever not cross. Gary was always...",
+  "take": "Take2/VO_wyatt_v2_reward_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_reward_4.wav": {
+  "hash": "1c064817016b193f7822b182327e8b2fad38a5fc066205531298a3c364158d3e",
+  "voice": "wyatt",
+  "text": "I don't know a Gary. Who's Gary?",
+  "take": "Take1/VO_wyatt_v2_reward_4.wav"
+ },
+ "wyatt/VO_wyatt_v2_ridiculous_0.wav": {
+  "hash": "c7dad67c6b76374ebd9ed0bfc3384a82d43a322135631f372964cb8684a0f260",
+  "voice": "wyatt",
+  "text": "Yeah. Fair.",
+  "take": "Take1/VO_wyatt_v2_ridiculous_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_ridiculous_2.wav": {
+  "hash": "f2a371042bbfcbb7559c956cd7a14295a40b4b8008274233bc8ba9026bf6918b",
+  "voice": "wyatt",
+  "text": "...Nobody looks dignified in a knot. I'm doing my best.",
+  "take": "Take1/VO_wyatt_v2_ridiculous_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_sparking_0.wav": {
+  "hash": "1deaf13436ee75c16e903c16a0f83c1010ddc22809c14550270caecc1a54f366",
+  "voice": "wyatt",
+  "text": "Sorry. Yep. On it.",
+  "take": "Take1/VO_wyatt_v2_sparking_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_sparking_2.wav": {
+  "hash": "84f720243b14b7914df10f10d5e773967da30a919f66fb2eebf8b5485b93d01e",
+  "voice": "wyatt",
+  "text": "...Working on it.",
+  "take": "Take3/VO_wyatt_v2_sparking_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_sparky_0.wav": {
+  "hash": "8243c14ce47fd98b2ced4785c1d891a98eb2da9b26eb3bee8515da29565687f2",
+  "voice": "wyatt",
+  "text": "A holiday! Ha. I reckon I sound like a sparky. That's what you call an electrician, where I'm from. 'Get a sparky in.'",
+  "take": "Take1/VO_wyatt_v2_sparky_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_sparky_2.wav": {
+  "hash": "2a4ad122cab1effc736986ca5eedaa5474e98d004c9bf761740ea8ee2933cd84",
+  "voice": "wyatt",
+  "text": "...Where am I from? Fuse boxes aren't from places. Huh.",
+  "take": "Take1/VO_wyatt_v2_sparky_2.wav"
+ },
+ "wyatt/VO_wyatt_v2_untangle_1.wav": {
+  "hash": "eb61499ba7fd45b85d19c4d68f03876f33f85f6915997b7b0b139b51f77a7afe",
+  "voice": "wyatt",
+  "text": "Sorry! Sorry. That was me. You're very... grounding. Did you know that?",
+  "take": "Take2/VO_wyatt_v2_untangle_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_week_0.wav": {
+  "hash": "3a344c0215bc222e49e09e2a381c754b99f4011008fe8f089f53188431eedbb5",
+  "voice": "wyatt",
+  "text": "So. Um. How's your week been? Not the house. You. Sorry. Is that a weird question? I don't get out of the wall much.",
+  "take": "Take2/VO_wyatt_v2_week_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_weird_0.wav": {
+  "hash": "27c33b635535c42910109b78d4f719e3d4d4ddfa89a078dd4e70af2bdfef4773",
+  "voice": "wyatt",
+  "text": "I'm not being weird! I'm being sociable. I read about it in a magazine someone left in the wall.",
+  "take": "Take2/VO_wyatt_v2_weird_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_weird_1.wav": {
+  "hash": "bfbebfe99e1e30332e8d276f9e7ba31e5275a47b50291b1547d0aa897fd99b50",
+  "voice": "wyatt",
+  "text": "It's from 1998, so some of the advice might be a bit off. It says to ask about your pager.",
+  "take": "Take2/VO_wyatt_v2_weird_1.wav"
+ },
+ "wyatt/VO_wyatt_v2_wouldyou_0.wav": {
+  "hash": "3b4f4dd2befc134fbfefdc9e261614c3dc4fbdecbf72df23bacad3b661b57ab6",
+  "voice": "wyatt",
+  "text": "Course! Absolutely. Straight away.",
+  "take": "Take1/VO_wyatt_v2_wouldyou_0.wav"
+ },
+ "wyatt/VO_wyatt_v2_wouldyou_2.wav": {
+  "hash": "44d9a46743b3529baa910a40e1851b9e6b182abc547cceee59fce3560661fd69",
+  "voice": "wyatt",
+  "text": "...Mostly straight away. Eventually. Within the week.",
+  "take": "Take2/VO_wyatt_v2_wouldyou_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_2.wav": {
+  "hash": "56a22664606e22012eea5dd967ed6ae20471adb477c7d216c1020704a6a2002b",
+  "voice": "wyatt",
+  "text": "Hi! Hi. Don't panic. Everything's fine. The wall's just having a warm week.",
+  "take": "Take2/VO_wyatt_v3_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_aside_bother_1.wav": {
+  "hash": "c42e5be07e3e27f885278de5971036ccb6738344c7a6188c70ce89c84079c5c7",
+  "voice": "wyatt",
+  "text": "I was twenty-six and four weeks off the plane. Everything felt like a bother. Ordering a coffee felt like a bother.",
+  "take": "Take2/VO_wyatt_v3_aside_bother_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_aside_bother_2.wav": {
+  "hash": "a7a7167fe92d0308b0579c4d32cfcb11665db3366880424ce42e8dc03b594796",
+  "voice": "wyatt",
+  "text": "I said sorry to a vending machine once. It hadn't even given me the chips yet.",
+  "take": "Take2/VO_wyatt_v3_aside_bother_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_aside_toast_1.wav": {
+  "hash": "681c9fc1ecd2e6aed47eefdcec1ba9adbb91378281e1a690dd80d770349fd365",
+  "voice": "wyatt",
+  "text": "That's the old rubber on the wires. It smells like toast when it cooks. Fun fact!",
+  "take": "Take2/VO_wyatt_v3_aside_toast_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_aside_toast_2.wav": {
+  "hash": "f81097d98cb7bf72d3ef9e57b0801ce1c37f0e89c1203b686a7433c983c56f68",
+  "voice": "wyatt",
+  "text": "...Horrible fact. Sorry. Horrible fun fact.",
+  "take": "Take1/VO_wyatt_v3_aside_toast_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_ask_0.wav": {
+  "hash": "b761e5ad433a6aae30609ec9260220d0e40ff7c8b619c21d1e222169c9f08782",
+  "voice": "wyatt",
+  "text": "Don't patch it. Please. Rewire it. Properly. New copper, the right breakers, the lot.",
+  "take": "Take2/VO_wyatt_v3_ask_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_ask_1.wav": {
+  "hash": "02cd44533b08f603b5461a764ddfe3bd1024542b560f363c6bb9b5d9dff53c47",
+  "voice": "wyatt",
+  "text": "I know it's forty grand. I know you've got eleven. I'll help you find every cheap way that isn't dangerous. There's heaps. I know all of them.",
+  "take": "Take2/VO_wyatt_v3_ask_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_ask_2.wav": {
+  "hash": "33958b4819b7e49d41a33b2724beb11001a1367f55286f2c4bc3e8d4838072ba",
+  "voice": "wyatt",
+  "text": "I just don't want it to happen to anyone else. Not to you. Especially not to you.",
+  "take": "Take3/VO_wyatt_v3_ask_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_ask_4.wav": {
+  "hash": "05169101eda003c105f53780d81b707e2aaac11dbbf4871698d4188303ae1dec",
+  "voice": "wyatt",
+  "text": "...That's what I think. Sorry for the... no. That's what I think.",
+  "take": "Take1/VO_wyatt_v3_ask_4.wav"
+ },
+ "wyatt/VO_wyatt_v3_budget_1.wav": {
+  "hash": "ffb8d116c1d61d7cbb34b789907749b5741dd721029d43d8222cdf8eb38423ea",
+  "voice": "wyatt",
+  "text": "...Probably. Sorry. I'll try to be a cheaper ghost.",
+  "take": "Take2/VO_wyatt_v3_budget_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_business_0.wav": {
+  "hash": "6519c3773b4be05f82b8898802d084f2d3c7de0b9b45dc98d9b911b6f334b6af",
+  "voice": "wyatt",
+  "text": "Yeah. No. You're right. Sorry.",
+  "take": "Take2/VO_wyatt_v3_business_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_business_2.wav": {
+  "hash": "0a6b316c9ea26e401de5e4640694a7aa2a94ba186678fa101480f8c71bbc3bb6",
+  "voice": "wyatt",
+  "text": "Actually, no. It's a bit my business. They're my walls. I hear everything. You sing to the kettle. It's very flat.",
+  "take": "Take2/VO_wyatt_v3_business_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_cb_blackout_1.wav": {
+  "hash": "0dfae5ae5de1268e3259c69525bcfdb77d1cf1ffd3d89617968fb03b7f7e2cd5",
+  "voice": "wyatt",
+  "text": "Before you say anything. The blackout. Just before dinner with Lukey. Wasn't me.",
+  "take": "Pickups/Take2/VO_wyatt_v3_cb_blackout_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_cb_blackout_3.wav": {
+  "hash": "484ce14af340546bc76e3b89780143d861c153af2ca941aa5c4d27fba5313d9b",
+  "voice": "wyatt",
+  "text": "...It was me. It was completely me. I heard you in the kitchen, and I thought about you and Lukey, and I got a... feeling, and the whole house went.",
+  "take": "Pickups/Take2/VO_wyatt_v3_cb_blackout_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_cb_blackout_4.wav": {
+  "hash": "9d9611e8cae3e7f6d1397b4aa1439fdc240de1ac3d4c144b6d02468f22d2b154",
+  "voice": "wyatt",
+  "text": "Lukey says it's fine. He said it in a very damp voice.",
+  "take": "Take2/VO_wyatt_v3_cb_blackout_4.wav"
+ },
+ "wyatt/VO_wyatt_v3_end_1.wav": {
+  "hash": "7b05e487e1b55f97f1082ff44cfeb8f60b55738cd88e113268eb21c00c03c89a",
+  "voice": "wyatt",
+  "text": "Twenty-seven years working out what I am. Forty-one theories. And I'm just a bloke who didn't say something.",
+  "take": "Take2/VO_wyatt_v3_end_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_end_2.wav": {
+  "hash": "fb4e9322b7370ab3f3bf7912d392d8bd50751f907ef65204e0896381ddd4454d",
+  "voice": "wyatt",
+  "text": "Next time, I'm going to say something. I promise.",
+  "take": "Take1/VO_wyatt_v3_end_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_end_3.wav": {
+  "hash": "f1e48f551be25a3df457eaa327f82316d9a8feb90661eaeecc0fbe6d42b3f27b",
+  "voice": "wyatt",
+  "text": "Night.",
+  "take": "Take1/VO_wyatt_v3_end_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_fine_0.wav": {
+  "hash": "3449cc16ceee0855255d53647bf8dc5955d1fdb0f00208545549678fa6d707c9",
+  "voice": "wyatt",
+  "text": "That's fine! That's great. They're great. Fine.",
+  "take": "Take3/VO_wyatt_v3_fine_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_fine_2.wav": {
+  "hash": "37537dbb52d35df3f8c22c92bd65c5a4d144a157f29b2cdd96f895ccb0972336",
+  "voice": "wyatt",
+  "text": "...It's fine.",
+  "take": "Take3/VO_wyatt_v3_fine_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_fire_1.wav": {
+  "hash": "8d3affa22507ab6de2610c5a2c3f5340d42bd515c9b804efc6254a6f96afa63f",
+  "voice": "wyatt",
+  "text": "...Yeah. Probably. Not today. But one night, when it's cold and every heater's on.",
+  "take": "Take2/VO_wyatt_v3_fire_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_fire_2.wav": {
+  "hash": "ca34697a2ed6a85b30259128d555aa10dc3661590a8c89ec28860cb5fe7356b8",
+  "voice": "wyatt",
+  "text": "That's the first time I've said that out loud. It felt horrible. Bit good, though?",
+  "take": "Take1/VO_wyatt_v3_fire_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_gary_0.wav": {
+  "hash": "7f71f2c2002632e857e7a96b46ccc836169b864792c92524ccf8694a8f2b8c74",
+  "voice": "wyatt",
+  "text": "It's coming back. New Year's Eve. A bloke called Mr. Kowalski lived here. Thought the millennium bug would turn his toaster against him. Four hundred tins of beans and a generator.",
+  "take": "Take3/VO_wyatt_v3_gary_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_gary_1.wav": {
+  "hash": "68e3ae9693a212f866bb3675936b62502b6aba55dcc7c5c398398557fdf25c00",
+  "voice": "wyatt",
+  "text": "He paid my boss, Gary, to wire the generator straight into the house. No switch. Gary said it'd be fine. Gary said everything'd be fine. Gary once said that about a ladder.",
+  "take": "Take1/VO_wyatt_v3_gary_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_gary_2.wav": {
+  "hash": "9c3038f83e6c9809a7c7846625da177d3b075a49de9a0d9a074b12020e74dd49",
+  "voice": "wyatt",
+  "text": "I knew it was wrong. Knew it the way you know a song's out of tune. And I didn't say anything. Didn't want to be a bother.",
+  "take": "Take3/VO_wyatt_v3_gary_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_gary_3.wav": {
+  "hash": "565006c5b0714875e6b71c5fae5a67c977fb621384f81d32a1f5cf7e4c480d12",
+  "voice": "wyatt",
+  "text": "At midnight, Mr. Kowalski flicked every switch in the house to 'confuse the bug.' And I was holding the bit Gary said would be fine.",
+  "take": "Take3/VO_wyatt_v3_gary_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_gary_5.wav": {
+  "hash": "e53a9a2a72a3c5267b015ec2ab1fce93785ea1502329da5dd44fc9e556784e5d",
+  "voice": "wyatt",
+  "text": "So. Y2K was real. It just only happened to me.",
+  "take": "Take2/VO_wyatt_v3_gary_5.wav"
+ },
+ "wyatt/VO_wyatt_v3_hold_2.wav": {
+  "hash": "b6aaf840599682bf3de53582cad7a5708a2727c846c909a1716159610d7453d1",
+  "voice": "wyatt",
+  "text": "...You're still holding on.",
+  "take": "Take3/VO_wyatt_v3_hold_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_hold_3.wav": {
+  "hash": "f67d7ad75883fc1fb80396b4bc72fe3fe949eea6b33d837ddac8b05943ea0e93",
+  "voice": "wyatt",
+  "text": "Nobody holds on. With electricity, you let go. That's the rule.",
+  "take": "Take1/VO_wyatt_v3_hold_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_house_1.wav": {
+  "hash": "ebb88dcb7e69dd825a04dd92681ebfb111e363b2762661433e1f6b772e5c862f",
+  "voice": "wyatt",
+  "text": "Sorry. I'm doing the thing. The fast thing.",
+  "take": "Take2/VO_wyatt_v3_house_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_house_2.wav": {
+  "hash": "da07b4fe20aeea269b29ea5b87451647b502417360ce88afebca12824ff16683",
+  "voice": "wyatt",
+  "text": "Can I ask you something? It's not about cable.",
+  "take": "Take2/VO_wyatt_v3_house_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_itsthe_1.wav": {
+  "hash": "2dc64b1cb02aadf0ac1b8ce6b024718e066301834e7ab850373d6ace532de9ea",
+  "voice": "wyatt",
+  "text": "...Yeah. It is. Them, and the old wiring behind them.",
+  "take": "Take1/VO_wyatt_v3_itsthe_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_itsthe_2.wav": {
+  "hash": "bfc2deb0aa2576a5d05828eee28b3c1f32d05faa576cd78d19c60a5c1cd28a8d",
+  "voice": "wyatt",
+  "text": "It's not a warm week. It's a warning. Sorry. I tried to tell you. I should've tried harder.",
+  "take": "Pickups/Take1/VO_wyatt_v3_itsthe_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_kiss_3.wav": {
+  "hash": "dc42ba17fa3074870cc62e7e187b4672b46eace021f9c39f8ca8773d27068a0a",
+  "voice": "wyatt",
+  "text": "...I'm going to say things way more often.",
+  "take": "Take1/VO_wyatt_v3_kiss_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_leave_0.wav": {
+  "hash": "0a16ef9d2de89cfd8ad75d3345407f27667d08ca49973062d5873a063222e5a4",
+  "voice": "wyatt",
+  "text": "Right. Yep. Leave it. He won't open a wall. Nobody will. Till one night, when it opens itself.",
+  "take": "Take3/VO_wyatt_v3_leave_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_leave_2.wav": {
+  "hash": "e2303ecb4c61b3c409d9c3750af7fdf173760902096360d2b1dba4e7b6dc0777",
+  "voice": "wyatt",
+  "text": "...Sorry. Could you just touch the wall? Just touch it. Then decide.",
+  "take": "Take1/VO_wyatt_v3_leave_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_likegary_1.wav": {
+  "hash": "58ac85bd48dc1ff5f18a77913eb96292273a68931943ef9cc00400ff13cfae22",
+  "voice": "wyatt",
+  "text": "...A bit. Yeah. Sorry. I mean... no. Not sorry. Yeah.",
+  "take": "Take1/VO_wyatt_v3_likegary_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_notfine_0.wav": {
+  "hash": "29be148d377a67b15473f6d6df48628cde8774573e60e8a5ff1fcb4730dfba3f",
+  "voice": "wyatt",
+  "text": "Is it?",
+  "take": "Take1/VO_wyatt_v3_notfine_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_notfine_2.wav": {
+  "hash": "41ba567cff27dc4440a042fdb397998f8141decca7202e1ea21893745dadda6c",
+  "voice": "wyatt",
+  "text": "...Ask me again next week. I'm working up to it. One 'no' at a time.",
+  "take": "Take1/VO_wyatt_v3_notfine_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_paper_3.wav": {
+  "hash": "5c8dc00f7898169f473938a9ed5b32aaf191f520784983a6c6c6f1c10afa94f8",
+  "voice": "wyatt",
+  "text": "No casualties. And then me. Underneath. In the little writing.",
+  "take": "Take3/VO_wyatt_v3_paper_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_paper_4.wav": {
+  "hash": "2e4fd42bcdb87b2928af93583660101c276a5077eb787b00ebae80c8e0af0263",
+  "voice": "wyatt",
+  "text": "They put me under the bug.",
+  "take": "Pickups/Take1/VO_wyatt_v3_paper_4.wav"
+ },
+ "wyatt/VO_wyatt_v3_person_0.wav": {
+  "hash": "896c824fc42298e54ca8d02173d5aaf609345302d17c19cf1b535156715faa9e",
+  "voice": "wyatt",
+  "text": "A person. With a birthday. And a... and a mum.",
+  "take": "Take3/VO_wyatt_v3_person_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_person_2.wav": {
+  "hash": "326afb18aabff7255c775ffe629a1d01b06759cbc684cffaf8dda66ca9aa30ca",
+  "voice": "wyatt",
+  "text": "She rang every Sunday. Reverse charges. I'd forgotten that.",
+  "take": "Take2/VO_wyatt_v3_person_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_person_3.wav": {
+  "hash": "bc6aa995f3ace5a06591de9b4fcf95e59027fec9ca7c76d6967773bb3c267bfb",
+  "voice": "wyatt",
+  "text": "...Do you know what an international call cost in 1999? Bloody hell, Mum.",
+  "take": "Take3/VO_wyatt_v3_person_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_pruitt_0.wav": {
+  "hash": "2aa774955b6fecb29af655fe168392c3f75b937e602112a19b0cbb6502700824",
+  "voice": "wyatt",
+  "text": "Mrs. Pruitt's generator? The one with the crossbow sticker?",
+  "take": "Take2/VO_wyatt_v3_pruitt_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_pruitt_1.wav": {
+  "hash": "c87526834777ab601946768ff87aa94bf6e50b4a587c1f8503225f3502cc8074",
+  "voice": "wyatt",
+  "text": "...How are you planning to plug it in?",
+  "take": "Take3/VO_wyatt_v3_pruitt_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_pruitt_4.wav": {
+  "hash": "6a48960b519d86b87f4602703b94097a4db60ebd04cc0efb9d4cffe42f8471bc",
+  "voice": "wyatt",
+  "text": "Let's talk about that. Please.",
+  "take": "Take2/VO_wyatt_v3_pruitt_4.wav"
+ },
+ "wyatt/VO_wyatt_v3_question_2.wav": {
+  "hash": "a3fb299fadaa2c52db675ce017cb50f465a1b83cdb74fe3aec17a7cce4acbd27",
+  "voice": "wyatt",
+  "text": "Who do you like? In the house. Sorry! For the wiring. I need to know which circuits to prioritize.",
+  "take": "Take1/VO_wyatt_v3_question_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_rain_0.wav": {
+  "hash": "9a68fa9eace63645660a619db1502cbd7e06621bf54a496da986f09a973cfdd0",
+  "voice": "wyatt",
+  "text": "Not the rain. What people do in it.",
+  "take": "Take2/VO_wyatt_v3_rain_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_realfix_1.wav": {
+  "hash": "e5803c11ca79ac9bd8dbf9885ffe46df54cdd76ad84531a96c9315625869f010",
+  "voice": "wyatt",
+  "text": "Properly? Like, properly properly? Copper?",
+  "take": "Take1/VO_wyatt_v3_realfix_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_right_0.wav": {
+  "hash": "7ba2a71aa74cdbd2ed1dcb305a6608aa8e67175585c36ed9ce66e1d5b8c453c1",
+  "voice": "wyatt",
+  "text": "Me. Making sure.",
+  "take": "Take1/VO_wyatt_v3_right_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_right_2.wav": {
+  "hash": "9ddaba477e90e9d1e1a1e3777ffc9bc50e947303e6c5255acdf526bae2aafe3b",
+  "voice": "wyatt",
+  "text": "...Yeah. I can do that. I think. I'd like to.",
+  "take": "Take1/VO_wyatt_v3_right_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_storm_1.wav": {
+  "hash": "67da1ec96c2cf49bfa28388a4c7d4a01ff8372cc8f8a3a9ec03e7b10127115b7",
+  "voice": "wyatt",
+  "text": "Power cuts. Right. Everyone'll get their generators out.",
+  "take": "Take1/VO_wyatt_v3_storm_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_storm_3.wav": {
+  "hash": "d8038c28eaaa93dbaa7a59b65f73d5188b670deb1dcd8bfe91b6b03f5dda2e9a",
+  "voice": "wyatt",
+  "text": "People do silly things with generators.",
+  "take": "Pickups/Take1/VO_wyatt_v3_storm_3.wav"
+ },
+ "wyatt/VO_wyatt_v3_think_0.wav": {
+  "hash": "b96352b712ba94fd0929cd45da2a32dcc33dfa908ed680049735597b36cb9ffe",
+  "voice": "wyatt",
+  "text": "Yeah. Course. No worries.",
+  "take": "Take1/VO_wyatt_v3_think_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_think_2.wav": {
+  "hash": "095d79579d68a6ac5257e2510f03fcea9b39a52dedcc71af610da642b32238b5",
+  "voice": "wyatt",
+  "text": "...Think hard, though? Please?",
+  "take": "Take1/VO_wyatt_v3_think_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_wall_2.wav": {
+  "hash": "e734edce0115bca6d8c5855c38cc288b1a9a005d33198f4dc1355ac93322e27f",
+  "voice": "wyatt",
+  "text": "Ha. Newspaper. That's not insulation, Gary.",
+  "take": "Take1/VO_wyatt_v3_wall_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_wall_4.wav": {
+  "hash": "6d757a241d6218a37ae7ae23b9f2d1ed606eee772d7e1e41d1b2afd507c24e68",
+  "voice": "wyatt",
+  "text": "...Who's Gary?",
+  "take": "Take1/VO_wyatt_v3_wall_4.wav"
+ },
+ "wyatt/VO_wyatt_v3_weirdos_0.wav": {
+  "hash": "165bed2e5baf50363a0c7d2e75249bd60e784d8c4333640129849cf612a3be55",
+  "voice": "wyatt",
+  "text": "Favorite weirdos! I'm somebody's favorite weirdo!",
+  "take": "Take2/VO_wyatt_v3_weirdos_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_wollongong_0.wav": {
+  "hash": "5bfca027f12ce2659f73eb0ce82dc3e18552416a6cf3d7a5e4cee280f5d981b1",
+  "voice": "wyatt",
+  "text": "It's real! It's south of Sydney! There's a beach and a lighthouse and a really good chicken shop!",
+  "take": "Take1/VO_wyatt_v3_wollongong_0.wav"
+ },
+ "wyatt/VO_wyatt_v3_wollongong_2.wav": {
+  "hash": "2569645c5188cbd956d49affeb225eee9730d02329052f37157c2c7fe40a316f",
+  "voice": "wyatt",
+  "text": "I remember the chicken shop. I remember the chicken shop!",
+  "take": "Take2/VO_wyatt_v3_wollongong_2.wav"
+ },
+ "wyatt/VO_wyatt_v3_you_1.wav": {
+  "hash": "752c5a484eedbc28eb0ad800ec87ea1b9a4c13d212686dd4efddb0411d9e5002",
+  "voice": "wyatt",
+  "text": "Me. Right. Okay. Prioritizing... me. My circuit. First.",
+  "take": "Take1/VO_wyatt_v3_you_1.wav"
+ },
+ "wyatt/VO_wyatt_v3_you_2.wav": {
+  "hash": "c1b7150ebcb6a038869d17b70c04afe3cc5774121c5ac0ced4b477eb80c82c9a",
+  "voice": "wyatt",
+  "text": "...I'm going to need a minute.",
+  "take": "Take3/VO_wyatt_v3_you_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_2.wav": {
+  "hash": "d07c604d30a7365e20524a1721dc9dad877e26df37c8e40e2affcf558dfff4b8",
+  "voice": "wyatt",
+  "text": "You're here. Good. Bad. Good that you're here. Bad everything else.",
+  "take": "Take2/VO_wyatt_v4_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_after_1.wav": {
+  "hash": "e5c1c7f96d54aee2336f04171844073aeae1889c22663791f3d82bc7e164d07f",
+  "voice": "wyatt",
+  "text": "I said no. And I told you how I feel. I reckon that might've been it. The thing I was stuck on.",
+  "take": "Pickups/Take1/VO_wyatt_v4_after_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_aside_pruitt_1.wav": {
+  "hash": "75635e43f22c1fa9d42ce961ab514ed83e767eacc148ff0ac0472849b8878cbc",
+  "voice": "wyatt",
+  "text": "...I've got questions.",
+  "take": "Take1/VO_wyatt_v4_aside_pruitt_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_aside_pruitt_2.wav": {
+  "hash": "e85e67045540e08fdde658db77f9860b8d68e29d16266c6222adf9990de6e321",
+  "voice": "wyatt",
+  "text": "Why does a generator need a crossbow sticker?",
+  "take": "Take1/VO_wyatt_v4_aside_pruitt_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_aside_switch_1.wav": {
+  "hash": "b1ba21974e6b490c4e49593aea4ab15008825692412df8857cb61530fa3177d0",
+  "voice": "wyatt",
+  "text": "It's a switch that means the house runs on the street or the generator, never both. It takes turns. It's a very polite switch.",
+  "take": "Take2/VO_wyatt_v4_aside_switch_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_aside_switch_2.wav": {
+  "hash": "9b61e35ff4a9305ba20509fee9e73e9fc34b2e813adf550b5408edac1e3cd49d",
+  "voice": "wyatt",
+  "text": "I love it. I'd marry it. Sorry. Not the time.",
+  "take": "Take2/VO_wyatt_v4_aside_switch_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_blackout_0.wav": {
+  "hash": "55da2a18e31f8c318d11a880605168290bb773356ac10a42a8307b2d3e98d868",
+  "voice": "wyatt",
+  "text": "Yeah. That was me. Here's the bit I didn't say.",
+  "take": "Take2/VO_wyatt_v4_blackout_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_blackout_1.wav": {
+  "hash": "c0cf545029f5306647384d4c46eeaa0a8807967bbef05adb49c51846d785568e",
+  "voice": "wyatt",
+  "text": "I was jealous. I pictured you two having dinner, and I got a feeling, and the feeling took out the whole house.",
+  "take": "Pickups/Take1/VO_wyatt_v4_blackout_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_blackout_2.wav": {
+  "hash": "a5d50d6a5d44a2bdadb19a28f5e74433631de916461b96a0e7cac4ee63ed3e71",
+  "voice": "wyatt",
+  "text": "Sorry about the blackout. Not sorry about the feeling.",
+  "take": "Pickups/Take2/VO_wyatt_v4_blackout_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_bossy_1.wav": {
+  "hash": "48f19db3695e5a7fef2f41a94aa349f96c0ca357e2e31ed84a340850b217a8e7",
+  "voice": "wyatt",
+  "text": "I'm not bossy. I'm... yeah, okay, I'm being a bit bossy. It's going really well, actually.",
+  "take": "Take2/VO_wyatt_v4_bossy_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_grumpy_0.wav": {
+  "hash": "d77ed128d0cc66278aba559681391dd91ddb177a0bebee1939ba6a7b75204559",
+  "voice": "wyatt",
+  "text": "Up to me? Okay. Then I'll go.",
+  "take": "Take3/VO_wyatt_v4_call_grumpy_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_grumpy_1.wav": {
+  "hash": "84afb6e8e5f93ccca47a58b36f90e05ffabb333f8ff85f2b279da6fc0df705ff",
+  "voice": "wyatt",
+  "text": "I'm not staying for someone who waits till the house is on fire to listen.",
+  "take": "Pickups/Take1/VO_wyatt_v4_call_grumpy_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_kind_0.wav": {
+  "hash": "72cf4b8b27dc8927e633302235d0a64c9cfe71bda35ff0e73dcc87132066fe99",
+  "voice": "wyatt",
+  "text": "Up to me.",
+  "take": "Take3/VO_wyatt_v4_call_kind_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_kind_2.wav": {
+  "hash": "33d9a7d4330b4e458a22ecdc12bae5d21ad97925c3ade1c674a1e134ba889dba",
+  "voice": "wyatt",
+  "text": "Nobody's ever... yeah. Thanks.",
+  "take": "Take1/VO_wyatt_v4_call_kind_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_kind_3.wav": {
+  "hash": "f4f164036bdf97327bf59e227ec016ca2a72002a222ae65710c861f5c5cbf172",
+  "voice": "wyatt",
+  "text": "Then I'll go. Not because I want to leave. Because I can. Because I said the thing.",
+  "take": "Take2/VO_wyatt_v4_call_kind_3.wav"
+ },
+ "wyatt/VO_wyatt_v4_call_kind_4.wav": {
+  "hash": "af663002d5d10f9df6626fad1edb7632839118e04f7ce68cfb128f6d0063c4bd",
+  "voice": "wyatt",
+  "text": "No worries. And for once I actually mean it.",
+  "take": "Take1/VO_wyatt_v4_call_kind_4.wav"
+ },
+ "wyatt/VO_wyatt_v4_calm_0.wav": {
+  "hash": "e21756159584cefa43cbcd8fba8aab2d2c8a9f04b9817d1258ee667205e3275f",
+  "voice": "wyatt",
+  "text": "Yeah?",
+  "take": "Take1/VO_wyatt_v4_calm_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_calm_2.wav": {
+  "hash": "4c48a06ceeb8fcdb49117bc5ba26b35115b7ded9e4d4f905cb7394aa66048987",
+  "voice": "wyatt",
+  "text": "I don't know what to do with my hands now. I used to spark. Now I just... have hands.",
+  "take": "Take1/VO_wyatt_v4_calm_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_choose_1.wav": {
+  "hash": "465892c1ee87fe0b4cfcdcccb80988b4941cc9eac11ae2c3a4e82e2200d672c7",
+  "voice": "wyatt",
+  "text": "So. The wiring's right. I said the thing. I reckon I get to choose now. Stay, or go wherever surges go. Probably Wollongong.",
+  "take": "Take2/VO_wyatt_v4_choose_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_choose_2.wav": {
+  "hash": "a068782e0960b81cae9259f3deb48593688d8be04ecd63a2308d70592cb355fd",
+  "voice": "wyatt",
+  "text": "I know what I want. I'd just like to hear what you want first. That's not me asking permission. That's manners.",
+  "take": "Take3/VO_wyatt_v4_choose_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_dan_0.wav": {
+  "hash": "7dc199f10435455f46b9c0f09eccd35197c3333722956b526c350a76e8e28898",
+  "voice": "wyatt",
+  "text": "Dan! The inspection! Will he look behind the... yes. He'll look behind everything. That's his whole job.",
+  "take": "Take2/VO_wyatt_v4_dan_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_dan_2.wav": {
+  "hash": "719b7f397dd811c0eb7aa66d39b6e6bab08d5f92c77c66493880cb729e9a3e19",
+  "voice": "wyatt",
+  "text": "...Let him. Let him open every faceplate in the house. It's right. I've never been able to say that about a wall before.",
+  "take": "Take1/VO_wyatt_v4_dan_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_down_1.wav": {
+  "hash": "94ac2da1eb47ed189f6ae4aec702144e25ab5d2b5d8e5cfcec433413794a2afd",
+  "voice": "wyatt",
+  "text": "You listened. I said a thing, and you listened.",
+  "take": "Take2/VO_wyatt_v4_down_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_down_2.wav": {
+  "hash": "9298a0a16c5b76aae8c25be22a1f24a7a1c09b2a5e7065d57e53182dc595a3cf",
+  "voice": "wyatt",
+  "text": "Okay. Okay! Then let's do it properly. Fast.",
+  "take": "Take2/VO_wyatt_v4_down_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_feelings_0.wav": {
+  "hash": "0d39fb15ae7d99ca0dacbe8dcd8f541ed3da0351c3c794044b9da21c1e119717",
+  "voice": "wyatt",
+  "text": "You've been the best thing in this house since about five minutes after I fell out of the fuse box. I'm mad about you.",
+  "take": "Take3/VO_wyatt_v4_feelings_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_feelings_1.wav": {
+  "hash": "9d11d87f1d3ff3d76d1e6d2d1052e962601be0e9131021560ca5005c928f72cd",
+  "voice": "wyatt",
+  "text": "You don't have to feel the same. I just didn't want to be twenty-seven years late again.",
+  "take": "Take2/VO_wyatt_v4_feelings_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_fix_5.wav": {
+  "hash": "f9ffcc508557e53129e178f9a787daecd550eafdd75b15c27ae2bc626f82fa64",
+  "voice": "wyatt",
+  "text": "...Oh. It's so quiet. Is this what a normal house sounds like? It's so quiet.",
+  "take": "Take1/VO_wyatt_v4_fix_5.wav"
+ },
+ "wyatt/VO_wyatt_v4_fs_1.wav": {
+  "hash": "c43c2abef57845537edaadb39d792fb934a404acf6edff8cb2a54cf823bec845",
+  "voice": "wyatt",
+  "text": "Best mate I've ever had, alive or... whatever this was.",
+  "take": "Take2/VO_wyatt_v4_fs_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_fs_2.wav": {
+  "hash": "93410adcda50745522658d9bb74895b13eb6790342da1fac4260a123e0a2fe6c",
+  "voice": "wyatt",
+  "text": "Keep the dehumidifier by the window, yeah? Thanks for sorting that socket. And tell the toaster I forgive it.",
+  "take": "Pickups/Take2/VO_wyatt_v4_fs_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_honest_1.wav": {
+  "hash": "3951e1ff89cb2a1c588eea3f07bbed0b0c7feab7048d57ac4514716085a63593",
+  "voice": "wyatt",
+  "text": "I said no. To you. And you're still here. And so's the house.",
+  "take": "Take1/VO_wyatt_v4_honest_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_honest_2.wav": {
+  "hash": "5bf5b045da0506f679ddacd3afa98c317ef1282ca2d50763d89afa1227c54135",
+  "voice": "wyatt",
+  "text": "I said no to Tyler too. He ordered me to keep the bathroom fan going through the storm. I said no. He called me 'insubordinate.'",
+  "take": "Take2/VO_wyatt_v4_honest_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_honest_4.wav": {
+  "hash": "6013b05a6536a79e318b0ad6e57426264fef7c8a6497387dd292839d36f3fe98",
+  "voice": "wyatt",
+  "text": "He's never called me anything but Private before.",
+  "take": "Take1/VO_wyatt_v4_honest_4.wav"
+ },
+ "wyatt/VO_wyatt_v4_honest_5.wav": {
+  "hash": "6096a0d127140dc46ee4143e40bb03dd2f46a55e3cd94e3b31955acb48a3cf5a",
+  "voice": "wyatt",
+  "text": "...Can I say another thing? While I've got the hang of it?",
+  "take": "Take2/VO_wyatt_v4_honest_5.wav"
+ },
+ "wyatt/VO_wyatt_v4_house_1.wav": {
+  "hash": "8fbe294f5c462085406b6b7013c8a84846b29d2f3a6c4c9c1b881b82451bd320",
+  "voice": "wyatt",
+  "text": "Look. I'm not humming. I always hum. Twenty-seven years of humming, and it's just... stopped.",
+  "take": "Take2/VO_wyatt_v4_house_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_house_2.wav": {
+  "hash": "dfe3560fa3ff14f2cb664fe42720f8fd21fb42bdf9e4733ceec46ccc2549346c",
+  "voice": "wyatt",
+  "text": "Is this what calm feels like? It's weird. I hate it. I love it. Mostly love it.",
+  "take": "Take2/VO_wyatt_v4_house_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_jealous_0.wav": {
+  "hash": "151037447c308299211afbdc1aa5370dc8a0ae4bd9c715875f06bef064100c7c",
+  "voice": "wyatt",
+  "text": "Yeah. It is.",
+  "take": "Take1/VO_wyatt_v4_jealous_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_jealous_1.wav": {
+  "hash": "8ebb9d44737c0f2cff7753a3820afec137f2f8d357a4575081e6ae74ab4753f2",
+  "voice": "wyatt",
+  "text": "It's not fine. I kept telling myself it was fine. The lamp knew. The lamp's always known.",
+  "take": "Pickups/Take2/VO_wyatt_v4_jealous_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_jealous_2.wav": {
+  "hash": "e0609f8c1801a068f4cf32682fbeb396d0f6293ebc2acef7b3cdf6d95b8aff7a",
+  "voice": "wyatt",
+  "text": "I'm a one-person bloke. Always have been. I'd want to be your one person. If that's... no. I'm doing it again. That's what I want.",
+  "take": "Pickups/Take1/VO_wyatt_v4_jealous_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_jealous_3.wav": {
+  "hash": "6021a0ccaa851aac69c9b83e492320334c7e391f42e943f8864a3116df02ff77",
+  "voice": "wyatt",
+  "text": "You don't have to give it to me. But now you know.",
+  "take": "Take1/VO_wyatt_v4_jealous_3.wav"
+ },
+ "wyatt/VO_wyatt_v4_love_2.wav": {
+  "hash": "55bb8ec50b07642e99c3d649826eaf78ecc9692d407a95a5902668ca6f64bbb3",
+  "voice": "wyatt",
+  "text": "Love. Sorry, that slipped out. No. It didn't slip. Love.",
+  "take": "Take1/VO_wyatt_v4_love_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_more_1.wav": {
+  "hash": "7848cbef7d0e1626d6eb6d22f549431af2c82cf75fd64bf2687b506923844233",
+  "voice": "wyatt",
+  "text": "You've got a gorgeous smile. Your drill technique's dodgy. And I'm keeping the good torch. That's three. I'm on a roll.",
+  "take": "Take2/VO_wyatt_v4_more_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_no_0.wav": {
+  "hash": "331b918ea4dabfdac4bc0bc15d03258d3bf10a00480aecc4ed203448ae479ae0",
+  "voice": "wyatt",
+  "text": "No.",
+  "take": "Take1/VO_wyatt_v4_no_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_no_2.wav": {
+  "hash": "02dd7986483c7598f33db7676c531a6289b4092b587d2cf478b589a728ebc09b",
+  "voice": "wyatt",
+  "text": "No. Don't plug that in. Sorry. No. Not sorry. No.",
+  "take": "Take2/VO_wyatt_v4_no_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_no_3.wav": {
+  "hash": "17df821a3bad9b750b5c4b858b82beabbfbf61d471099e6b15271714383657a0",
+  "voice": "wyatt",
+  "text": "That cord backfeeds the panel. No transfer switch, Gary's old splices, the lot. It sends power out to the street, so the bloke up the pole fixing the lines gets all of it. And the house goes up like a Christmas tree. With you in it.",
+  "take": "Take1/VO_wyatt_v4_no_3.wav"
+ },
+ "wyatt/VO_wyatt_v4_no_4.wav": {
+  "hash": "f66da95b3844820057b01b910fd6ec8969802c29a74782142ff786699c53c399",
+  "voice": "wyatt",
+  "text": "I didn't say it in 1999. I'm saying it now. Put Gary's cord down.",
+  "take": "Pickups/Take1/VO_wyatt_v4_no_4.wav"
+ },
+ "wyatt/VO_wyatt_v4_proud_1.wav": {
+  "hash": "be3622bc3a7dcc3f011851819b9718eb797e6fe61a07dc2397c2744c2cedcee6",
+  "voice": "wyatt",
+  "text": "Proud. Of me. Okay. I'm keeping that one in the walls forever.",
+  "take": "Take2/VO_wyatt_v4_proud_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_rf_go_1.wav": {
+  "hash": "e5aaeadbcd6cbd4d143a71b600a2c943b43d15d71295e1b98248fdf1b9fcb7a4",
+  "voice": "wyatt",
+  "text": "Yeah. You're right. You always know what the wiring needs.",
+  "take": "Take3/VO_wyatt_v4_rf_go_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_rf_go_2.wav": {
+  "hash": "49abee8f202a174a5e6f1408c9800e2f7a3568587c1ce9e9daaa0b76803516f3",
+  "voice": "wyatt",
+  "text": "I love you too. Said it first go. Did you notice? Didn't even ask if that was alright.",
+  "take": "Pickups/Take1/VO_wyatt_v4_rf_go_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_rf_no_1.wav": {
+  "hash": "15db93e11edb709fed870f5ab6f3d01745a6419f606ed601148c20e50f132da1",
+  "voice": "wyatt",
+  "text": "I love you. I do. And I've only just learned how to say no. This one's the hardest.",
+  "take": "Pickups/Take2/VO_wyatt_v4_rf_no_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_rf_no_2.wav": {
+  "hash": "143cfcbbb7ec1a8a7fc537121759d02600eda24b7162106fd15f49672bf6cbd7",
+  "voice": "wyatt",
+  "text": "No. I'm not staying. You'd have me patching things for you forever, and I'd let you. I'd say yes every time.",
+  "take": "Take1/VO_wyatt_v4_rf_no_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_rf_no_4.wav": {
+  "hash": "074da8e2b51f1e851f613037a396f6423af5392ace9339fcd9f71cbf9efe18cf",
+  "voice": "wyatt",
+  "text": "Yeah, nah. Look after the wiring. I'll know if you don't.",
+  "take": "Take2/VO_wyatt_v4_rf_no_4.wav"
+ },
+ "wyatt/VO_wyatt_v4_rs2_1.wav": {
+  "hash": "5c338539a72559620479b7bed910fa180af6501dd508208b8a299aae51561ecd",
+  "voice": "wyatt",
+  "text": "...Best power cut of my life.",
+  "take": "Take2/VO_wyatt_v4_rs2_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_rs_1.wav": {
+  "hash": "4538366cf30bcea8be70e39ce3a50a04904e2f6134a82381135482921be7af01",
+  "voice": "wyatt",
+  "text": "I'm staying. I want to. That's me wanting something, out loud.",
+  "take": "Take2/VO_wyatt_v4_rs_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_rs_2.wav": {
+  "hash": "34e8e14d98568a89ae0d67f5902958f29181ed0d85251ab6223578ff42a19376",
+  "voice": "wyatt",
+  "text": "Also I've got forty-one theories to cross off, and I'd like to do it with you.",
+  "take": "Take3/VO_wyatt_v4_rs_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_shout_1.wav": {
+  "hash": "5c3e49c9c00fa1ccd183194d303112104499456b499a39b89e28eacf26c12858",
+  "voice": "wyatt",
+  "text": "I'm not shouting at you. I'm shouting at the cord.",
+  "take": "Take1/VO_wyatt_v4_shout_1.wav"
+ },
+ "wyatt/VO_wyatt_v4_shout_2.wav": {
+  "hash": "7c8eee11d998b49c04fb436279cc201772de9efeb8a1d5417f3e92111bd2969a",
+  "voice": "wyatt",
+  "text": "...Bit at you. Put it down. Please. But put it down.",
+  "take": "Take2/VO_wyatt_v4_shout_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_storm_4.wav": {
+  "hash": "3d4eeec71d3efa493f5823fe4ff2010ce4ba70afdabf3122e1f0edeb53d72aee",
+  "voice": "wyatt",
+  "text": "That's... ha. That's Gary's.",
+  "take": "Take1/VO_wyatt_v4_storm_4.wav"
+ },
+ "wyatt/VO_wyatt_v4_storm_6.wav": {
+  "hash": "f87cf7b8540bc4d56c03ca3e6d0e701771f16365d0c0ed330174d4f0afeb43af",
+  "voice": "wyatt",
+  "text": "It's... it might be... if that's what you... if that's...",
+  "take": "Take2/VO_wyatt_v4_storm_6.wav"
+ },
+ "wyatt/VO_wyatt_v4_took_0.wav": {
+  "hash": "67bff14a2cae4cac656d4f05817e52dcc9dc2458ad752c3913937587862fa734",
+  "voice": "wyatt",
+  "text": "Twenty-seven years and one bloody good flipper.",
+  "take": "Take1/VO_wyatt_v4_took_0.wav"
+ },
+ "wyatt/VO_wyatt_v4_took_2.wav": {
+  "hash": "0be127c5690b3fb12404b9949c112aa579a94ca40dd06db48fb67f12bd96175c",
+  "voice": "wyatt",
+  "text": "Yeah, nah. Fair.",
+  "take": "Take1/VO_wyatt_v4_took_2.wav"
+ },
+ "wyatt/VO_wyatt_v4_whatwould_0.wav": {
+  "hash": "a19b3b273f6f519cdbf8353a17c5f0553366e04ca6855f35f5335012488e8b82",
+  "voice": "wyatt",
+  "text": "What would I...",
+  "take": "Take2/VO_wyatt_v4_whatwould_0.wav"
  }
 }

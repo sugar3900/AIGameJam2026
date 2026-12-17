@@ -9,6 +9,7 @@
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
 #include "Kismet/GameplayStatics.h"
+#include "Misc/App.h"
 #include "Sound/SoundWave.h"
 
 namespace
@@ -97,6 +98,16 @@ bool UFixHimVoiceSubsystem::IsPlaying() const
 	return Comp && Comp->IsPlaying();
 }
 
+TOptional<float> UFixHimVoiceSubsystem::PlaybackSeconds(const FString& Key) const
+{
+	if (Key != PlayingKey || !IsPlaying()) return {};
+	const float Seconds = float(FApp::GetCurrentTime() - PlaybackOrigin);
+	// A single slow render frame can exceed the timeout before the first
+	// audio update. Give the mixer a chance to report before falling back.
+	const bool bTimedOut = Seconds >= .25f && GFrameCounter - PlayFrame >= 4;
+	return bMixerStarted || bTimedOut ? Seconds : 0.f;
+}
+
 void UFixHimVoiceSubsystem::Stop(float FadeSeconds)
 {
 	if (UAudioComponent* Comp = Playing.Get())
@@ -118,7 +129,7 @@ void UFixHimVoiceSubsystem::HandleView(const FDialogueView& View)
 {
 	const FString Key = MakeKey(View.HunkId, View.NodeId, View.LineIndex);
 	// The same line can be re-broadcast (e.g. after a stat change); don't restart it.
-	if (Key == PlayingKey && Playing.IsValid())
+	if (Key == PlayingKey && !View.bIsReturn)
 	{
 		return;
 	}
@@ -141,9 +152,27 @@ void UFixHimVoiceSubsystem::HandleView(const FDialogueView& View)
 	if (UAudioComponent* Comp = UGameplayStatics::CreateSound2D(World, Sound, 1.f, 1.f, 0.f, nullptr, /*bPersistAcrossLevelTransition*/ false, /*bAutoDestroy*/ true))
 	{
 		Comp->bIsUISound = true; // keeps talking while the game is paused
-		Comp->Play();
 		Playing = Comp;
 		PlayingKey = Key;
+		// UI audio follows the application clock even when gameplay is paused. Use a
+		// real-time fallback on devices without playback percentage callbacks.
+		PlayFrame = GFrameCounter;
+		bMixerStarted = false;
+		PlaybackOrigin = FApp::GetCurrentTime();
+		Comp->OnAudioPlaybackPercentNative.AddWeakLambda(this,
+			[this](const UAudioComponent* Source, const USoundWave* Wave, float Percent)
+			{
+				// Ignore outgoing fades and the initial 100% sent by unready sources.
+				if (Source != Playing.Get() || !Wave || !(Percent > 0.f && Percent < 1.f)) return;
+				// A reused source can report the previous clip's cursor for a frame.
+				// This line plays at 1x. Allow a few mixer blocks of scheduling jitter.
+				const double Now = FApp::GetCurrentTime();
+				const float Position = Percent * Wave->Duration;
+				if (Position > Now - PlaybackOrigin + .1) return;
+				bMixerStarted = true;
+				PlaybackOrigin = Now - Position;
+			});
+		Comp->Play();
 	}
 }
 

@@ -48,11 +48,11 @@ VOICES = {
 }
 
 
-FX_TAG = re.compile(r"\{s?fx:[^}]*\}")  # {fx:name} and {sfx:Name}
+FX_TAG = re.compile(r"\{(?:s?fx|gesture):[^}]*\}")  # Presentation tags
 
 
 def strip_fx(text):
-    """Remove inline {fx:name} / {sfx:Name} tags, like ParseLine does before it reads the speaker."""
+    """Remove inline effect, sound and gesture tags, like ParseLine does before it reads the speaker."""
     t = re.sub(r"\s{2,}", " ", FX_TAG.sub("", text)).strip()
     if t.startswith("* "):
         t = "*" + t[2:]
@@ -76,7 +76,7 @@ def speaker_of(raw, speakers):
 
 def speakable(text, hunk_name):
     """Turn a script line into something TTS can read. Returns None if nothing is left to say."""
-    t = FX_TAG.sub(" ", text)                                  # {fx:name} / {sfx:Name} tags
+    t = FX_TAG.sub(" ", text)                                  # Presentation tags
     t = re.sub(r"\*[^*]*\*", " ", t)                          # inline stage directions
     t = re.sub(r"\[([^\]|]+)\|[^\]]*\]", r"\1", t)            # [shown|topic]
     t = re.sub(r"\[([^\]]+)\]", r"\1", t)                     # [topic]
@@ -94,8 +94,9 @@ def speakable(text, hunk_name):
     return t[0].upper() + t[1:]
 
 
-def collect():
+def collect(voices=None):
     """Every voiced line in every script: [(script, node, index, voice, text)]."""
+    voices = VOICES if voices is None else voices
     lines = []
     for fn in sorted(os.listdir(DIALOGUE)):
         if not fn.endswith(".json"):
@@ -111,7 +112,7 @@ def collect():
             for i, raw in enumerate(raw_lines):
                 who, text = speaker_of(raw, speakers)
                 voice = script if (who == "hunk" and kind == "hunk") else who
-                if voice not in VOICES:
+                if voice not in voices:
                     continue
                 say = speakable(text, d.get("name", script))
                 if say:
@@ -207,7 +208,7 @@ def main():
     # Lines that were deleted or stopped being voiced.
     if not args.only:
         for rel in list(manifest):
-            if rel not in keep:
+            if manifest[rel]["voice"] in VOICES and rel not in keep:
                 p = os.path.join(OUT, rel)
                 if os.path.exists(p):
                     os.remove(p)

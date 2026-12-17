@@ -68,6 +68,7 @@ docs/                         Obsidian vault: planning, GDD, tech notes, devlog
 
 ## Working on the game
 
+- [Refining a rigged character](docs/03%20Art%20%26%20Audio/Character%20Refinement/Character%20refinement.md) covers local mesh repair, texture projection and animation testing. [Wyatt’s walkthrough](docs/03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20walkthrough.md) follows the original model through the glasses reel. The Tripo import commands below read the original FBXs and bypass the refined Studio blend.
 - **Story Writer:** a Twine-style graph editor + previewer for all the dialogue: `dotnet run --project Tools/StoryWriter` (see [`Tools/StoryWriter/README.md`](Tools/StoryWriter/README.md)).
 - **Writing dialogue:** see [`docs/04 Tech/Dialogue Format.md`](docs/04%20Tech/Dialogue%20Format.md). Edit the JSON, run `python3 Tools/validate_dialogue.py`, then type `FixHim.ReloadDialogue` in the game console.
 - **Changing the apartment:** edit `Tools/Editor/build_apartment.py`, then run `python3 Tools/run_in_editor.py Tools/Editor/build_apartment.py` with the editor open. The level is rebuilt from scratch, so don't hand-edit `L_Apartment`; change the script instead.

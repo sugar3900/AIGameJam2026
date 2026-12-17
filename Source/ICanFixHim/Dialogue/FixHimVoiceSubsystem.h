@@ -39,6 +39,8 @@ public:
 	int32 NumIndexed() const { return Index.Num(); }
 	/** True while a voice line is audible (the music ducks under it). */
 	bool IsPlaying() const;
+	/** Seconds into this exact line, empty for a skipped or finished clip. */
+	TOptional<float> PlaybackSeconds(const FString& Key) const;
 
 	static FString MakeKey(const FString& ScriptId, const FString& NodeId, int32 LineIndex);
 
@@ -50,5 +52,8 @@ private:
 	TMap<FString, FSoftObjectPath> Index;
 	TWeakObjectPtr<UAudioComponent> Playing;
 	FString PlayingKey;
+	double PlaybackOrigin = 0.;
+	uint64 PlayFrame = 0;
+	bool bMixerStarted = false;
 	FDelegateHandle ViewHandle, EndHandle, AbortHandle;
 };

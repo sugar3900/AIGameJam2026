@@ -150,7 +150,7 @@ Example: `"if": "romance >= 4 && friction < 3"`.
 "look": {
   "mesh": "/Game/ICanFixHim/Characters/LeakyPipes/SK_LeakyPipes",   // optional: real character model
   "idle": "/Game/ICanFixHim/Characters/LeakyPipes/A_LeakyPipes_Idle", // its looping idle
-  "portrait": "/Game/ICanFixHim/UI/Portraits/T_Portrait_Lukey",      // optional: dialogue portrait texture
+  "portrait": "/Game/ICanFixHim/UI/Portraits/T_Portrait_Lukey",      // optional intro card image
   "skin": "#C98A6B", "shirt": "#B3282D", "pants": "#3A4F78", "shoes": "#5A3A22",
   "pattern": 1,                 // 1 = plaid shirt
   "glow": "#4FA8FF",            // fixture glow, outline and intro card colour
@@ -162,7 +162,19 @@ Example: `"if": "romance >= 4 && friction < 3"`.
 ```
 Props are engine primitives (`cube`, `sphere`, `cylinder`, `plane`) in **character space**: X forward, Y right, Z up from the feet, centimetres (mannequin is ~181 cm, head bone at 162). They're glued to `socket` (a bone name: `head`, `neck_01`, `spine_03`, `spine_05`, `pelvis`, `hand_r`...) so they follow the idle animation.
 
-When `mesh` is set the hunk uses that rigged model instead of the painted mannequin, and `skin`/`shirt`/`pants`/`shoes`/`pattern`/`props` are ignored (keep them as a fallback in case the model is missing). `glow` and `scale` still apply. `portrait` is the painted dialogue portrait (made by `Tools/Art/Portraits/render_portraits.py` from the front turnaround art, imported by `Tools/Editor/import_portraits.py`); without it the dialogue shows a scene-capture still of the model. Models are imported by `Tools/Editor/import_characters.py` (see the README); each gets its own skeleton, so `idle` must be the animation retargeted onto that model (`A_<Folder>_Idle`), not a mannequin animation.
+When `mesh` is set the hunk uses that rigged model instead of the painted mannequin, and `skin`/`shirt`/`pants`/`shoes`/`pattern`/`props` are ignored (keep them as a fallback in case the model is missing). `glow` and `scale` still apply. The introduction card uses `portrait` when available and captures the mesh otherwise. Conversations show the character in the room. Models are imported by `Tools/Editor/import_characters.py` (see the README); each gets its own skeleton, so `idle` must be the animation retargeted onto that model (`A_<Folder>_Idle`), not a mannequin animation.
+
+**Facial animation.** Set `look.expressions` to `true` on a compatible mesh to read `Content/ICanFixHim/Data/Expressions/<id>.json`. Other characters keep their existing idle. [Wyatt’s performance](../../Content/ICanFixHim/Data/Expressions/wyatt.json) uses the same node ids and zero-based line numbers as voice playback. Each `cues` array has one entry per line, including narration and player lines. Use a pose name to hold a look or `Wink>Flirty` for a brief accent followed by a held expression. Returning from an aside restores the held pose. Unassigned nodes fall back to neutral.
+
+On rigs with Wyatt’s gaze axes, set `eye_center_cm` to the midpoint of the two eye pivots in the reference mesh. This enables dialogue camera tracking. Authored gaze offsets peak during the first 0.32 seconds and fade out by 0.95 seconds. Returning from an aside skips this glance. Omit the field for fixed pose directions.
+
+**Wyatt’s body and gaze.** The gesture rig reads [an exported track](../../Content/ICanFixHim/Data/Gestures/wyatt.json) keyed by node and zero-based line, including player speech and narration. After adding, moving or cutting lines, update the [body keys](../../Tools/Art/CharacterRefinement/wyatt_acting.json) and [gaze keys](../../Tools/Art/CharacterRefinement/wyatt_attention.json) alongside the face cues. Use the [export and playback checks](../03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20body%20poses.md#export-and-verify) to regenerate the game file. Each gaze key temporarily changes what he looks at. End a choice on `Player` and leave lines with a glasses gesture to the contact clip.
+
+Run `python3 Tools/validate_dialogue.py` after editing lines. Review the corresponding cues when a text change triggers a fingerprint warning. After checking the performance, replace `lines_sha256` with the digest the validator prints. Restart the encounter in a fresh level after changing the face file. The actor loads it when the model is created.
+
+**Glasses push.** Wyatt’s first flirt narration uses `{gesture:PushGlasses}`. Set `look.push_glasses` to the path of the matching animation on his skeleton. The player strips this tag, starts the gesture once per line, and suppresses it on a topic return. The clip drives a slide, push, spark, recoil and recovery. The gesture plays the zap at contact, so omit the inline zap sound on this line. Advancing early cancels pending contact and blends back to idle. See [the bake and timing notes](../03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20walkthrough.md#13-animate-the-glasses-push).
+
+**Quiet push.** After the repair, `v4_calm` line 2 uses `{gesture:QuietPush}` with `look.quiet_push` alongside the original `look.push_glasses` binding. It has no electrical effects or sound. The finger waits on the rim and Wyatt looks at it. Advancing before the lift ends cancels the approach. From frame 42 the movement can finish under the immediately following spoken line in the same node. A topic return or scene change cancels it.
 
 **Entrances and exits.** `entrance` / `exit` choose the transition (set per character, e.g. Tyler and Lukey `bubble`, Wyatt `surge`, Malcolm `spores`):
 
@@ -194,7 +206,7 @@ A line is voiced if a sound wave named `VO_<file id>_<node id>_<line index>` exi
 - **Editing a voiced line:** re-run `Tools/Audio/generate_vo.py`, then `Tools/Editor/import_vo.py`. Only changed lines regenerate.
 - **Inserting or removing lines mid-node shifts the indices,** so re-run the generator after any edit to a voiced node.
 - **Asides:** lines inside an aside node are voiced like any other. When the aside returns, the line it came from is shown again but not replayed.
-- Inline `{fx:name}` and `{sfx:Name}` tags are stripped before the line is spoken.
+- Inline `{fx:name}`, `{sfx:Name}` and `{gesture:…}` tags are stripped before the line is spoken.
 
 `You:` lines and `*narration*` are never voiced. See [[Voice Casting]].
 

@@ -6,6 +6,8 @@
 #include "World/FixHimMalady.h"
 #include "World/FixHimDoor.h"
 #include "World/FixHimHunk.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "World/FixHimRoom.h"
 #include "Audio/FixHimSfxSubsystem.h"
 #include "Audio/FixHimMusicSubsystem.h"
@@ -1114,6 +1116,15 @@ void AFixHimPlayerController::AdvanceDialogue()
 
 void AFixHimPlayerController::HandleDialogueView(const FDialogueView& View)
 {
+	if (ActiveMalady && ActiveMalady->GetHunk())
+	{
+		// The wiring is quiet from the repair cue, several choices before the save is updated.
+		if (View.HunkId == ActiveMalady->HunkId && View.Sfx.Contains(TEXT("FixComplete")))
+		{
+			ActiveMalady->SettleWiring();
+		}
+		ActiveMalady->GetHunk()->ShowExpression(View);
+	}
 	if (DialogueWidget)
 	{
 		DialogueWidget->ShowView(View);
@@ -1150,6 +1161,7 @@ void AFixHimPlayerController::HandleConversationEnded(const FString& HunkId, con
 	{
 		if (AFixHimHunk* Hunk = Malady->GetHunk())
 		{
+			Hunk->StopExpressions();
 			Hunk->SetPortraitLive(false);
 		}
 		Malady->RefreshRepairState();
@@ -2018,6 +2030,14 @@ void AFixHimPlayerController::FixHimDump()
 	if (D && D->IsActive())
 	{
 		const FDialogueView& V = D->GetView();
+		if (ActiveMalady && ActiveMalady->GetHunk())
+		{
+			const USkeletalMeshComponent* Mesh = ActiveMalady->GetHunk()->GetMesh();
+			UE_LOG(LogFixHim, Log, TEXT("Face %s: LOD=%d smile=%.3f teeth=%.3f blink=%.3f gaze=%.3f jaw=%.3f"),
+				*GetNameSafe(Mesh->GetSkeletalMeshAsset()), Mesh->GetPredictedLODLevel(), Mesh->GetMorphTarget(TEXT("mouthSmileLeft")),
+				Mesh->GetMorphTarget(TEXT("mouthSmileTeeth")), Mesh->GetMorphTarget(TEXT("eyeBlinkRight")),
+				Mesh->GetMorphTarget(TEXT("Gaze_Vertical")), Mesh->GetMorphTarget(TEXT("jawOpen")));
+		}
 		UE_LOG(LogFixHim, Log, TEXT("Dialogue %s/%s#%d%s fx=%s: '%s' choices=%d topics=[%s]"), *V.HunkId, *V.NodeId, V.LineIndex,
 			V.bIsReturn ? TEXT(" (resumed)") : TEXT(""), *V.Fx, *V.Text, V.Choices.Num(), *FString::Join(V.ActiveTopics, TEXT(",")));
 	}

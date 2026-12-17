@@ -10,6 +10,8 @@ class USceneCaptureComponent2D;
 class UMaterialInstanceDynamic;
 class UTextureRenderTarget2D;
 struct FHunkDefinition;
+struct FDialogueView;
+class FFixHimFace;
 
 /**
  * The man trapped inside a house malady. Spawned hidden by AFixHimMalady and
@@ -29,6 +31,8 @@ public:
 
 	/** Apply body tint, scale and props from the dialogue JSON. */
 	void ApplyDefinition(const FHunkDefinition& Def);
+	void ShowExpression(const FDialogueView& View);
+	void StopExpressions();
 
 	/**
 	 * Gentle entrance: after a short beat he grows out of the fixture at From (world location, usually the malady's
@@ -67,6 +71,7 @@ public:
 	TObjectPtr<USceneCaptureComponent2D> PortraitCapture;
 
 private:
+	TSharedPtr<FFixHimFace> Face;
 	void SetPresentImmediate(bool bVisible);
 	/** Finish texture builds and stream in material mips before any entrance cues or timers start. */
 	void PreloadTextures();

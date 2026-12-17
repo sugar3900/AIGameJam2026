@@ -14,7 +14,7 @@ Every love interest is a **man, and attractive**: the voice should make the play
 | [[Malcolm]] | Black Mold (bedroom walk-in closet) | Silky, theatrical, velvet-menace British baritone | Loki | **Callum** (alt: George) |
 | [[Az]] | Asbestos | Bright, breathy K-pop idol with a soft Korean accent | A K-pop boy-band visual on a variety show | **Liam**, as a stopgap (see notes) |
 | [[Tyler]] | Pink Tile | Clipped, old-money American heir with military-school diction who has never heard "no" | A prep-school cadet captain in dress blues at his family's gala | **Eric** (alt: Roger) |
-| [[Wyatt]] | Faulty Wiring | Smart, masculine Australian, soft and a little deferential | A lanky, gentle Aussie apprentice sparky | **Charlie** |
+| [[Wyatt]] | Faulty Wiring | Shy Sparky, a light Australian tenor with a nervous upward lilt | A lanky, gentle Aussie apprentice sparky | **Charlie** |
 
 > **Don't clone real people.** The references are about *vibe* only. ElevenLabs' terms forbid cloning someone's voice without their consent, and it would also be a legal problem for the jam. Use the **Voice Design** prompts below, which describe a voice without naming anyone, or the default fallbacks.
 
@@ -83,19 +83,23 @@ Every love interest is a **man, and attractive**: the voice should make the play
 - **Default fallback:** **Eric** (American, smooth, polished and classy). His controlled, expensive-sounding delivery reads as old money, and it takes "clipped and commanding" direction well. **Roger** (American, confident, resonant) if Eric sounds too soft, but direct him away from his laid-back default. Both read a little older than 27, which suits a man raised to sound like his father. The old fallbacks, Daniel and George, are British, so they no longer fit.
 
 ## Wyatt: Faulty Wiring
-**A smart, masculine Australian who's sweet on you and a little bit submissive.** Wyatt Doyle, 26, an apprentice electrician from Wollongong who died on New Year's Eve 1999. Lanky, capable and clever (he understands circuits better than anyone), but deferential and eager to please. He asks permission, apologises too much and lights up when you take charge.
+**Selected voice — Shy Sparky** · [Hear the audition](../Attachments/Wyatt/Speech/Wyatt-mousy.wav) · [Watch the lip-sync test](../Attachments/Wyatt/Speech/ShySparky/Wyatt.mp4)
 
-- **Age / pitch:** sounds mid to late 20s. A deep, relaxed, masculine baritone kept soft and gentle.
-- **Accent:** general Australian. Warm, easy vowels and a natural rising lilt; not ocker or broad.
-- **Pace:** thoughtful; trails off ("if that's... alright?"); gets quick and nerdy when explaining something technical, then catches himself.
-- **Signature moves:** a shy laugh; a soft "yeah, nah"; deferring ("whatever you reckon"); a breathy, overwhelmed little exhale when complimented.
-- **Personality fit:** keeps the crossed-wires comedy (his lights flicker when he thinks), but it now reads as overthinking, not confusion. He's smart and *flustered*, not dim. Bi ("very AC/DC").
-- **Must have:** a deep voice used gently; intelligence; softness; **an Australian accent in the final recording.** **Avoid:** a Crocodile Dundee caricature, a surfer bro, or anything weak or whiny.
-- **Voice Design prompt:**
-  > A handsome Australian man in his mid twenties with a deep, warm, masculine baritone and a natural Australian accent. Smart and articulate but gentle, a little shy and deferential, eager to please, often trailing off politely. Soft-spoken and sweet with quiet confidence when talking about technical things. Clear studio recording.
-- **Library search:** "Australian male, deep, gentle, warm, soft-spoken, conversational".
-- **Default fallback:** **Charlie** (Australian, natural, conversational).
-- **Placeholder vs final:** a placeholder voice may be non-Australian (Kokoro has no Australian voices), **but the final voice must be Australian.** The accent is one of his story clues ("Never met a fuse box with a passport").
+[Listen to the recommended takes](../../Art%20Source/Audio/Auditions/Wyatt/DirectorReview.html) or [download the selections](../../Art%20Source/Audio/Auditions/Wyatt/Wyatt-recommended.json). Paths are relative to the Wyatt audition folder. The 23 revised lines use `Pickups/Take1` through `Pickups/Take3`. The first recordings remain in their original folders.
+
+[Review all 233 lines](../../Art%20Source/Audio/Auditions/Wyatt/Review.html) locally. Each line has three takes. Press 1, 2 or 3 to listen, use the arrow keys to navigate, then export the picks as JSON. All 233 selected reads are imported. [Watch Wyatt in the game](../Attachments/Wyatt/Speech/ShySparky/Gameplay.mp4).
+
+Wyatt Doyle is a 26-year-old apprentice electrician from Wollongong. He knows exactly what the house needs. It's telling someone he likes that she's wrong that scares him.
+
+- **Voice.** A light, slightly reedy tenor with an everyday coastal NSW accent. His Australian vowels are a clue to his past.
+- **Flirting.** Give “Me?” a surprised lift. Let the smile interrupt him as he tries to explain the sparks.
+- **Electrics.** Pick up the pace when he lists the parts. He could do this in his sleep.
+- **Speaking up.** Let him start an apology by habit. He catches himself, then finishes his thought softly, with a falling cadence.
+- **Recording.** Use Gemini 3.8 Flash TTS with `voice_ouo06sip3bob`. The [speech experiment](Character%20Refinement/Wyatt%20speech%20experiment.md) includes the original takes and Blender instructions. Charlie is the ElevenLabs fallback.
+
+**Original Gemini Voice Design prompt**
+
+> A shy, slightly mousy 26-year-old male apprentice electrician from Wollongong, with a natural everyday Australian accent from coastal New South Wales and a light, soft, higher-set tenor, a little reedy and sweet. His words tumble out in small, quick, precise runs with a delicate upward catch when he's unsure of himself, like he's hoping he isn't interrupting.
 
 ---
 
@@ -106,7 +110,7 @@ Until we record the real cast, the game uses free, local text-to-speech so we ca
 - **Generate:** `uv run --python 3.11 --with kokoro-onnx --with soundfile Tools/Audio/generate_vo.py`. Only changed lines regenerate (tracked in `Art Source/Audio/VO/manifest.json`). Add a character by adding an entry to `VOICES` in the script.
 - **Import:** with the editor open, `python3 Tools/run_in_editor.py Tools/Editor/import_vo.py`. That creates `/Game/ICanFixHim/Audio/VO/<script>/VO_<script>_<node>_<line>`.
 - **In game:** `UFixHimVoiceSubsystem` plays the clip for a line when it appears, cuts it when you click on, and stops when the conversation ends or is aborted. Lines inside an aside are voiced normally; the line an aside returns to isn't replayed. Any line without a clip is silent, so voicing another character is data-only.
-- **Who's voiced:** only Lukey (194 lines across `lukey.json` and his lines in `epilogue.json`, regenerated for the v2 script on 2026-11-08). Malcolm, Tyler and Wyatt are deliberately not in `VOICES` yet. Inline `{fx:name}` tags are stripped before speaking.
+- **Voiced characters.** Lukey has 194 local placeholder clips. Wyatt has 233 Shy Sparky takes from a separate [offline bake](Character%20Refinement/Wyatt%20speech%20experiment.md#rebuild-the-game-tracks). Regenerate his mouth and expression timing when switching a take. Malcolm and Tyler remain unvoiced.
 - **Your name:** the player's chosen name can't be pre-recorded. Lines that say `{player}` are recorded with the name left out ("{player}, did you listen..." becomes "Did you listen..."). A line that is *only* the name stays silent.
 - **Swapping in ElevenLabs takes:** export the line as WAV and save it over the placeholder in `Art Source/Audio/VO/<script>/` under the same name (`VO_<script>_<node>_<line>.wav`), then re-run the import. The generator leaves it alone unless that line's text changes, or you run it with `--force`.
 
