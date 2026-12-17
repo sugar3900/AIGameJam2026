@@ -1,0 +1,531 @@
+{
+  "targets": {
+    "Near hand": "middle_02_r",
+    "Far hand": "middle_02_l",
+    "Fingertips": "index_03_r",
+    "Sleeve": [-54, 84, 90],
+    "Cord": [14, 107, 109],
+    "Page start": [-38, 103, 126],
+    "Page end": [-6, 103, 121],
+    "Small print": [-15, 108, 112],
+    "Aside": [66, 150, 111],
+    "Lower": [-21, 139, 107],
+    "Room": [157, 185, 169],
+    "Lamp": [35, 196, 203],
+    "Left fingertips": "middle_03_l"
+  },
+  "looks": {
+    "v1": {
+      "0": [[7, "Sleeve"]],
+      "1": [[7, "Sleeve"], [31, "Player"]],
+      "2": [[6, "Player"], [94, "Room"], [119, "Player"]],
+      "4": [[6, "Lower"], [31, "Player"], [136, "Aside"], [165, "Player"]]
+    },
+    "v1_aside_wrong": {
+      "1": [[130, "Player"], [194, "Lower"], [229, "Player"]],
+      "2": [[30, "Lower"]],
+      "3": [[6, "Lower"], [32, "Player"]],
+      "4": [[7, "Player"]]
+    },
+    "v1_flirt": {
+      "1": [[7, "Player"], [55, "Aside"], [88, "Player"], [144, "Lower"], [185, "Player"]],
+      "2": [[18, "Room"], [64, "Player"], [165, "Aside"], [205, "Player"]]
+    },
+    "v1_lights": {
+      "0": [[85, "Lamp"]],
+      "1": [[4, "Lamp"], [35, "Player"]],
+      "2": [[4, "Player"]]
+    },
+    "v1_fire": {
+      "0": [[7, "Sleeve"], [22, "Player"], [70, "Sleeve"]],
+      "1": [[6, "Sleeve"], [27, "Player"]],
+      "2": [[6, "Player"], [74, "Lower"], [109, "Player"]]
+    },
+    "v1_what": {
+      "1": [[43, "Aside"], [86, "Player"]],
+      "2": [[10, "Room"], [66, "Player"], [252, "Aside"], [281, "Player"]],
+      "3": [[7, "Player"], [83, "Lower"], [124, "Player"]]
+    },
+    "v1_aside_theories": {
+      "1": [[75, "Player"], [161, "Room"], [204, "Player"]],
+      "2": [[48, "Lower"], [102, "Player"], [162, "Aside"], [190, "Player"]]
+    },
+    "v1_accent": {
+      "0": [[47, "Aside"], [78, "Player"]]
+    },
+    "v1_cute": {
+      "0": [[8, "Lamp"]],
+      "1": [[8, "Aside"], [44, "Player"], [132, "Lower"], [168, "Player"]],
+      "2": [[9, "Lamp"], [40, "Player"], [87, "Lower"], [111, "Player"]]
+    },
+    "v1_schedule": {
+      "0": [[23, "Lower"]],
+      "1": [[7, "Lower"]],
+      "2": [[5, "Lower"], [30, "Player"], [182, "Aside"], [214, "Player"]]
+    },
+    "v1_budget": {
+      "1": [[56, "Lower"]],
+      "2": [[6, "Lamp"], [42, "Player"]],
+      "3": [[65, "Aside"], [108, "Player"]]
+    },
+    "v1_aside_dan": {
+      "1": [[41, "Lower"], [86, "Player"]],
+      "2": [[8, "Player"], [100, "Aside"], [152, "Player"]],
+      "4": [[5, "Player"], [25, "Aside"], [51, "Player"]]
+    },
+    "v1_ask": {
+      "1": [[53, "Lower"], [96, "Player"], [191, "Near hand"], [237, "Player"]],
+      "2": [[6, "Player"], [63, "Lower"], [97, "Player"]]
+    },
+    "v1_corners": {
+      "0": [[42, "Aside"], [81, "Player"]],
+      "1": [[4, "Room"]],
+      "2": [[6, "Room"], [17, "Player"]]
+    },
+    "v1_assistant": {
+      "1": [[118, "Room"], [163, "Player"]]
+    },
+    "v1_fusebox": {
+      "0": [[6, "Room"], [35, "Player"]],
+      "1": [[5, "Room"], [39, "Player"], [166, "Room"], [229, "Player"]],
+      "3": [[8, "Lower"], [43, "Player"], [96, "Aside"], [128, "Player"]]
+    },
+    "v1_aside_mystery": {
+      "0": [[12, "Room"]],
+      "1": [[6, "Player"], [94, "Room"], [159, "Player"]],
+      "3": [[26, "Room"], [63, "Player"]]
+    },
+    "v1_flustered": {
+      "0": [[8, "Lamp"]],
+      "1": [[23, "Lower"], [57, "Player"]]
+    },
+    "v1_dont": {
+      "0": [[66, "Room"], [141, "Player"]],
+      "1": [[6, "Room"]],
+      "2": [[16, "Player"]]
+    },
+    "v1_cupboard": {
+      "0": [[58, "Aside"], [100, "Player"]],
+      "2": [[6, "Lower"], [36, "Player"]]
+    },
+    "v1_dehumidifier": {
+      "0": [[6, "Room"]],
+      "1": [[8, "Player"], [69, "Room"], [100, "Player"], [148, "Cord"], [194, "Player"]],
+      "2": [[47, "Lower"], [89, "Player"]],
+      "3": [[9, "Player"], [86, "Aside"], [132, "Player"]]
+    },
+    "v1_move": {
+      "0": [[6, "Room"], [44, "Player"]],
+      "1": [[71, "Lower"], [105, "Player"]]
+    },
+    "v1_worry": {
+      "0": [[47, "Cord"], [85, "Player"], [215, "Lower"]],
+      "1": [[7, "Player"], [57, "Fingertips"], [98, "Player"], [142, "Lower"], [184, "Player"]]
+    },
+    "v1_stay": {
+      "0": [[37, "Room"]],
+      "1": [[5, "Room"]],
+      "2": [[6, "Player"], [52, "Room"], [74, "Player"]]
+    },
+    "v1_end": {
+      "0": [[12, "Fingertips"], [43, "Player"]],
+      "1": [[8, "Fingertips"]],
+      "2": [[5, "Fingertips"], [19, "Player"], [110, "Aside"], [169, "Player"]],
+      "3": [[8, "Lamp"], [35, "Player"]],
+      "4": [[87, "Lower"], [132, "Player"], [190, "Aside"], [218, "Player"]],
+      "5": [[18, "Lower"]],
+      "6": [[4, "Player"]]
+    },
+    "v2_cb_asked": {
+      "1": [[19, "Lower"], [47, "Player"], [81, "Aside"], [118, "Player"]]
+    },
+    "v2_cb_grudge": {
+      "0": [[7, "Aside"], [36, "Player"], [147, "Lower"], [210, "Player"]]
+    },
+    "v2": {
+      "0": [[8, "Cord"]],
+      "1": [[6, "Player"], [59, "Near hand"], [145, "Player"]]
+    },
+    "v2_aside_song": {
+      "1": [[38, "Aside"], [72, "Player"], [128, "Lower"]],
+      "2": [[8, "Lamp"]],
+      "3": [[6, "Lamp"], [38, "Player"], [131, "Lower"], [176, "Player"]]
+    },
+    "v2_aside_towel": {
+      "1": [[6, "Player"], [42, "Left fingertips"], [80, "Player"], [185, "Aside"], [222, "Player"], [267, "Cord"], [311, "Player"]],
+      "2": [[5, "Cord"]],
+      "3": [[5, "Cord"], [58, "Player"], [107, "Lower"], [156, "Player"]]
+    },
+    "v2_untangle": {
+      "0": [[14, "Fingertips"], [51, "Player"]],
+      "1": [[64, "Aside"], [108, "Player"]]
+    },
+    "v2_aside_grounding": {
+      "1": [[42, "Fingertips"], [76, "Player"]],
+      "2": [[80, "Aside"], [128, "Player"]]
+    },
+    "v2_cords": {
+      "0": [[14, "Cord"], [57, "Player"], [159, "Cord"], [216, "Player"]],
+      "1": [[17, "Fingertips"]],
+      "2": [[7, "Fingertips"], [40, "Player"], [143, "Room"], [209, "Player"]]
+    },
+    "v2_ridiculous": {
+      "0": [[7, "Lower"]],
+      "1": [[28, "Player"]],
+      "2": [[44, "Cord"], [77, "Player"]]
+    },
+    "v2_plan": {
+      "0": [[7, "Page start"], [37, "Page end"]],
+      "1": [[6, "Page end"], [61, "Player"]],
+      "2": [[7, "Small print"]],
+      "3": [[12, "Player"], [78, "Lower"]],
+      "4": [[5, "Lamp"], [36, "Player"]]
+    },
+    "v2_aside_greige": {
+      "1": [[9, "Room"], [34, "Player"]],
+      "2": [[8, "Lower"], [43, "Player"], [89, "Aside"], [131, "Player"]]
+    },
+    "v2_wouldyou": {
+      "2": [[46, "Lower"], [91, "Player"]]
+    },
+    "v2_push": {
+      "0": [[8, "Lower"], [27, "Player"]],
+      "1": [[45, "Player"], [112, "Near hand"], [144, "Player"]],
+      "2": [[11, "Player"], [71, "Left fingertips"], [114, "Player"], [148, "Room"], [227, "Player"]],
+      "3": [[6, "Lower"]],
+      "4": [[12, "Player"], [63, "Lower"], [103, "Player"]]
+    },
+    "v2_reward": {
+      "2": [[66, "Aside"]],
+      "3": [[6, "Aside"], [28, "Player"]],
+      "4": [[14, "Player"], [52, "Lower"], [85, "Player"]]
+    },
+    "v2_cheap": {
+      "1": [[31, "Room"], [66, "Player"], [113, "Near hand"], [150, "Player"]],
+      "2": [[9, "Cord"], [45, "Player"], [78, "Cord"], [115, "Player"]]
+    },
+    "v2_patch": {
+      "0": [[28, "Fingertips"]],
+      "1": [[8, "Fingertips"], [35, "Player"], [128, "Aside"], [166, "Player"]],
+      "2": [[6, "Room"]]
+    },
+    "v2_break": {
+      "0": [[20, "Lower"], [53, "Player"]],
+      "2": [[11, "Player"], [83, "Lower"], [137, "Player"], [207, "Aside"], [258, "Player"]]
+    },
+    "v2_alive": {
+      "0": [[14, "Aside"], [41, "Player"]],
+      "2": [[70, "Lamp"], [110, "Player"], [213, "Lower"], [266, "Player"]]
+    },
+    "v2_glasses": {
+      "0": [[12, "Lower"], [53, "Player"]],
+      "2": [[8, "Player"], [81, "Aside"], [123, "Player"]]
+    },
+    "v2_sparking": {
+      "0": [[11, "Lower"]],
+      "1": [[8, "Lower"], [48, "Player"]],
+      "2": [[16, "Aside"], [42, "Player"]]
+    },
+    "v2_week": {
+      "0": [[8, "Lower"], [44, "Player"], [146, "Aside"], [183, "Player"]]
+    },
+    "v2_flirty": {
+      "1": [[6, "Lamp"]],
+      "2": [[6, "Lamp"], [27, "Player"]]
+    },
+    "v2_lamp": {
+      "0": [[6, "Lamp"], [46, "Player"]],
+      "1": [[6, "Lamp"]],
+      "2": [[6, "Lamp"], [29, "Player"]]
+    },
+    "v2_cool": {
+      "0": [[32, "Aside"], [70, "Player"]],
+      "1": [[5, "Room"]]
+    },
+    "v2_sparky": {
+      "0": [[60, "Player"], [120, "Aside"], [159, "Player"]],
+      "2": [[10, "Aside"], [62, "Player"], [121, "Lower"], [161, "Player"]]
+    },
+    "v2_busy": {
+      "0": [[21, "Lower"], [62, "Player"]],
+      "1": [[6, "Room"], [40, "Player"]],
+      "2": [[6, "Room"], [26, "Player"]]
+    },
+    "v2_weird": {
+      "0": [[6, "Player"], [92, "Room"], [136, "Player"]],
+      "1": [[6, "Page start"], [32, "Page end"], [63, "Player"], [128, "Aside"], [164, "Player"]]
+    },
+    "v2_end": {
+      "0": [[12, "Room"], [48, "Player"]],
+      "1": [[90, "Aside"], [149, "Player"]]
+    },
+    "v3_cb_blackout": {
+      "2": [[11, "Lower"]],
+      "3": [[6, "Lower"], [49, "Player"], [103, "Room"], [142, "Lower"], [176, "Player"], [236, "Aside"], [263, "Player"]],
+      "4": [[44, "Aside"], [82, "Player"]]
+    },
+    "v3": {
+      "0": [[7, "Room"]],
+      "1": [[10, "Lamp"], [41, "Room"]],
+      "2": [[9, "Player"], [94, "Room"], [132, "Player"]]
+    },
+    "v3_aside_toast": {
+      "1": [[7, "Room"], [37, "Player"]],
+      "2": [[41, "Lower"], [86, "Player"]]
+    },
+    "v3_itsthe": {
+      "1": [[8, "Lower"], [48, "Player"], [93, "Room"], [146, "Player"]],
+      "2": [[7, "Player"], [82, "Lower"], [136, "Player"]]
+    },
+    "v3_fire": {
+      "1": [[13, "Lower"], [44, "Player"], [114, "Room"], [156, "Player"]],
+      "2": [[28, "Lower"], [66, "Player"], [104, "Aside"], [147, "Player"]]
+    },
+    "v3_leave": {
+      "0": [[60, "Room"], [143, "Lower"], [202, "Player"]],
+      "1": [[6, "Room"]],
+      "2": [[9, "Player"], [68, "Room"], [106, "Player"]],
+      "3": [[7, "Cord"]]
+    },
+    "v3_wall": {
+      "0": [[6, "Room"]],
+      "1": [[9, "Page start"]],
+      "2": [[9, "Player"], [68, "Page start"], [101, "Small print"]],
+      "3": [[5, "Small print"]],
+      "4": [[11, "Player"]]
+    },
+    "v3_paper": {
+      "0": [[10, "Page start"], [39, "Page end"]],
+      "1": [[7, "Page start"], [38, "Page end"], [70, "Small print"]],
+      "2": [[5, "Small print"]],
+      "3": [[5, "Small print"], [68, "Player"], [156, "Small print"]],
+      "4": [[15, "Player"]]
+    },
+    "v3_hold": {
+      "0": [[14, "Near hand"]],
+      "1": [[5, "Near hand"]],
+      "2": [[5, "Near hand"], [26, "Player"]],
+      "3": [[42, "Near hand"], [94, "Player"]]
+    },
+    "v3_person": {
+      "0": [[72, "Lower"]],
+      "1": [[6, "Lower"]],
+      "2": [[6, "Lower"], [49, "Player"], [111, "Lower"]],
+      "3": [[39, "Player"], [144, "Lower"]]
+    },
+    "v3_wollongong": {
+      "0": [[6, "Player"], [61, "Room"], [100, "Player"]],
+      "1": [[10, "Player"]]
+    },
+    "v3_budget": {
+      "0": [[11, "Lamp"]],
+      "1": [[10, "Player"], [70, "Lower"], [122, "Player"]],
+      "2": [[26, "Lower"]]
+    },
+    "v3_gary": {
+      "0": [[8, "Lower"], [74, "Player"], [172, "Room"], [275, "Small print"], [381, "Player"]],
+      "1": [[44, "Lower"], [143, "Player"], [222, "Aside"], [283, "Player"], [343, "Lower"]],
+      "2": [[8, "Lower"], [86, "Player"], [153, "Lower"], [228, "Player"], [276, "Lower"]],
+      "3": [[12, "Player"], [56, "Room"], [123, "Player"], [159, "Near hand"]],
+      "4": [[7, "Near hand"], [34, "Aside"]],
+      "5": [[6, "Aside"], [44, "Player"]]
+    },
+    "v3_aside_bother": {
+      "1": [[38, "Aside"], [80, "Player"], [131, "Lower"], [180, "Player"]],
+      "2": [[10, "Lower"], [49, "Player"]]
+    },
+    "v3_likegary": {
+      "1": [[13, "Lower"], [71, "Player"]]
+    },
+    "v3_ask": {
+      "0": [[5, "Player"]],
+      "1": [[32, "Lower"], [75, "Player"], [133, "Room"], [160, "Player"]],
+      "2": [[73, "Lower"], [112, "Player"]],
+      "4": [[80, "Lower"], [151, "Player"]]
+    },
+    "v3_kiss": {
+      "3": [[7, "Aside"], [44, "Player"]]
+    },
+    "v3_think": {
+      "1": [[11, "Aside"], [37, "Player"]]
+    },
+    "v3_house": {
+      "0": [[50, "Near hand"], [91, "Player"]],
+      "1": [[8, "Player"], [47, "Aside"], [85, "Player"]],
+      "2": [[9, "Player"]]
+    },
+    "v3_question": {
+      "0": [[7, "Lower"]],
+      "1": [[7, "Lower"], [39, "Aside"]],
+      "2": [[6, "Aside"], [45, "Player"], [145, "Lower"], [199, "Player"]]
+    },
+    "v3_fine": {
+      "0": [[33, "Aside"], [59, "Player"]],
+      "1": [[6, "Lamp"], [28, "Room"]],
+      "2": [[13, "Player"]]
+    },
+    "v3_notfine": {
+      "1": [[8, "Lower"], [58, "Player"]],
+      "2": [[67, "Aside"], [113, "Player"]]
+    },
+    "v3_you": {
+      "0": [[7, "Lamp"], [32, "Player"]],
+      "1": [[65, "Lower"], [115, "Player"]],
+      "2": [[31, "Aside"]]
+    },
+    "v3_weirdos": {
+      "1": [[8, "Room"]]
+    },
+    "v3_business": {
+      "0": [[18, "Lower"], [51, "Player"]],
+      "2": [[122, "Room"], [162, "Player"]]
+    },
+    "v3_storm": {
+      "0": [[6, "Room"]],
+      "1": [[6, "Room"], [47, "Player"]]
+    },
+    "v3_right": {
+      "1": [[10, "Lower"], [41, "Player"]]
+    },
+    "v3_pruitt": {
+      "0": [[44, "Room"], [80, "Player"]]
+    },
+    "v3_rain": {
+      "1": [[10, "Aside"]]
+    },
+    "v3_end": {
+      "0": [[7, "Page start"], [39, "Page end"]],
+      "1": [[7, "Lower"], [77, "Player"], [145, "Lower"], [196, "Player"]],
+      "2": [[5, "Player"]]
+    },
+    "v4_love": {
+      "0": [[11, "Room"]],
+      "1": [[8, "Player"]],
+      "2": [[48, "Aside"], [112, "Player"]],
+      "3": [[6, "Aside"], [41, "Player"]]
+    },
+    "v4": {
+      "0": [[11, "Room"]],
+      "1": [[8, "Player"]]
+    },
+    "v4_storm": {
+      "0": [[8, "Room"]],
+      "1": [[7, "Player"]],
+      "2": [[8, "Room"]],
+      "3": [[6, "Cord"], [34, "Near hand"]],
+      "4": [[6, "Near hand"], [40, "Player"]],
+      "5": [[6, "Cord"]],
+      "6": [[6, "Cord"], [51, "Player"]]
+    },
+    "v4_aside_pruitt": {
+      "1": [[16, "Aside"], [38, "Player"]],
+      "2": [[13, "Room"], [43, "Player"]]
+    },
+    "v4_sayit": {
+      "0": [[10, "Player"]]
+    },
+    "v4_plug": {
+      "0": [[5, "Cord"]]
+    },
+    "v4_no": {
+      "0": [[4, "Player"]],
+      "3": [[8, "Cord"], [49, "Player"], [130, "Room"], [184, "Player"]],
+      "4": [[5, "Player"]]
+    },
+    "v4_aside_switch": {
+      "1": [[30, "Lower"], [65, "Player"]],
+      "2": [[70, "Aside"], [109, "Player"]]
+    },
+    "v4_down": {
+      "0": [[6, "Cord"], [41, "Player"]]
+    },
+    "v4_bossy": {
+      "0": [[6, "Aside"], [36, "Player"]],
+      "1": [[6, "Player"], [48, "Aside"], [94, "Player"]]
+    },
+    "v4_shout": {
+      "0": [[5, "Aside"], [25, "Player"]],
+      "1": [[65, "Cord"], [94, "Player"]]
+    },
+    "v4_fix": {
+      "1": [[9, "Cord"], [34, "Fingertips"], [76, "Cord"]],
+      "2": [[7, "Lamp"]],
+      "3": [[5, "Lamp"]],
+      "4": [[9, "Lower"]],
+      "5": [[7, "Lower"], [84, "Room"], [158, "Player"]]
+    },
+    "v4_house": {
+      "0": [[18, "Near hand"]],
+      "1": [[5, "Near hand"], [51, "Far hand"], [122, "Near hand"]],
+      "2": [[8, "Far hand"], [50, "Player"], [122, "Aside"], [170, "Player"]]
+    },
+    "v4_dan": {
+      "0": [[8, "Player"], [56, "Room"], [120, "Player"]],
+      "1": [[6, "Lower"], [39, "Player"]],
+      "2": [[7, "Player"], [38, "Room"], [87, "Player"]]
+    },
+    "v4_calm": {
+      "0": [[7, "Player"]],
+      "2": [[7, "Player"], [78, "Far hand"], [170, "Player"]]
+    },
+    "v4_honest": {
+      "1": [[125, "Room"], [151, "Player"]],
+      "2": [[80, "Room"], [120, "Player"]],
+      "3": [[7, "Lamp"], [36, "Player"]]
+    },
+    "v4_feelings": {
+      "1": [[65, "Lower"], [114, "Player"]]
+    },
+    "v4_jealous": {
+      "1": [[6, "Lower"], [51, "Player"], [112, "Lamp"], [166, "Player"]],
+      "2": [[8, "Player"], [80, "Lower"], [124, "Player"], [199, "Aside"], [235, "Player"]]
+    },
+    "v4_blackout": {
+      "0": [[7, "Lower"], [44, "Player"]],
+      "1": [[106, "Room"], [180, "Player"]],
+      "2": [[7, "Lower"], [47, "Player"]]
+    },
+    "v4_after": {
+      "0": [[11, "Room"], [52, "Player"]],
+      "1": [[6, "Player"], [104, "Lower"], [165, "Player"]]
+    },
+    "v4_proud": {
+      "0": [[6, "Aside"], [32, "Player"]]
+    },
+    "v4_more": {
+      "1": [[6, "Player"], [90, "Aside"], [135, "Player"]]
+    },
+    "v4_took": {
+      "0": [[55, "Lower"], [89, "Player"]]
+    },
+    "v4_choose": {
+      "0": [[7, "Lamp"], [53, "Player"]],
+      "1": [[11, "Room"], [71, "Player"], [123, "Room"], [168, "Player"]]
+    },
+    "v4_rs": {
+      "2": [[70, "Aside"], [102, "Player"]]
+    },
+    "v4_rf_no": {
+      "1": [[6, "Player"], [79, "Lower"], [136, "Player"]],
+      "2": [[6, "Player"], [153, "Lower"], [211, "Player"]],
+      "3": [[16, "Lower"], [45, "Player"]]
+    },
+    "v4_rf_go": {
+      "0": [[8, "Player"], [57, "Lower"], [96, "Player"]],
+      "2": [[7, "Player"], [77, "Aside"], [113, "Player"]]
+    },
+    "v4_fs": {
+      "1": [[5, "Player"], [62, "Lower"], [104, "Player"]],
+      "2": [[62, "Room"], [106, "Player"]]
+    },
+    "v4_call_kind": {
+      "1": [[9, "Lower"], [72, "Player"]]
+    },
+    "today": {
+      "1": [[21, "Lower"], [55, "Player"], [121, "Aside"], [168, "Player"]]
+    },
+    "after_rs": {
+      "0": [[31, "Room"], [70, "Player"]]
+    }
+  }
+}

@@ -2,6 +2,9 @@
 
 #include "World/FixHimPuffFx.h"
 #include "Core/FixHimAssets.h"
+#include "World/FixHimGesture.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "Core/FixHimSettings.h"
 #include "Components/MaterialBillboardComponent.h"
 #include "Components/StaticMeshComponent.h"
@@ -32,6 +35,78 @@ AFixHimPuffFx* AFixHimPuffFx::Spawn(UWorld* World, const FVector& Location, cons
 		Fx->Build(Color, Style, Size);
 	}
 	return Fx;
+}
+
+// Follow both ends of the short arc after the character's bone transforms are finalized.
+void AFixHimPuffFx::SpawnBridgeSpark(USkeletalMeshComponent& Mesh)
+{
+	const int32 Head = Mesh.GetBoneIndex(TEXT("head")), Index = Mesh.GetBoneIndex(TEXT("index_03_r"));
+	UStaticMesh* Cube = FixHim::Assets::ShapeMesh(TEXT("cube"));
+	if (!Cube || Head == INDEX_NONE || Index == INDEX_NONE || !Mesh.GetWorld()) return;
+	auto* Fx = Mesh.GetWorld()->SpawnActor<AFixHimPuffFx>();
+	if (!Fx) return;
+	Fx->Style = EFixHimPuffStyle::RimSpark;
+	Fx->SetTickGroup(TG_PostUpdateWork);
+	Fx->AddTickPrerequisiteComponent(&Mesh);
+	Fx->SparkMesh = &Mesh;
+	const auto* Model = Mesh.GetSkeletalMeshAsset();
+	Fx->BridgeLocal = FTransform(Model->GetComposedRefPoseMatrix(Head)).InverseTransformPosition(FGlassesGesture::Bridge);
+	Fx->PadLocal = FTransform(Model->GetComposedRefPoseMatrix(Index)).InverseTransformPosition(FGlassesGesture::Pad);
+	const FLinearColor Ice(.21f, .50f, 1.f);
+	auto* Arc = FixHim::Assets::MakeFlat(Fx, Ice, Ice * 105.f, .2f);
+	for (int32 I = 0; I < 6; ++I)
+	{
+		auto* Segment = NewObject<UStaticMeshComponent>(Fx);
+		Segment->SetupAttachment(Fx->GetRootComponent());
+		Segment->SetStaticMesh(Cube);
+		Segment->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		Segment->SetCastShadow(false);
+		Segment->SetMaterial(0, Arc);
+		Segment->SetVisibility(false);
+		Segment->RegisterComponent();
+		Fx->Parts.Add(Segment);
+	}
+	Fx->SurgeLight = NewObject<UPointLightComponent>(Fx);
+	Fx->SurgeLight->SetupAttachment(Fx->GetRootComponent());
+	Fx->SurgeLight->SetLightColor(Ice);
+	Fx->SurgeLight->SetAttenuationRadius(6.f);
+	Fx->SurgeLight->SetCastShadows(false);
+	Fx->SurgeLight->SetIntensity(0.f);
+	Fx->SurgeLight->RegisterComponent();
+}
+
+void AFixHimPuffFx::TickBridgeSpark()
+{
+	auto* Mesh = SparkMesh.Get();
+	auto* Body = Mesh ? Cast<UFixHimGesture>(Mesh->GetAnimInstance()) : nullptr;
+	if (!Body || !Body->State.bPlaying || Body->State.Frame < 69.f || Body->State.Frame >= 75.f || Age > .3f)
+	{
+		Destroy();
+		return;
+	}
+	const auto& State = Body->State;
+	const FVector Start = Mesh->GetSocketTransform(TEXT("head")).TransformPosition(BridgeLocal);
+	const FVector End = Mesh->GetSocketTransform(TEXT("index_03_r")).TransformPosition(PadLocal);
+	const FVector Span = End - Start;
+	const FVector Front = Mesh->GetRightVector();
+	const FVector Side = FVector::CrossProduct(Span, Front).GetSafeNormal();
+	const float Strength = 1.f - FMath::SmoothStep(72.f, 75.f, State.Frame);
+	const float Bend = FMath::Min(Span.Size() * .21, .32) * (State.Frame < 72.f ? 1.f : -1.f);
+	constexpr double Kinks[] = {0., .45, -.82, .86, -.65, .36, 0.};
+	const double Width = .0017 * Strength;
+	SetActorLocation(Start + Span * .5 + Front * .45);
+	SurgeLight->SetIntensity(1.2f * Strength);
+	FVector Prev = Start;
+	for (int32 I = 0; I < Parts.Num(); ++I)
+	{
+		const double T = double(I + 1) / Parts.Num();
+		const FVector Next = Start + Span * T + Side * (Bend * Kinks[I + 1]);
+		const FVector Segment = Next - Prev;
+		Parts[I]->SetWorldTransform(FTransform(Segment.Rotation(), (Prev + Next) * .5,
+			FVector(Segment.Size() * .01 + Width * .45, Width, Width)));
+		Parts[I]->SetVisibility(true);
+		Prev = Next;
+	}
 }
 
 void AFixHimPuffFx::Build(const FLinearColor& Color, EFixHimPuffStyle InStyle, float Size)
@@ -257,6 +332,11 @@ void AFixHimPuffFx::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
+	if (Style == EFixHimPuffStyle::RimSpark)
+	{
+		TickBridgeSpark();
+		return;
+	}
 	const bool bPop = Style == EFixHimPuffStyle::BubblePop || Style == EFixHimPuffStyle::SparkleOut;
 
 	for (FParticle& P : Particles)

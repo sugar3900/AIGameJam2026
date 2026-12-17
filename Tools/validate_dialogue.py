@@ -6,6 +6,8 @@ plus reachability). Run before committing dialogue changes:
     python3 Tools/validate_dialogue.py
 """
 import glob
+import hashlib
+import math
 import json
 import os
 import re
@@ -64,11 +66,55 @@ def topics_in(text):
     return out
 
 
+def validate_expressions(hid, nodes, errs, warns):
+    path = os.path.join(DIR, "..", "Expressions", hid + ".json")
+    try:
+        with open(path) as source:
+            data = json.load(source)
+    except (OSError, ValueError) as exc:
+        errs.append(f"cannot read expression file: {exc}")
+        return
+    if "eye_center_cm" in data:
+        center = data["eye_center_cm"]
+        if not isinstance(center, list) or len(center) != 3 or not all(
+            type(x) in (int, float) and math.isfinite(x) for x in center
+        ):
+            errs.append("eye_center_cm must contain three finite coordinates")
+    poses, cues = data.get("poses"), data.get("cues")
+    if not isinstance(poses, dict) or poses.get("Neutral") != {} or not isinstance(cues, dict):
+        errs.append("expected expression poses including an empty Neutral, and a cues object")
+        return
+    for name, pose in poses.items():
+        if not isinstance(pose, dict):
+            errs.append(f"{name}: invalid pose")
+            continue
+        for key, value in pose.items():
+            limit = {"Gaze X": 12, "Gaze Z": 8}.get(key)
+            lo, hi = (-limit, limit) if limit else (0, 1)
+            if type(value) not in (float, int) or not math.isfinite(value) or not lo <= value <= hi:
+                errs.append(f"{name}: invalid {key} weight {value}")
+    lines = {k: v.get("lines", [v.get("line", "")]) for k, v in nodes.items()}
+    for nid in sorted(cues.keys() ^ lines.keys()):
+        errs.append(f"{nid}: expression track and dialogue node must both exist")
+    for nid in cues.keys() & lines.keys():
+        if not isinstance(cues[nid], list) or len(cues[nid]) != len(lines[nid]):
+            errs.append(f"{nid}: expected {len(lines[nid])} expression cues")
+            continue
+        for i, cue in enumerate(cues[nid]):
+            if not isinstance(cue, str) or cue.count(">") > 1 or any(p not in poses for p in cue.split(">")):
+                errs.append(f"{nid}#{i}: unknown expression cue {cue!r}")
+    digest = hashlib.sha256(json.dumps(lines, sort_keys=True).encode()).hexdigest()
+    if data.get("lines_sha256") != digest:
+        warns.append(f"dialogue text changed. Review expressions before updating lines_sha256 to {digest}")
+
+
 def validate(path, hunk_ids):
     errs, warns = [], []
     d = json.load(open(path))
     hid = d.get("id", "?")
     nodes = d.get("nodes", {})
+    if d.get("look", {}).get("expressions"):
+        validate_expressions(hid, nodes, errs, warns)
 
     def ref(where, target):
         if target and target not in nodes:
@@ -143,9 +189,13 @@ def validate(path, hunk_ids):
                     errs.append(f"{nid}: unknown inline fx '{{fx:{tag}}}' (known: {sorted(FX)})")
             for tag in re.findall(r"\{sfx:([^}]*)\}", line):
                 check_sfx(f"{nid} inline {{sfx:{tag}}}", tag, errs)
+            for gesture in re.findall(r"\{gesture:([^}]*)\}", line):
+                binding = {"PushGlasses": "push_glasses", "QuietPush": "quiet_push"}.get(gesture)
+                if not binding or not d.get("look", {}).get(binding):
+                    errs.append(f"{nid}: unbound gesture {gesture!r}")
             for tag in re.findall(r"\{([^}]*)\}", line):
-                if not re.match(r"s?fx:", tag) and tag not in ("player", "name"):
-                    warns.append(f"{nid}: unknown tag '{{{tag}}}' (tags are {{fx:name}}, {{sfx:Name}}, {{player}}, {{name}})")
+                if not re.match(r"(?:s?fx|gesture):", tag) and tag not in ("player", "name"):
+                    warns.append(f"{nid}: unknown tag '{{{tag}}}' (tags are {{fx:name}}, {{sfx:Name}}, {{gesture:Name}}, {{player}}, {{name}})")
         if "sfx" in n:
             node_sfx = n["sfx"] if isinstance(n["sfx"], list) else [n["sfx"]]
             for name in node_sfx:

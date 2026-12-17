@@ -146,6 +146,8 @@ public:
 
 	/** Refresh the broken/fixed dressing from save data. */
 	void RefreshRepairState();
+	/** Stop the fuse box bursts during the scene before the ending commits the repair. */
+	void SettleWiring() { bWiringQuiet = true; }
 	bool IsRepaired() const { return bRepaired; }
 
 private:
@@ -202,6 +204,7 @@ private:
 	FLinearColor GlowColor = FLinearColor(1.f, 0.4f, 0.7f);
 	FText HunkName;
 	bool bRepaired = false;
+	bool bWiringQuiet = false;
 	bool bRepairKnown = false;
 	float FxTime = 0.f;
 };

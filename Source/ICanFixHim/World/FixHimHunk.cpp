@@ -1,6 +1,12 @@
 // I Can Fix Him - AI Game Jam 2026
 
 #include "World/FixHimHunk.h"
+#include "World/FixHimFace.h"
+#include "Dialogue/FixHimVoiceSubsystem.h"
+#include "World/FixHimGesture.h"
+#include "Animation/AnimSequence.h"
+#include "Camera/PlayerCameraManager.h"
+#include "GameFramework/PlayerController.h"
 #include "ICanFixHim.h"
 #include "Audio/FixHimSfxSubsystem.h"
 #include "World/FixHimPuffFx.h"
@@ -114,8 +120,10 @@ void AFixHimHunk::ApplyDefinition(const FHunkDefinition& Def)
 	GetWorldTimerManager().ClearTimer(StillTimer);
 	bHasStill = false;
 	// A new definition must not inherit dynamic materials from the previous mesh.
+	StopExpressions();
 	GetMesh()->EmptyOverrideMaterials();
 	FormMIDs.Reset();
+	Face.Reset();
 	HunkId = Def.Id;
 	BaseScale = Def.Scale;
 	GlowColor = Def.GlowColor;
@@ -131,8 +139,30 @@ void AFixHimHunk::ApplyDefinition(const FHunkDefinition& Def)
 			// It has its own skeleton, so the mannequin AnimBP can't drive it; loop its retargeted idle instead.
 			GetMesh()->SetSkeletalMesh(Model);
 			UAnimSequenceBase* Idle = LoadAssetPath<UAnimSequenceBase>(Def.Idle);
-			if (Idle)
+			UAnimSequence* Push = LoadAssetPath<UAnimSequence>(Def.PushGlasses);
+			if (Push && Cast<UAnimSequence>(Idle) && Push->GetSkeleton() == Model->GetSkeleton()
+				&& Idle->GetSkeleton() == Model->GetSkeleton() && GetMesh()->GetBoneIndex(TEXT("head")) != INDEX_NONE
+				&& Model->FindMorphTarget(TEXT("GlassesSlip")) && Model->FindMorphTarget(TEXT("StaticLift"))
+				&& Model->FindMorphTarget(TEXT("StaticFrizz")) && Model->FindMorphTarget(TEXT("StaticCoupling"))
+				&& Model->FindMorphTarget(TEXT("StaticRootArc")) && Model->FindMorphTarget(TEXT("StaticTipArc")))
 			{
+				GetMesh()->SetAnimInstanceClass(UFixHimGesture::StaticClass());
+				auto* Body = CastChecked<UFixHimGesture>(GetMesh()->GetAnimInstance());
+				Body->Idle = CastChecked<UAnimSequence>(Idle);
+				Body->Push = Push;
+				if (!Body->Acting.Load(Def, *GetMesh()))
+					UE_LOG(LogFixHim, Warning, TEXT("Dialogue poses unavailable for %s"), *Def.Id);
+				if (!Def.QuietPush.IsEmpty())
+				{
+					UAnimSequence* Quiet = LoadAssetPath<UAnimSequence>(Def.QuietPush);
+					if (Quiet && Quiet->GetSkeleton() == Model->GetSkeleton()) Body->QuietPush = Quiet;
+					else UE_LOG(LogFixHim, Warning, TEXT("Invalid quiet push for %s"), *Def.Id);
+				}
+				Body->IdleTime = FMath::FRandRange(0.f, Idle->GetPlayLength());
+			}
+			else if (Idle)
+			{
+				if (!Def.PushGlasses.IsEmpty()) UE_LOG(LogFixHim, Warning, TEXT("Invalid gesture rig for %s"), *Def.Id);
 				GetMesh()->PlayAnimation(Idle, true);
 				// Desync hunks so they don't breathe in unison.
 				GetMesh()->SetPosition(FMath::FRandRange(0.f, Idle->GetPlayLength()), false);
@@ -141,6 +171,15 @@ void AFixHimHunk::ApplyDefinition(const FHunkDefinition& Def)
 			{
 				GetMesh()->SetAnimInstanceClass(nullptr);
 				UE_LOG(LogFixHim, Warning, TEXT("Hunk '%s': no idle animation ('%s'); he'll hold his rest pose."), *Def.Id, *Def.Idle);
+			}
+			if (Def.bExpressions)
+			{
+				Face = MakeShared<FFixHimFace>();
+				if (!Face->Load(Def, *GetMesh()))
+				{
+					UE_LOG(LogFixHim, Warning, TEXT("%s: could not load expression track, using idle only"), *Def.Id);
+					Face.Reset();
+				}
 			}
 			SetActorScale3D(FVector(BaseScale));
 			SetForm(0.f, Enter);
@@ -261,8 +300,26 @@ void AFixHimHunk::Appear(const FVector& From)
 	}
 }
 
+void AFixHimHunk::ShowExpression(const FDialogueView& View)
+{
+	if (!bPresent || View.HunkId != HunkId) return;
+	if (Face) Face->Show(View);
+	if (auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance()))
+	{
+		Body->State.Show(View);
+		Body->Acting.Show(View);
+	}
+}
+
+void AFixHimHunk::StopExpressions()
+{
+	if (Face) Face->Stop(*GetMesh());
+	if (auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance())) Body->Stop(*GetMesh());
+}
+
 void AFixHimHunk::Disappear(bool bBubblePop)
 {
+	StopExpressions();
 	if (!bPresent)
 	{
 		return;
@@ -307,8 +364,11 @@ void AFixHimHunk::SetForm(float Alpha, EEntrance Style)
 		{
 			return;
 		}
+		// The static-only section borrows the hair MID during the gesture.
+		const int32 Flyaways = GetMesh()->GetMaterialIndex(FGlassesGesture::FlyawaySlot);
 		for (int32 i = 0; i < GetMesh()->GetNumMaterials(); ++i)
 		{
+			if (i == Flyaways) continue;
 			if (UMaterialInterface* M = GetMesh()->GetMaterial(i))
 			{
 				UMaterialInstanceDynamic* MID = UMaterialInstanceDynamic::Create(M, this);
@@ -411,8 +471,10 @@ void AFixHimHunk::SetupPortraitMesh()
 	PortraitMesh->SetSkeletalMesh(GetMesh()->GetSkeletalMeshAsset());
 	PortraitMesh->SetLeaderPoseComponent(GetMesh());
 	PortraitMesh->EmptyOverrideMaterials();
+	const int32 Flyaways = GetMesh()->GetMaterialIndex(FGlassesGesture::FlyawaySlot);
 	for (int32 i = 0; i < GetMesh()->GetNumMaterials(); ++i)
 	{
+		if (i == Flyaways) continue;
 		if (UMaterialInterface* Material = GetMesh()->GetMaterial(i))
 		{
 			// Independent parameters: capturing a fully formed face must never change the world dissolve.
@@ -468,6 +530,21 @@ void AFixHimHunk::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
+	auto* Body = Cast<UFixHimGesture>(GetMesh()->GetAnimInstance());
+	if (Body && bPresent) Body->Step(*GetMesh(), DeltaSeconds);
+	if (Face && bPresent)
+	{
+		const APlayerController* Player = GetWorld()->GetFirstPlayerController();
+		TOptional<FVector> Camera;
+		if (Player && Player->PlayerCameraManager)
+		{
+			const FVector PlayerEye = Player->PlayerCameraManager->GetCameraLocation();
+			Camera = Body ? Body->Acting.GazeTarget(*GetMesh(), PlayerEye, Body->State.Weight) : PlayerEye;
+		}
+		const auto* Voice = UFixHimVoiceSubsystem::Get(this);
+		Face->Tick(*GetMesh(), DeltaSeconds, Camera, Body ? &Body->State : nullptr,
+			Voice ? Voice->PlaybackSeconds(Face->VoiceKey()) : TOptional<float>());
+	}
 
 	if (PopAnim == EPopAnim::Appear)
 	{

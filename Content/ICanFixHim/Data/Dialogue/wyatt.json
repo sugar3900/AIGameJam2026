@@ -6,8 +6,12 @@
     "room": "living",
     "tagline": "He'll tell you it's fine. The lights will tell you otherwise.",
     "look": {
-        "mesh": "/Game/ICanFixHim/Characters/FaultyWiring/SK_FaultyWiring",
-        "idle": "/Game/ICanFixHim/Characters/FaultyWiring/A_FaultyWiring_Idle",
+        "mesh": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/SK_Wyatt",
+        "expressions": true,
+        "portrait": "/Game/ICanFixHim/UI/Portraits/T_Portrait_Wyatt_Studio",
+        "idle": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_Dialogue",
+        "push_glasses": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_PushGlasses",
+        "quiet_push": "/Game/ICanFixHim/Characters/FaultyWiring/Studio/A_Wyatt_QuietPush",
         "entrance": "surge",
         "skin": "#F1D3BC",
         "shirt": "#C68E5A",
@@ -52,7 +56,7 @@
         },
         "friend_failure": {
             "title": "No Worries (Some Worries)",
-            "text": "Wyatt passed on politely, firmly and without a single apology. The wiring's perfect. He made sure. He left a note on the fuse box, the dehumidifier on a better socket, and the faint feeling that you should have asked him sooner."
+            "text": "Wyatt passed on politely, firmly and without a single apology. The wiring's perfect. He made sure. He left a note on the fuse box, the dehumidifier on a better socket, and the faint feeling that you should have listened sooner."
         }
     },
     "nodes": {
@@ -84,7 +88,7 @@
         },
         "v1_flirt": {
             "lines": [
-                "*{sfx:Zap}His hair stands straight up. Literally. Static. His glasses slide down his nose, and when he shoves them back up, a tiny spark jumps off the rim.*",
+                "*{gesture:PushGlasses}His hair stands straight up. Literally. Static. His glasses slide down his nose, and when he shoves them back up, a tiny spark jumps off the rim.*",
                 "Electric? Me? Oh. Okay. You're making my current do a thing.",
                 "Is it hot in here? Sorry. It might be me. I'm technically a fire hazard."
             ],
@@ -168,7 +172,7 @@
         },
         "v1_aside_dan": {
             "lines": [
-                "You: Inspector Dan. From the council. Windbreaker, moustache, clipboard.",
+                "You: Inspector Dan. Saw his photo on the council website. Windbreaker, moustache, clipboard.",
                 "A clipboard. Right. Lovely. I'm sure he's lovely.",
                 "Does he look behind the faceplates? Not that... I'm just asking. For a friend.",
                 "*He pushes his glasses up.*",
@@ -264,7 +268,7 @@
         "v1_move": {
             "lines": [
                 "*You move the dehumidifier to the socket by the window. The lamp breathes out. So does Wyatt.*",
-                "Thanks. Honestly. Most people don't move things just cause I said."
+                "Thanks. Honestly. Most people don't move things just 'cause I asked."
             ],
             "goto": "v1_end"
         },
@@ -290,7 +294,7 @@
                 "*{sfx:Zap}ZAP.*",
                 "Sorry! Sorry. That's a thing my body does. When someone's nice to me.",
                 "*Your hair is standing on end. So is his. His glasses have slid right down to the tip of his nose. You both look like dandelions.*",
-                "It was really nice meeting you, {player}. Can I call you {player}? Is that... alright? Great. Sorry. Bye.",
+                "It was really nice meeting you. Can I use your first name? Is that... alright? Great. Sorry. Bye.",
                 "*He folds himself back into the fuse box. The door shuts. Then, very quietly, it opens again.*",
                 "Bye."
             ],
@@ -306,7 +310,7 @@
         },
         "v2_cb_grudge": {
             "lines": [
-                "Oh! {player}. Hi. Not upset about last week. I don't really get upset. I get... slightly dimmer.",
+                "Oh! Hi. Not upset about last week. I don't really get upset. I get... slightly dimmer.",
                 "*He is slightly dimmer.*"
             ],
             "goto": "v2"
@@ -314,7 +318,7 @@
         "v2": {
             "lines": [
                 "*Wyatt is sitting cross-legged by the fuse box, hopelessly tangled in an extension cord, humming [a song|song]. His glasses are hanging off one ear. Folded on top of the fuse box, very neatly, is a pink [towel].*",
-                "{player}! Hi! Sorry. One sec. I'm in a knot. I was checking all the cords in the house, and one of them checked me back."
+                "Sorry! One sec. I'm in a knot. I was checking all the cords in the house, and one of them checked me back."
             ],
             "topics": {
                 "song": { "goto": "v2_aside_song", "aside": true, "do": { "friendship": 1 } },
@@ -414,7 +418,7 @@
             "lines": [
                 "*He opens his mouth. Closes it. Opens it again.*",
                 "It's just... a breaker's meant to trip before the wire gets hot. That's its whole job. It's a smoke alarm for the wire.",
-                "Put a thirty on fifteen-amp wire and it never trips. The wire just gets hotter and hotter inside the wall where nobody can see, and then one night, when it's cold and every heater's on...",
+                "Put a thirty on fifteen-amp wire and the wire can get hot before the breaker trips. Hotter and hotter, inside the wall where nobody can see, and then one night, when it's cold and every heater's on...",
                 "*He catches himself.*",
                 "Sorry! Sorry. That was a lot of words. I went fast. I do that. It's your call. Honestly. Ignore me."
             ],
@@ -547,7 +551,7 @@
         "v2_end": {
             "lines": [
                 "*He walks you to the living room door. Well, he flickers along the light switches beside you.*",
-                "Thanks for today, {player}. Come back next week? If that's... yeah. Come back."
+                "Thanks for today. Come back next week? If that's... yeah. Come back."
             ],
             "end": true
         },
@@ -555,9 +559,9 @@
         "v3_cb_blackout": {
             "lines": [
                 "*Before you can say a word, Wyatt holds up both hands.*",
-                "Before you say anything. The blackout. During Lukey's candle dinner. Wasn't me.",
+                "Before you say anything. The blackout. Just before dinner with Lukey. Wasn't me.",
                 "*A long pause.*",
-                "{sfx:PowerDown}...It was me. It was completely me. He was doing a lovely candle thing, and I got a... feeling, and the whole house went.",
+                "{sfx:PowerDown}...It was me. It was completely me. I heard you in the kitchen, and I thought about you and Lukey, and I got a... feeling, and the whole house went.",
                 "Lukey says it's fine. He said it in a very damp voice."
             ],
             "goto": "v3"
@@ -566,7 +570,7 @@
             "lines": [
                 "*The wall behind the fuse box is warm. Properly warm. There's a smell like [toast], and nobody is making toast.*",
                 "*{sfx:Spark}Wyatt is pacing. Little sparks follow his feet like nervous puppies. His glasses keep fogging up from the heat.*",
-                "Hi! Hi, {player}. Don't panic. Everything's fine. The wall's just having a warm week."
+                "Hi! Hi. Don't panic. Everything's fine. The wall's just having a warm week."
             ],
             "topics": { "toast": { "goto": "v3_aside_toast", "aside": true, "do": { "friendship": 1 } } },
             "choices": [
@@ -587,7 +591,7 @@
             "lines": [
                 "*He stops pacing.*",
                 "...Yeah. It is. Them, and the old wiring behind them.",
-                "It's not a warm week. It's a warning. Sorry. I should've said it louder. I said it a bit. I should've said it a lot."
+                "It's not a warm week. It's a warning. Sorry. I tried to tell you. I should've tried harder."
             ],
             "goto": "v3_wall"
         },
@@ -655,8 +659,8 @@
         "v3_wollongong": {
             "lines": [
                 "It's real! It's south of Sydney! There's a beach and a lighthouse and a really good chicken shop!",
-                "*He stops.*",
-                "I remember the chicken shop. {player}. I remember the CHICKEN SHOP.",
+                "*He stops. Looks up at you.*",
+                "I remember the chicken shop. I remember the CHICKEN SHOP!",
                 "*It is the happiest you have ever seen anyone find out they're dead.*"
             ],
             "goto": "v3_gary"
@@ -681,7 +685,7 @@
             "topics": { "bother": { "goto": "v3_aside_bother", "aside": true, "do": { "romance": 1 } } },
             "choices": [
                 { "text": "You knew it was wrong. You still know. So tell me.", "goto": "v3_tellme", "do": { "romance": 2 } },
-                { "text": "And now I'm asking you to patch it. Exactly like Gary.", "goto": "v3_likegary", "do": { "romance": 1, "friendship": 1 } },
+                { "text": "I've been pushing you to cut corners too, haven't I? Like Gary.", "goto": "v3_likegary", "do": { "romance": 1, "friendship": 1 } },
                 { "text": "That's a great story. I still can't afford a rewire.", "goto": "v3_afford", "do": { "friction": 2 } }
             ]
         },
@@ -751,7 +755,7 @@
         },
         "v3_house": {
             "lines": [
-                "*You spend the afternoon pulling Gary's cable out of the wall together. He talks you through every splice, fast and nerdy, then catches himself every single time.*",
+                "*You spend the afternoon tracing Gary's cable through the wall together. He talks you through every splice, fast and nerdy, then catches himself every single time.*",
                 "Sorry. I'm doing the thing. The fast thing.",
                 "Can I ask you something? It's not about cable."
             ],
@@ -762,7 +766,7 @@
         },
         "v3_question": {
             "lines": [
-                "*He winds a loop of Gary's old cable round his elbow, very carefully, not looking at you.*",
+                "*He winds the loose end of Gary's old cable round his elbow, very carefully, not looking at you.*",
                 "*He pushes his glasses up. Then again, although they haven't moved.*",
                 "Who do you like? In the house. Sorry! For the wiring. I need to know which circuits to prioritize."
             ],
@@ -817,7 +821,7 @@
         },
         "v3_storm": {
             "lines": [
-                "*{sfx:RadioStatic}The radio on the mantelpiece crackles into an emergency bulletin: 'BIG STORM SATURDAY. Heavy rain, high winds, power cuts across the county.'*",
+                "*{sfx:RadioStatic}The radio on the mantelpiece crackles into an emergency bulletin: 'STORM WARNING. Heavy rain, high winds, power cuts across the county.'*",
                 "Power cuts. Right. Everyone'll get their generators out.",
                 "*He goes very still.*",
                 "People do silly things with generators."
@@ -858,7 +862,7 @@
                 "*Late. The wall's still open. The newspaper is propped on the mantelpiece like a diploma.*",
                 "Twenty-seven years working out what I am. Forty-one theories. And I'm just a bloke who didn't say something.",
                 "Next time, I'm going to say something. I promise.",
-                "Night, {player}."
+                "Night."
             ],
             "end": true
         },
@@ -867,7 +871,7 @@
             "lines": [
                 "*{sfx:Thunder}{sfx:Rain}Saturday. The storm hits Heartbreak Lane like it's holding a grudge. The rain is going sideways. The power's been out since breakfast.*",
                 "*The only light in the living room is Wyatt.*",
-                "{player}. Love. Sorry, that slipped out. No. It didn't slip. Love.",
+                "Love. Sorry, that slipped out. No. It didn't slip. Love.",
                 "*It's the first time he's called you that. He has clearly been practicing on the toaster.*"
             ],
             "goto": "v4_storm"
@@ -876,7 +880,7 @@
             "lines": [
                 "*{sfx:Thunder}{sfx:Rain}Saturday. The storm hits Heartbreak Lane like it's holding a grudge. The rain is going sideways. The power's been out since breakfast.*",
                 "*The only light in the living room is Wyatt.*",
-                "{player}! You're here. Good. Bad. Good that you're here. Bad everything else."
+                "You're here. Good. Bad. Good that you're here. Bad everything else."
             ],
             "goto": "v4_storm"
         },
@@ -887,7 +891,7 @@
                 "*You've borrowed [Mrs. Pruitt's|pruitt] generator. And from the junk drawer, an old orange cord with a plug on both ends. Someone has written GARY on it in marker.*",
                 "*Wyatt sees the cord. Every light that was already off somehow goes more off.*",
                 "That's... ha. That's Gary's.",
-                "*{sfx:Thunder}You head for the dryer socket. Plug that in, and the generator feeds straight back into the house. No switch. Exactly like New Year's Eve, 1999.*",
+                "*{sfx:Thunder}Water reaches the kitchen. Just long enough to get the pump going, you tell yourself. You head for the dryer socket. Plug that in, and the generator feeds straight back into the house. No switch. Exactly like New Year's Eve, 1999.*",
                 "It's... it might be... if that's what you... if that's..."
             ],
             "topics": { "pruitt": { "goto": "v4_aside_pruitt", "aside": true, "do": { "friendship": 1 } } },
@@ -925,7 +929,7 @@
             "lines": [
                 "{sfx:Zap}NO.",
                 "*{sfx:PowerUp}Every light in the house blazes on at once. There's no power. There's no reason. The whole of 12 Heartbreak Lane is lit up like a stadium, and Wyatt is standing in the middle of it, very solid.*",
-                "No. Don't plug that in. Sorry. No. Not sorry. NO.",
+                "No. Don't plug that in. Sorry. No. Not sorry. No.",
                 "That cord backfeeds the panel. No [transfer switch|switch], Gary's old splices, the lot. It sends power out to the street, so the bloke up the pole fixing the lines gets all of it. And the house goes up like a Christmas tree. With you in it.",
                 "I didn't say it in 1999. I'm saying it now. Put Gary's cord down."
             ],
@@ -970,10 +974,10 @@
         "v4_fix": {
             "lines": [
                 "*So you do it his way. He talks, you work.*",
-                "*Gary's last splice comes out. The right breaker goes in. The pump gets its own lead, straight to the generator, outside, exactly like it says on the generator in very large letters.*",
-                "*{sfx:PowerUp}The generator roars. The pump kicks in. The water stops rising. By the window, the dehumidifier's green light blinks back on, on its good socket.*",
+                "*Gary's last splice comes out. The right breaker goes in. You sort out the socket by the stairs and make sure the dehumidifier's plugged in by the window. The pump gets its own lead, straight to the generator, outside, exactly like it says on the generator in very large letters.*",
+                "*{sfx:PowerUp}The generator roars. The pump kicks in. The water stops rising. When the streetlights finally come back on, a little green light by the window joins them. The dehumidifier's back in business.*",
                 "*{sfx:FixComplete}For the first time in twenty-seven years, the wiring in 12 Heartbreak Lane is exactly what it should be. You'll be paying off the copper until you're forty. You find you don't mind.*",
-                "*Wyatt's stadium glow settles into something soft and steady. No buzz. No flicker.*",
+                "*Wyatt's stadium glow settles into something soft and steady. You can hear the pump, the rain, his breathing. The hum in the walls is gone.*",
                 "...Oh. It's so quiet. Is this what a normal house sounds like? It's so QUIET."
             ],
             "goto": "v4_house"
@@ -1000,7 +1004,7 @@
         "v4_calm": {
             "lines": [
                 "Yeah?",
-                "*He pushes his glasses up. No spark. He stares at his own finger like it's betrayed him.*",
+                "*{gesture:QuietPush}He pushes his glasses up. No spark. He stares at his own finger like it's betrayed him.*",
                 "I don't know what to do with my hands now. I used to spark. Now I just... have hands."
             ],
             "goto": "v4_honest"
@@ -1030,27 +1034,27 @@
         "v4_jealous": {
             "lines": [
                 "Yeah. It is.",
-                "It's not fine. I said it was fine. The lamp knew. The lamp's always known.",
-                "I'm a one-person bloke. Always have been. I'd want to be your one person. If that's... no. No 'if that's alright.' That's what I want.",
+                "It's not fine. I kept telling myself it was fine. The lamp knew. The lamp's always known.",
+                "I'm a one-person bloke. Always have been. I'd want to be your one person. If that's... no. I'm doing it again. That's what I want.",
                 "You don't have to give it to me. But now you know."
             ],
             "choices": [
                 { "text": "Now I know.", "goto": "v4_after" },
-                { "text": "And the blackout at Lukey's dinner?", "if": "flag.lukey_blackout", "goto": "v4_blackout" }
+                { "text": "And the blackout before dinner with Lukey?", "if": "flag.lukey_blackout", "goto": "v4_blackout" }
             ]
         },
         "v4_blackout": {
             "lines": [
                 "Yeah. That was me. Here's the bit I didn't say.",
-                "I was jealous. He was lighting candles for you, and I got a feeling, and the feeling took out the whole house.",
-                "Sorry about the dinner. Not sorry about the feeling."
+                "I was jealous. I pictured you two having dinner, and I got a feeling, and the feeling took out the whole house.",
+                "Sorry about the blackout. Not sorry about the feeling."
             ],
             "goto": "v4_after"
         },
         "v4_after": {
             "lines": [
                 "*{sfx:Rain}The storm is easing. Rain ticks on the window. Wyatt is glowing faintly at the edges, the way people do when they're finally finished with something.*",
-                "Well. That's two things I've said. I reckon that might've been it. The thing I was stuck on."
+                "I said no. And I told you how I feel. I reckon that might've been it. The thing I was stuck on."
             ],
             "choices": [
                 { "text": "I'm so proud of you.", "goto": "v4_proud", "do": { "friendship": 2 } },
@@ -1089,7 +1093,8 @@
             "choices": [
                 { "text": "Stay. With me. I love you, Wyatt.", "if": "romance >= 16 && friction < 8", "goto": "v4_rs" },
                 { "text": "Stay. With me.", "if": "romance >= 16 && friction >= 8", "goto": "v4_rf_no" },
-                { "text": "I love you. Go home. Go find your chicken shop.", "if": "romance >= 16", "goto": "v4_rf_go" },
+                { "text": "I love you. Go home. Go find your chicken shop.", "if": "romance >= 16 && seen.v3_wollongong", "goto": "v4_rf_go" },
+                { "text": "I love you. Go home to Wollongong.", "if": "romance >= 16 && !seen.v3_wollongong", "goto": "v4_rf_go" },
                 { "text": "Go. You've earned it.", "if": "friendship >= 14 && friction < 8", "goto": "v4_fs" },
                 { "text": "That's up to you, Wyatt.", "if": "friction < 8", "goto": "v4_call_kind" },
                 { "text": "That's up to you, Wyatt.", "if": "friction >= 8", "goto": "v4_call_grumpy" }
@@ -1113,10 +1118,10 @@
         "v4_rf_no": {
             "lines": [
                 "*He takes your hands. Warm. Steady. No zap.*",
-                "I love you. I do. And I've only just learned how to say no, so I'm going to use it on the hardest one first.",
+                "I love you. I do. And I've only just learned how to say no. This one's the hardest.",
                 "No. I'm not staying. You'd have me patching things for you forever, and I'd let you. I'd say yes every time.",
                 "*He kisses your forehead.*",
-                "Yeah, nah. Look after the wiring, {player}. I'll know if you don't.",
+                "Yeah, nah. Look after the wiring. I'll know if you don't.",
                 "*The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
             ],
             "ending": "romance_failure"
@@ -1125,7 +1130,7 @@
             "lines": [
                 "*He searches your face. Then he nods, slowly.*",
                 "Yeah. You're right. You always know what the wiring needs.",
-                "I love you too. Said it first go. Did you notice? No 'if that's alright.'",
+                "I love you too. Said it first go. Did you notice? Didn't even ask if that was alright.",
                 "*{sfx:Kiss}He kisses you once, warm, no zap. The lights glow gold, then soft, and then he's gone. The porch light flickers twice.*"
             ],
             "ending": "romance_failure"
@@ -1134,7 +1139,7 @@
             "lines": [
                 "*He grins and gives you a very Australian thumbs up.*",
                 "Best mate I've ever had, alive or... whatever this was.",
-                "Keep the dehumidifier off the stairs socket, yeah? Fix that screw. And tell the toaster I forgive it.",
+                "Keep the dehumidifier by the window, yeah? Thanks for sorting that socket. And tell the toaster I forgive it.",
                 "*He goes out in a warm, steady glow. No spark. No flicker. Gone, the way a light goes when someone switches it off properly.*"
             ],
             "ending": "friend_success"
@@ -1145,7 +1150,7 @@
                 "*He sits with that for a long moment.*",
                 "Nobody's ever... yeah. Thanks.",
                 "Then I'll go. Not because I want to leave. Because I can. Because I said the thing.",
-                "No worries, {player}. And for once I actually mean it.",
+                "No worries. And for once I actually mean it.",
                 "*A soft, steady glow. Then nothing. The porch light flickers twice, just to say bye.*"
             ],
             "ending": "friend_success"
@@ -1153,7 +1158,7 @@
         "v4_call_grumpy": {
             "lines": [
                 "Up to me? Okay. Then I'll go.",
-                "I'm not staying for someone who only asks what I think when the house is on fire.",
+                "I'm not staying for someone who waits till the house is on fire to listen.",
                 "*He says it gently. He doesn't say sorry. He has never been prouder of himself.*",
                 "*He's gone before you can answer. Taped to the fuse box is a note in very neat capitals: NO WORRIES. (SOME WORRIES.) -W*"
             ],
@@ -1162,7 +1167,7 @@
 
         "today": {
             "lines": [
-                "We've had our chat today, {player}. I'm a fuse box, not talkback radio.",
+                "We've had our chat today. I'm a fuse box, not talkback radio.",
                 "Come back next week? If that's... yeah. Please. I'll be here. I'm always here. That's sort of the problem."
             ],
             "end": true

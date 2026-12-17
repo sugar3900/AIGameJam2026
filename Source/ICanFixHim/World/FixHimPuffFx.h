@@ -10,6 +10,7 @@ class UMaterialBillboardComponent;
 class UMaterialInstanceDynamic;
 class UStaticMeshComponent;
 class UPointLightComponent;
+class USkeletalMeshComponent;
 
 /** Which little burst to play. */
 enum class EFixHimPuffStyle : uint8
@@ -22,6 +23,7 @@ enum class EFixHimPuffStyle : uint8
 	SparkleIn,
 	/** Sparkles only: the body dissolves in a burst of glitter. */
 	SparkleOut,
+	RimSpark,
 	/** A cloud of black spores billowing out of the fixture. */
 	SporesIn,
 	/** The body vanishing in a puff of black spores. */
@@ -46,9 +48,16 @@ public:
 
 	static AFixHimPuffFx* Spawn(UWorld* World, const FVector& Location, const FLinearColor& Color, EFixHimPuffStyle Style, float Size = 1.f);
 
+	static void SpawnBridgeSpark(USkeletalMeshComponent& Mesh);
+
 	virtual void Tick(float DeltaSeconds) override;
 
 private:
+	void TickBridgeSpark();
+	TWeakObjectPtr<USkeletalMeshComponent> SparkMesh;
+	FVector BridgeLocal = FVector::ZeroVector;
+	FVector PadLocal = FVector::ZeroVector;
+
 	void Build(const FLinearColor& Color, EFixHimPuffStyle InStyle, float Size);
 	/** Black spore cloud: dark matte specks plus a few soft smoky blobs. */
 	void BuildSpores(bool bIn, float Size);
