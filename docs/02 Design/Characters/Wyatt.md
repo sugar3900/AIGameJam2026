@@ -4,6 +4,8 @@ status: draft
 ---
 # Wyatt: Faulty Wiring
 
+[Modeling and rigging walkthrough](../../03%20Art%20%26%20Audio/Character%20Refinement/Wyatt%20walkthrough.md) · [Expression reel](../../Attachments/Wyatt/wyatt-expressions.mp4)
+
 **Room:** Living room fuse box, plus every wire in the house · **Glow:** `#FFD54A`
 **Script:** `Content/ICanFixHim/Data/Dialogue/wyatt.json`
 
@@ -60,7 +62,7 @@ status: draft
 | 3 | The blackout opener (only with `flag.lukey_blackout`); "Who do you like? In the house. For the wiring." (jealousy branch only if another guy's romance ≥ 8) |
 | 4 | Tyler calls him "insubordinate"; "Is this about me and the others?" (jealousy, plus the blackout confession if `flag.lukey_blackout`) |
 
-- **[[Lukey]].** Only through the blackout: in week 3 the power goes out during Lukey's candlelit dinner with her. Wyatt insists it wasn't him. It was him (`flag.lukey_blackout`, set by Lukey). In Act 4 he admits why: he was jealous.
+- **[[Lukey]].** Before dinner in week 3, Wyatt pictures the two of them together and the lights go out (`flag.lukey_blackout`, set by Lukey). She lights the candles afterwards. Wyatt admits causing the blackout but only names the jealousy in Act 4.
 - **[[Tyler]] (the crush, never stated).** Act 2: a pink towel folded on the fuse box. Tyler wants it "folded in thirds, Private. Like a flag." (He's a tile; he doesn't use towels.) The lamp flickers; Wyatt studies the cord ("He's just used to people saying yes. And I'm really good at yes."). Act 4: Wyatt says no to Tyler too, and Tyler calls him "insubordinate": *"He's never called me anything but Private before."*
   - **Rules:** subtle and unrequited. Never stated outright, never a punchline, no matchmaking route, at most one beat per act.
 - **[[Malcolm]].** Not referenced in Wyatt's script (budget). Malcolm's own script can still notice the crush.
@@ -73,7 +75,7 @@ status: draft
 Monogamous at heart. When she's romancing the others (`lukey/tyler/malcolm.romance >= 8`) he says it's "fine," and the lamp browns out. Learning to say how he actually feels is part of his speaking-up arc (each beat uses one of that act's two housemate slots):
 - **Act 2:** "That's fine. Totally fine." *(The lamp disagrees.)*
 - **Act 3:** "...Ask me again next week. I'm working up to it. One 'no' at a time."
-- **Act 4:** *"It's not fine. I'd want to be your one person. If that's... no. No 'if that's alright.' That's what I want."* Shown if another guy's romance ≥ 8 or `flag.lukey_blackout`; with the flag she can follow up and he confesses the blackout was jealousy: *"Sorry about the dinner. Not sorry about the feeling."*
+- **Act 4:** *"It's not fine. I'd want to be your one person. If that's... no. I'm doing it again. That's what I want."* Shown if another guy's romance ≥ 8 or `flag.lukey_blackout`; with the flag she can follow up and he confesses the blackout was jealousy: *"Sorry about the blackout. Not sorry about the feeling."*
 
 ---
 
@@ -82,12 +84,12 @@ Entries are visit-based, like Lukey's: skip him for a week and next time you get
 
 | Act | Title | Wyatt is... | Key beats |
 |---|---|---|---|
-| **1** | "Wire it wrong." | Nervous, sparky, eager to help, hiding every opinion | Falls out of the fuse box looking for the doorbell. Forty-one theories. She lays out the budget: "the minimum to scrape past" the day-30 inspection. The lamp sighs. She can **ask what he thinks** (`flag.wyatt_asked`), make him her assistant, or tell him to cut corners. The fuse box tour: Gary's labels, DON'T, MYSTERY (rang a doorbell they don't have). The dehumidifier on the dodgy socket. Static ZAP when you both reach for the lamp switch. *"Can I call you {player}? Is that... alright?"* No other housemates. |
+| **1** | "Wire it wrong." | Nervous, sparky, eager to help, hiding every opinion | Falls out of the fuse box looking for the doorbell. Forty-one theories. She lays out the budget: "the minimum to scrape past" the day-30 inspection. The lamp sighs. She can **ask what he thinks** (`flag.wyatt_asked`), make him her assistant, or tell him to cut corners. The fuse box tour: Gary's labels, DON'T, MYSTERY (rang a doorbell they don't have). The dehumidifier on the dodgy socket. Static ZAP when you both reach for the lamp switch. *"Can I use your first name? Is that... alright?"* No other housemates. |
 | **2** | "No worries." (There are worries.) | Falling for her and agreeing with everything | Tangled in a cord he was "checking" (it's taped to itself, Gary's handwriting). "You're very grounding." **The cheap patch:** 30-amp breakers on 15-amp wire, plus a feature wall in "Greige Expectations," all to look perfect for Dan on day 30. He says "no worries" while the room turns into a disco. She can push ("The lights. What aren't you telling me?") and **reward his pushback** (`flag.wyatt_pushback`), or steamroll him (`flag.wyatt_patch`). Biscuits by the fuse box: she can clean his glasses ("You're still nice-looking at this resolution"). "How's your week been? Not the house. You." Sparky. |
-| **3** | "Who's Gary?" | Scared, then honest for the first time | The wall is warm and smells like toast. They open it: Gary's sticky-tape splices, a fossilized ham sandwich, and **the 1999 newspaper**. The reveal and the backstory. **He speaks up:** *"Don't patch it. Please. Rewire it. Properly."* She can agree (`flag.wyatt_realfix`), **kiss him for saying it** (hearts; his glasses fog solid), or say she'll think about it. "Who do you like? In the house. For the wiring." Storm warning on the radio. |
+| **3** | "Who's Gary?" | Scared, then honest for the first time | The wall is warm and smells like toast. They open it: Gary's sticky-tape splices, a fossilized ham sandwich, and **the January 2000 newspaper**. The reveal and the backstory. **He speaks up:** *"Don't patch it. Please. Rewire it. Properly."* She can agree (`flag.wyatt_realfix`), **kiss him for saying it** (hearts; his glasses fog solid), or say she'll think about it. "Who do you like? In the house. For the wiring." Storm warning on the radio. |
 | **4** | "NO." | Brave, then quiet, then finished | The storm, a power cut, and a flooding basement. She has Mrs. Pruitt's generator and an old cord with a plug on both ends, labeled GARY: exactly what killed him. He stammers "if that's what you..." and then: **"NO."** Every light in the house blazes with no power (`flag.wyatt_spoke_up`). The fix done his way. "It's so QUIET." His cables stop humming; he pushes his glasses up and nothing sparks. He's not scared of Dan's day-30 inspection any more. He says the second thing (how he feels / jealousy / the blackout). Stay or go. |
 
-He calls her **{player}** (after asking permission) and, in Act 4 if romance ≥ 12, **"love"**: *"Sorry, that slipped out. No. It didn't slip. Love."*
+He asks permission to use her first name. His recorded lines and subtitles leave the chosen name out. In Act 4 at romance ≥ 12 he tries **"love"**. *"Sorry, that slipped out. No. It didn't slip. Love."*
 
 ### The conflict: polite vs. right
 - **She's not wrong to be cheap.** It's a budget flip and everything she has is in it. Dan would pass the patch.
@@ -115,7 +117,7 @@ He calls her **{player}** (after asking permission) and, in Act 4 if romance ≥
 |---|---|---|
 | "Stay. With me. I love you, Wyatt." | romance ≥ 16 and friction < 8 | He stays |
 | "Stay. With me." | romance ≥ 16 and friction ≥ 8 | He says **no**, lovingly (he goes, loved) |
-| "I love you. Go home. Go find your chicken shop." | romance ≥ 16 | He goes, loved |
+| "I love you. Go home. Go find your chicken shop." if she heard the memory in `v3_wollongong`, otherwise "I love you. Go home to Wollongong." | romance ≥ 16 | He goes, loved |
 | "Go. You've earned it." | friendship ≥ 14 and friction < 8 | He goes, friends |
 | "That's up to you, Wyatt." | always (one version shown) | friction < 8 → he chooses to go, as a friend; friction ≥ 8 → he goes, polite but firm |
 
@@ -125,9 +127,9 @@ Other thresholds: "love" in Act 4 at romance ≥ 12; Act 2 grudge opener at fric
 | Ending | Title | Outcome |
 |---|---|---|
 | `romance_success` | **Watt a Keeper** | Kiss, no zap (his glasses end up in her hair). *"I'm staying. I want to. That's me wanting something, out loud."* Fade: "The lights went out. On purpose, this time." He says no once a day to keep his hand in. |
-| `romance_failure` | **Yeah, Nah** | He loves her and says so "first go, no 'if that's alright.'" Then goodbye. If she asked him to stay with high friction, it's his first big no: *"You'd have me patching things for you forever, and I'd let you."* The porch light flickers twice whenever she comes home. |
+| `romance_failure` | **Yeah, Nah** | He loves her and says so straight away. If she asks him to stay with high friction, it’s his hardest no yet. *"You'd have me patching things for you forever, and I'd let you."* The porch light flickers twice whenever she comes home. |
 | `friend_success` | **Current Besties** | A thumbs up, "best mate I've ever had, alive or... whatever this was," and a clean, steady fade, "the way a light goes when someone switches it off properly." After: the fuse box is relabeled in his neat capitals; DON'T now says DONE. |
-| `friend_failure` | **No Worries (Some Worries)** | *"I'm not staying for someone who only asks what I think when the house is on fire."* Said gently, without a sorry. A note on the fuse box: NO WORRIES. (SOME WORRIES.) -W |
+| `friend_failure` | **No Worries (Some Worries)** | *"I'm not staying for someone who waits till the house is on fire to listen."* Said gently, without a sorry. A note on the fuse box: NO WORRIES. (SOME WORRIES.) -W |
 
 ## Flags
 | Flag | Set / read | Meaning |
@@ -146,7 +148,7 @@ The Act 4 "Is everyone alright?" check-ins (`flag.lukey_human`, `flag.tyler_vide
 Inline `{sfx:Name}` tags: **Zap** (glasses static, the lamp-switch touch, the hand-hold, "NO."), **Spark** (falling out of the fuse box, popping bulbs, sparks at his feet), **Sizzle** (wall noises, the dodgy socket, his fizz of a laugh), **Hum** (flickering and browning-out lights), **SwitchOn** (the patch going in, the steady lamp in Act 4), **PowerDown** (the newspaper blackout, the dinner blackout), **PowerUp** (the realfix lights, the stadium "NO," the generator), **RadioStatic** (storm bulletin), **Thunder**/**Rain** (the storm), **WaterSplash** (flooding), **Kiss**, **FixComplete** (the rewire done).
 
 ## Voice
-**A smart, deep, gentle Australian baritone.** Warm and unhurried, natural Australian phrasing ("reckon," "no worries," "yeah, nah," "heaps," "bloke") without tipping into caricature: no "crikey," no shrimp on the barbie. He speeds up and goes up in pitch when he explains electrics, then drops back down when he catches himself. The placeholder voice may be non-Australian for now, **but the final voice must be Australian.** ElevenLabs fallback: **Charlie** (Australian). Full brief and Voice Design prompt: [[Voice Casting]]. Not voiced in the game yet.
+**[Shy Sparky](../../Attachments/Wyatt/Speech/Wyatt-mousy.wav)** is Wyatt's selected voice. He has a light, slightly mousy tenor and an everyday Wollongong accent. “Reckon”, “no worries”, “yeah, nah”, “heaps” and “bloke” come easily. He speeds up when he explains electrics, then softens when he realises how much he's said. As he learns to speak up, he lets his sentences land without asking for approval. See [[Voice Casting]] for the Gemini voice and direction. [Three takes per line](../../Art%20Source/Audio/Auditions/Wyatt/Review.html) are ready for selection before Unreal import.
 
 ## Open questions
 1. ~~Lukey's script doesn't say "Sparky" yet.~~ Wyatt now says "sparky" himself (Act 2); Lukey can still use it in his own script.
