@@ -1,0 +1,27 @@
+{
+  "model": "gemini-3.8-flash-tts",
+  "voice": "voice_ouo06sip3bob",
+  "text": "Electric? Me? Oh. Okay. You're making my current do a thing.",
+  "style": "She just called you electric. The compliment catches you completely off guard. Two quick little questions. It clicks. You can hear a smile creep in as you try to explain what's happening. You're being perfectly literal.",
+  "segments": [
+    [
+      0,
+      3.05,
+      0,
+      3
+    ],
+    [
+      3.1,
+      4.05,
+      3,
+      4
+    ],
+    [
+      4.65,
+      7.24,
+      4,
+      11
+    ]
+  ],
+  "gain_db": -1.5
+}
